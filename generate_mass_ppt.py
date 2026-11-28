@@ -209,19 +209,26 @@ def fetch_liturgical_info(target_date):
     response_text = None
 
     # 1. Fetch celebration title (try LitCal first to match webapp, then Calapi)
-    litcal_url = f"https://litcal.johnromanodorazio.com/api/v5/calendar?year={year}&locale=en"
-    try:
-        req = urllib.request.Request(litcal_url, headers={'User-Agent': 'Mozilla/5.0'})
-        with urllib.request.urlopen(req, timeout=4) as resp:
-            data = json.loads(resp.read().decode())
-            events = data.get('litcal', [])
-            date_prefix = f"{year}-{month:02d}-{day:02d}"
-            ev = next((e for e in events if e.get('date', '').startswith(date_prefix)), None)
-            if ev:
-                title = ev.get('name')
-                event_key = ev.get('event_key', '')
-    except Exception:
-        pass
+    litcal_year = year + 1 if (month == 12 or (month == 11 and day >= 27)) else year
+    years_to_try = [litcal_year]
+    if litcal_year != year:
+        years_to_try.append(year)
+    for ly in years_to_try:
+        litcal_url = f"https://litcal.johnromanodorazio.com/api/v5/calendar?year={ly}&locale=en"
+        try:
+            req = urllib.request.Request(litcal_url, headers={'User-Agent': 'Mozilla/5.0'})
+            with urllib.request.urlopen(req, timeout=4) as resp:
+                data = json.loads(resp.read().decode())
+                events = data.get('litcal', [])
+                date_prefix = f"{year}-{month:02d}-{day:02d}"
+                day_events = [e for e in events if e.get('date', '').startswith(date_prefix)]
+                ev = next((e for e in day_events if not e.get('event_key', '').endswith('_vigil')), None) or (day_events[0] if day_events else None)
+                if ev:
+                    title = ev.get('name')
+                    event_key = ev.get('event_key', '')
+                    break
+        except Exception:
+            pass
 
     if not title:
         cal_url = f"http://calapi.inadiutorium.cz/api/v0/en/calendars/default/{year}/{month:02d}/{day:02d}"
@@ -236,7 +243,25 @@ def fetch_liturgical_info(target_date):
 
     # Fallback title if None
     if not title:
-        title = "27th Sunday in Ordinary Time"
+        advent_1 = None
+        for d in range(27, 31):
+            dt = datetime.date(year, 11, d)
+            if dt.weekday() == 6:
+                advent_1 = dt
+                break
+        if not advent_1:
+            for d in range(1, 4):
+                dt = datetime.date(year, 12, d)
+                if dt.weekday() == 6:
+                    advent_1 = dt
+                    break
+        if advent_1 and target_date >= advent_1 and (month == 11 or (month == 12 and day <= 24)):
+            diff_weeks = (target_date - advent_1).days // 7 + 1
+            names = ["1st Sunday of Advent", "2nd Sunday of Advent", "3rd Sunday of Advent", "4th Sunday of Advent"]
+            title = names[diff_weeks - 1] if 1 <= diff_weeks <= 4 else "Sunday of Advent"
+            event_key = f"Advent{diff_weeks}"
+        else:
+            title = "Sunday in Ordinary Time"
 
     # 2. Responsorial Psalm Refrain from shared lectionary database (webapp/psalms.json)
     response_text = resolve_lectionary_psalm_response(title, target_date, event_key)

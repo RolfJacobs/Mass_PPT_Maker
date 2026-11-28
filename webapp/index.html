@@ -1647,45 +1647,109 @@
 
     const _litcalYearCache = {};
 
+    async function fetchLitcalYear(yearNum) {
+      if (_litcalYearCache[yearNum]) return _litcalYearCache[yearNum];
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 4000);
+        const res = await fetch(`https://litcal.johnromanodorazio.com/api/v5/calendar?year=${yearNum}&locale=en`, {
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+        if (res.ok) {
+          const data = await res.json();
+          _litcalYearCache[yearNum] = data.litcal || [];
+          return _litcalYearCache[yearNum];
+        }
+      } catch (e) {
+        // fail silently
+      }
+      return [];
+    }
+
     async function fetchLiturgicalCelebration(dateISO) {
-      if (!navigator.onLine) return null;
-      const [year] = dateISO.split('-');
-      if (!_litcalYearCache[year]) {
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 3500);
-          const res = await fetch(`https://litcal.johnromanodorazio.com/api/v5/calendar?year=${year}&locale=en`, {
-            signal: controller.signal
-          });
-          clearTimeout(timeoutId);
-          if (res.ok) {
-            const data = await res.json();
-            _litcalYearCache[year] = data.litcal || [];
-          } else {
-            return null;
-          }
-        } catch (e) {
-          // Offline, timeout, or network issue - fail silently
-          return null;
+      const [yStr, mStr, dStr] = dateISO.split('-');
+      const y = parseInt(yStr, 10);
+      const m = parseInt(mStr, 10);
+      const d = parseInt(dStr, 10);
+      const dateObj = new Date(dateISO + 'T12:00:00');
+
+      let ev = null;
+      if (navigator.onLine) {
+        // LitCal API v5 indexes by Liturgical Year (the year in which it concludes).
+        // The Catholic liturgical year begins on the 1st Sunday of Advent (late Nov / Dec).
+        // Therefore, late Nov and Dec dates belong to the upcoming liturgical year (y + 1).
+        const primaryYear = (m === 12 || (m === 11 && d >= 27)) ? y + 1 : y;
+        let events = await fetchLitcalYear(primaryYear);
+        let dayEvents = (events || []).filter(e => e.date && e.date.startsWith(dateISO));
+        ev = dayEvents.find(e => !e.event_key?.endsWith('_vigil')) || dayEvents[0];
+
+        if (!ev) {
+          // If not found in primaryYear (e.g. late Nov before Advent 1 starts, or vice versa), check adjacent year
+          const altYear = (primaryYear === y + 1) ? y : y + 1;
+          events = await fetchLitcalYear(altYear);
+          dayEvents = (events || []).filter(e => e.date && e.date.startsWith(dateISO));
+          ev = dayEvents.find(e => !e.event_key?.endsWith('_vigil')) || dayEvents[0];
         }
       }
 
-      const events = _litcalYearCache[year] || [];
-      const ev = events.find(e => e.date && e.date.startsWith(dateISO));
-      if (!ev) return null;
-
-      // Extract or compute liturgical year (Year A, Year B, or Year C)
-      let litYear = ev.liturgical_year || '';
-      if (litYear) {
-        litYear = litYear.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
-      } else {
-        const d = new Date(dateISO + 'T12:00:00');
-        const y = d.getFullYear();
-        const isNextCycle = (d.getMonth() === 10 && d.getDate() >= 27) || (d.getMonth() === 11);
-        const cycleYear = isNextCycle ? y + 1 : y;
-        const cycles = ['Year C', 'Year A', 'Year B'];
-        litYear = cycles[cycleYear % 3];
+      // Liturgical cycle calculation (Year A, Year B, or Year C)
+      const cycles = ['Year C', 'Year A', 'Year B'];
+      let advent1 = null;
+      for (let dayCandidate = 27; dayCandidate <= 30; dayCandidate++) {
+        const testD = new Date(y, 10, dayCandidate, 12);
+        if (testD.getDay() === 0) { advent1 = testD; break; }
       }
+      if (!advent1) {
+        for (let dayCandidate = 1; dayCandidate <= 3; dayCandidate++) {
+          const testD = new Date(y, 11, dayCandidate, 12);
+          if (testD.getDay() === 0) { advent1 = testD; break; }
+        }
+      }
+      const isNextCycle = (advent1 && dateObj >= advent1) || (m === 12);
+      const cycleYear = isNextCycle ? y + 1 : y;
+      const computedLitYear = cycles[cycleYear % 3];
+
+      let litYear = (ev && ev.liturgical_year)
+        ? ev.liturgical_year.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ')
+        : computedLitYear;
+
+      // Offline / fallback calculation if LitCal has no event or is offline
+      if (!ev) {
+        if (advent1 && dateObj >= advent1 && (m === 11 || (m === 12 && d <= 24))) {
+          const diffWeeks = Math.floor((dateObj - advent1) / (7 * 86400000)) + 1;
+          const names = ['First Sunday of Advent', 'Second Sunday of Advent', 'Third Sunday of Advent', 'Fourth Sunday of Advent'];
+          ev = {
+            name: names[diffWeeks - 1] || 'Sunday of Advent',
+            event_key: 'Advent' + diffWeeks,
+            liturgical_year: litYear,
+            liturgical_season: 'ADVENT',
+            color: diffWeeks === 3 ? ['rose'] : ['purple']
+          };
+        } else if (advent1 && dateObj.getDay() === 0) {
+          const diffDays = Math.round((advent1 - dateObj) / 86400000);
+          if (diffDays === 7) {
+            ev = {
+              name: 'Christ the King',
+              event_key: 'ChristKing',
+              liturgical_year: computedLitYear,
+              liturgical_season: 'ORDINARY_TIME',
+              color: ['white']
+            };
+          } else if (diffDays > 7 && diffDays <= 70) {
+            const ordWeek = 34 - Math.round(diffDays / 7) + 1;
+            ev = {
+              name: `${ordWeek}th Sunday in Ordinary Time`,
+              event_key: `OrdSunday${ordWeek}`,
+              liturgical_year: computedLitYear,
+              liturgical_season: 'ORDINARY_TIME',
+              color: ['green']
+            };
+          }
+        }
+      }
+
+      if (!ev) return null;
 
       const psalm = resolveLectionaryPsalmResponse(ev, litYear);
 
