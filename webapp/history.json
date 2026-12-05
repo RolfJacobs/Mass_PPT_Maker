@@ -1,5 +1,21 @@
 [
   {
+    "date": "2026-12-06",
+    "sundayTitle": "Second Sun of Advent (Year B)",
+    "massSetting": "mass_of_renew",
+    "entrance": "be_though_my_vision",
+    "offertory": [
+      "the_king_of_love_my_shepherd_is",
+      "sweet_sacrement_divine",
+      "o_bread_of_heaven"
+    ],
+    "communion": [
+      "eagles_wings",
+      "all_to_jesus_i_surrender"
+    ],
+    "recessional": "god_forgave_my_sin"
+  },
+  {
     "date": "2026-11-22",
     "sundayTitle": "Christ the King (Year A)",
     "massSetting": "mass_of_christ_the_saviour",
