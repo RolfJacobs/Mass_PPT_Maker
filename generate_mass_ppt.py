@@ -479,29 +479,212 @@ def parse_hymn_markdown(filepath):
 
 
 def get_template_font_size(shape, default_pt=28):
-    """Inspects shape for template font size (e.g. 28pt), falling back to default_pt."""
+    """Inspects shape for template body font size (e.g. 28pt), ignoring whitespace-only runs."""
     if not shape or not shape.has_text_frame:
         return Pt(default_pt)
     for p in shape.text_frame.paragraphs:
+        if not p.text.strip():
+            continue
         if p.font and p.font.size and p.font.size.pt >= 20:
             return p.font.size
         for r in p.runs:
-            if r.font and r.font.size and r.font.size.pt >= 20:
+            if r.text.strip() and r.font and r.font.size and r.font.size.pt >= 20:
                 return r.font.size
     try:
         import xml.etree.ElementTree as ET
+        A_NS = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
         root = ET.fromstring(shape._element.txBody.xml)
-        for elem in root.findall('.//{http://schemas.openxmlformats.org/drawingml/2006/main}rPr'):
+        # Prefer list style default body font size before scanning stray runs
+        for elem in root.findall(f'.//{A_NS}lstStyle/{A_NS}lvl1pPr/{A_NS}defRPr'):
             sz = elem.attrib.get('sz')
             if sz and int(sz) >= 2000:
                 return Pt(int(sz) / 100)
-        for elem in root.findall('.//{http://schemas.openxmlformats.org/drawingml/2006/main}defRPr'):
+        for run in root.findall(f'.//{A_NS}r'):
+            t_elem = run.find(f'{A_NS}t')
+            if t_elem is None or not (t_elem.text and t_elem.text.strip()):
+                continue
+            rPr = run.find(f'{A_NS}rPr')
+            if rPr is not None:
+                sz = rPr.attrib.get('sz')
+                if sz and int(sz) >= 2000:
+                    return Pt(int(sz) / 100)
+        for elem in root.findall(f'.//{A_NS}defRPr'):
             sz = elem.attrib.get('sz')
             if sz and int(sz) >= 2000:
                 return Pt(int(sz) / 100)
     except Exception:
         pass
     return Pt(default_pt)
+
+
+_ARIAL_FONT_CACHE = {}
+
+
+def _load_arial_bold_font(size_pt):
+    """Loads Arial Bold or metric-equivalent Liberation Sans Bold for accurate text measurement."""
+    from PIL import ImageFont
+    px = max(1, int(round(size_pt)))
+    if px in _ARIAL_FONT_CACHE:
+        return _ARIAL_FONT_CACHE[px]
+    candidates = [
+        '/usr/share/fonts/liberation/LiberationSans-Bold.ttf',
+        '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+        '/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf',
+        '/Library/Fonts/Arial Bold.ttf',
+        'C:/Windows/Fonts/arialbd.ttf',
+        '/usr/share/fonts/TTF/DejaVuSans-Bold.ttf',
+    ]
+    font = None
+    for path in candidates:
+        if os.path.exists(path):
+            try:
+                font = ImageFont.truetype(path, px)
+                break
+            except Exception:
+                pass
+    _ARIAL_FONT_CACHE[px] = font
+    return font
+
+
+def _count_wrapped_lines(text, size_pt, max_w_pt):
+    """Estimates how many visual lines `text` wraps into at `size_pt` Arial Bold in `max_w_pt`."""
+    if not text or not text.strip():
+        return 1
+    font = _load_arial_bold_font(size_pt)
+    if font is not None:
+        words = text.split(' ')
+        lines = 1
+        cur = ''
+        for w in words:
+            test = f'{cur} {w}'.strip() if cur else w
+            if font.getlength(test) <= max_w_pt or not cur:
+                cur = test
+            else:
+                lines += 1
+                cur = w
+        return lines
+    # Conservative fallback if no TTF font is installed
+    avg_char_pt = size_pt * (0.70 if text.isupper() else 0.56)
+    chars_per_line = max(1, int(max_w_pt / avg_char_pt))
+    words = text.split(' ')
+    lines = 1
+    cur_len = 0
+    for w in words:
+        add = len(w) if cur_len == 0 else len(w) + 1
+        if cur_len == 0 or cur_len + add <= chars_per_line:
+            cur_len += add
+        else:
+            lines += 1
+            cur_len = len(w)
+    return lines
+
+
+def estimate_text_frame_bottom_in(shape, default_pt=28.0):
+    """
+    Conservatively estimates the bottom Y position (in inches) of rendered text
+    inside `shape` so we can guarantee clearance above the end-of-hymn cross.
+    """
+    tf = shape.text_frame
+    l_ins_pt = (tf.margin_left if tf.margin_left is not None else 91440) / 12700.0
+    r_ins_pt = (tf.margin_right if tf.margin_right is not None else 91440) / 12700.0
+    t_ins_pt = (tf.margin_top if tf.margin_top is not None else 45720) / 12700.0
+    max_w_pt = max(72.0, (shape.width / 12700.0) - l_ins_pt - r_ins_pt)
+
+    y_pt = (shape.top / 12700.0) + t_ins_pt
+    for pi, p in enumerate(tf.paragraphs):
+        sz_pt = default_pt
+        if p.font and p.font.size:
+            sz_pt = p.font.size.pt
+        elif p.runs and p.runs[0].font and p.runs[0].font.size:
+            sz_pt = p.runs[0].font.size.pt
+        sb_pt = (p.space_before / 12700.0) if p.space_before else 0.0
+        sa_pt = (p.space_after / 12700.0) if p.space_after else 0.0
+        ls = p.line_spacing if isinstance(p.line_spacing, (int, float)) else 1.0
+        if pi > 0:
+            y_pt += sb_pt
+        n_lines = _count_wrapped_lines(p.text, sz_pt, max_w_pt)
+        # 1.22x gives a slight safety margin over PowerPoint's ~1.18-1.20x Arial single-line height
+        y_pt += n_lines * (sz_pt * 1.22 * ls) + sa_pt
+    return y_pt / 72.0
+
+
+def _send_shape_behind(pic_shape, text_shape):
+    """Places pic_shape behind text_shape in the slide spTree z-order."""
+    spTree = pic_shape._element.getparent()
+    if spTree is not None and text_shape._element.getparent() is spTree:
+        children = list(spTree)
+        pic_idx = children.index(pic_shape._element)
+        txt_idx = children.index(text_shape._element)
+        if pic_idx > txt_idx:
+            spTree.remove(pic_shape._element)
+            spTree.insert(txt_idx, pic_shape._element)
+
+
+# Standard bottom-centered dimensions for the end-of-hymn cross (_hymn_end.jpg, 154x195)
+CROSS_DEFAULT_W_EMU = 1219200   # ~1.333"
+CROSS_DEFAULT_H_EMU = 1544637   # ~1.689"
+CROSS_DEFAULT_BOTTOM_IN = 7.30
+SLIDE_WIDTH_EMU = 9144000       # 10.00"
+
+
+def _write_lyrics_paragraphs(
+    tf, final_lines, font_sz, author=None, line_spacing=None, blank_pt=10, author_pt=18
+):
+    """Writes lyrics and optional composer/writer footer into `tf` with uniform body font size."""
+    tf.clear()
+    for i, line in enumerate(final_lines):
+        clean_line = line.replace('\t', '').strip(' \t\r\n\xa0') if line != '' else ''
+        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+        p.text = clean_line
+        p.alignment = PP_ALIGN.CENTER
+        p.font.name = 'Arial'
+        p.font.size = font_sz
+        p.font.bold = True
+        p.font.color.rgb = RGBColor(255, 255, 255)
+        p.space_before = Pt(0)
+        pPr = p._p.get_or_add_pPr()
+        pPr.set('marL', '0')
+        pPr.set('indent', '0')
+        if line_spacing is not None:
+            p.line_spacing = line_spacing
+        for r in p.runs:
+            r.font.name = 'Arial'
+            r.font.size = font_sz
+
+    if author:
+        p_blank = tf.add_paragraph()
+        p_blank.text = ""
+        p_blank.font.size = Pt(blank_pt)
+        p_blank.font.name = 'Arial'
+        p_blank.space_before = Pt(0)
+        pPr_blank = p_blank._p.get_or_add_pPr()
+        pPr_blank.set('marL', '0')
+        pPr_blank.set('indent', '0')
+
+        author_list = author if isinstance(author, list) else [author]
+        for auth_item in author_list:
+            for auth_line in str(auth_item).splitlines():
+                auth_line = auth_line.replace('\t', '').strip(' \t\r\n\xa0')
+                if not auth_line:
+                    continue
+                if auth_line.startswith('-'):
+                    auth_line = auth_line[1:].strip(' \t\r\n\xa0')
+                p_auth = tf.add_paragraph()
+                p_auth.text = auth_line
+                p_auth.alignment = PP_ALIGN.CENTER
+                p_auth.font.name = 'Arial'
+                p_auth.font.size = Pt(author_pt)
+                p_auth.font.bold = True
+                p_auth.font.color.rgb = RGBColor(255, 242, 204) # Gold/cream
+                p_auth.space_before = Pt(0)
+                pPr_auth = p_auth._p.get_or_add_pPr()
+                pPr_auth.set('marL', '0')
+                pPr_auth.set('indent', '0')
+                if line_spacing is not None:
+                    p_auth.line_spacing = line_spacing
+                for r in p_auth.runs:
+                    r.font.name = 'Arial'
+                    r.font.size = Pt(author_pt)
 
 
 def get_hymn_shapes(slide):
@@ -528,78 +711,118 @@ def get_hymn_shapes(slide):
     return header_shape, lyrics_shape, pic_shape
 
 
-def populate_lyrics(lyrics_shape, lines, author=None, font_size=None):
-    """Populates lines of lyrics and optional author into a text frame with clean styling."""
+def populate_lyrics(lyrics_shape, lines, author=None, font_size=None, pic_shape=None, header_shape=None):
+    """
+    Populates lines of lyrics and optional composer/writer footer into a text frame
+    with uniform body font size and automatic clearance above any end-of-hymn cross.
+    """
     tf = lyrics_shape.text_frame
 
-    # Preserve template vertical alignment (leading empty paragraph)
+    # Preserve template vertical alignment (leading empty paragraph) and line spacing,
+    # but do NOT propagate stray per-paragraph space_before (e.g. Entrance template's 7pt)
+    # that pushes lyrics and composer text down into the cross.
     had_leading_blank = len(tf.paragraphs) > 0 and tf.paragraphs[0].text.strip() == ''
     template_line_spacing = tf.paragraphs[0].line_spacing if tf.paragraphs else None
-    template_space_before = tf.paragraphs[0].space_before if tf.paragraphs else None
 
-    # Maintain template font size (default 28pt) instead of downscaling
     if font_size is None:
         font_sz = get_template_font_size(lyrics_shape, default_pt=28)
     else:
         font_sz = font_size
 
-    tf.clear()
-
     final_lines = list(lines)
     if had_leading_blank and final_lines and final_lines[0] != '':
         final_lines.insert(0, '')
 
-    for i, line in enumerate(final_lines):
-        clean_line = line.replace('\t', '').strip(' \t\r\n\xa0') if line != '' else ''
-        p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
-        p.text = clean_line
-        p.alignment = PP_ALIGN.CENTER
-        p.font.name = 'Arial'
-        p.font.size = font_sz
-        p.font.bold = True
-        p.font.color.rgb = RGBColor(255, 255, 255)
-        pPr = p._p.get_or_add_pPr()
-        pPr.set('marL', '0')
-        pPr.set('indent', '0')
-        if template_line_spacing is not None:
-            p.line_spacing = template_line_spacing
-        if template_space_before is not None:
-            p.space_before = template_space_before
-        for r in p.runs:
-            r.font.name = 'Arial'
+    _write_lyrics_paragraphs(
+        tf,
+        final_lines,
+        font_sz=font_sz,
+        author=author,
+        line_spacing=template_line_spacing,
+    )
 
-    if author:
-        # Blank line
-        p_blank = tf.add_paragraph()
-        p_blank.text = ""
-        p_blank.font.size = Pt(10)
-        p_blank.font.name = 'Arial'
-        pPr_blank = p_blank._p.get_or_add_pPr()
-        pPr_blank.set('marL', '0')
-        pPr_blank.set('indent', '0')
+    if pic_shape is not None:
+        # 1. Standardize cross placement (bottom-centered on 10"x7.5" slide) so sections like
+        #    Communion (whose template cross was at T=4.67") match Entrance/Offertory/Recessional.
+        pic_shape.width = CROSS_DEFAULT_W_EMU
+        pic_shape.height = CROSS_DEFAULT_H_EMU
+        pic_shape.left = (SLIDE_WIDTH_EMU - CROSS_DEFAULT_W_EMU) // 2
+        pic_shape.top = Inches(CROSS_DEFAULT_BOTTOM_IN) - CROSS_DEFAULT_H_EMU
 
-        author_list = author if isinstance(author, list) else [author]
-        for auth_item in author_list:
-            for auth_line in str(auth_item).splitlines():
-                auth_line = auth_line.replace('\t', '').strip(' \t\r\n\xa0')
-                if not auth_line:
+        # Normalize horizontal alignment of lyrics box on cross slides
+        lyrics_shape.left = Inches(0.50)
+        lyrics_shape.width = Inches(9.00)
+
+        has_visible_header = (
+            header_shape is not None
+            and header_shape.has_text_frame
+            and bool(header_shape.text_frame.text.strip())
+        )
+        if has_visible_header:
+            min_top_in = (header_shape.top + header_shape.height) / 914400.0 + 0.12
+        else:
+            min_top_in = 0.35
+
+        min_gap_in = 0.25
+        pic_top_in = pic_shape.top / 914400.0
+        y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=font_sz.pt)
+
+        # Stage A: Move lyrics box upward (up to min_top_in) if text approaches the cross
+        if y_end_in > pic_top_in - min_gap_in:
+            needed = y_end_in - (pic_top_in - min_gap_in)
+            cur_top_in = lyrics_shape.top / 914400.0
+            new_top_in = max(min_top_in, cur_top_in - needed)
+            lyrics_shape.top = Inches(new_top_in)
+            y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=font_sz.pt)
+
+        # Stage B: Gently tighten blank spacer & line spacing if still too close
+        cur_ls = template_line_spacing
+        cur_blank_pt = 10
+        if y_end_in > pic_top_in - min_gap_in:
+            for candidate_ls in (0.95, 0.90):
+                cur_ls = candidate_ls
+                cur_blank_pt = 6
+                _write_lyrics_paragraphs(
+                    tf, final_lines, font_sz=font_sz, author=author,
+                    line_spacing=cur_ls, blank_pt=cur_blank_pt
+                )
+                y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=font_sz.pt)
+                if y_end_in <= pic_top_in - min_gap_in:
+                    break
+
+        # Stage C: Proportionally scale down cross slightly (keeping bottom at 7.35") if still tight
+        if y_end_in > pic_top_in - 0.20:
+            max_bottom_in = 7.35
+            target_pic_top_in = y_end_in + 0.20
+            avail_h_in = max(1.15, min(CROSS_DEFAULT_H_EMU / 914400.0, max_bottom_in - target_pic_top_in))
+            scale = avail_h_in / (CROSS_DEFAULT_H_EMU / 914400.0)
+            new_h_emu = int(round(CROSS_DEFAULT_H_EMU * scale))
+            new_w_emu = int(round(CROSS_DEFAULT_W_EMU * scale))
+            pic_shape.height = new_h_emu
+            pic_shape.width = new_w_emu
+            pic_shape.left = (SLIDE_WIDTH_EMU - new_w_emu) // 2
+            pic_shape.top = Inches(max_bottom_in) - new_h_emu
+            pic_top_in = pic_shape.top / 914400.0
+
+        # Stage D (last resort): Uniformly step down body font size for ALL body lines together
+        if y_end_in > pic_top_in - 0.20:
+            for candidate_pt in (26, 24, 22, 20):
+                if candidate_pt >= font_sz.pt:
                     continue
-                if auth_line.startswith('-'):
-                    auth_line = auth_line[1:].strip(' \t\r\n\xa0')
-                p_auth = tf.add_paragraph()
-                p_auth.text = auth_line
-                p_auth.alignment = PP_ALIGN.CENTER
-                p_auth.font.name = 'Arial'
-                p_auth.font.size = Pt(18)
-                p_auth.font.bold = True
-                p_auth.font.color.rgb = RGBColor(255, 242, 204) # Gold/cream
-                pPr_auth = p_auth._p.get_or_add_pPr()
-                pPr_auth.set('marL', '0')
-                pPr_auth.set('indent', '0')
-                if template_line_spacing is not None:
-                    p_auth.line_spacing = template_line_spacing
-                for r in p_auth.runs:
-                    r.font.name = 'Arial'
+                auth_pt = min(18, candidate_pt - 4)
+                _write_lyrics_paragraphs(
+                    tf, final_lines, font_sz=Pt(candidate_pt), author=author,
+                    line_spacing=cur_ls or 0.90, blank_pt=6, author_pt=auth_pt
+                )
+                y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=candidate_pt)
+                if y_end_in <= pic_top_in - 0.20:
+                    break
+
+        # Keep lyrics frame height cleanly above cross and place cross behind text in z-order
+        avail_frame_h = pic_shape.top - lyrics_shape.top - Inches(0.05)
+        if avail_frame_h > Inches(1.0):
+            lyrics_shape.height = avail_frame_h
+        _send_shape_behind(pic_shape, lyrics_shape)
 
 
 def clone_slide_to_position(prs, source_slide, insert_before_idx):
@@ -740,6 +963,7 @@ def update_title_slide(prs, title_text):
         pPr.set('indent', '0')
         for r in p.runs:
             r.font.name = 'Arial'
+            r.font.size = Pt(32)
     print(f"[Success] Title slide updated: '{expanded_title}'")
 
 
@@ -805,20 +1029,24 @@ def enforce_center_alignment(prs):
 
 
 def update_response_slide(prs, response_lines):
-    """Updates Slide 18 with Responsorial Psalm refrain."""
+    """Updates Slide 18 with Responsorial Psalm refrain using one uniform font size."""
     # Find response slide (Slide 18 in template)
     slide18 = prs.slides[17]
     sub = slide18.shapes[0]
     tf = sub.text_frame
     tf.clear()
 
-    for i, line in enumerate(response_lines):
-        clean_line = line.replace('\t', '').strip(' \t\r\n\xa0')
+    cleaned_lines = [line.replace('\t', '').strip(' \t\r\n\xa0') for line in response_lines]
+    cleaned_lines = [line for line in cleaned_lines if line]
+    max_len = max((len(line) for line in cleaned_lines), default=0)
+    font_sz = Pt(38) if max_len <= 24 else Pt(32)
+
+    for i, clean_line in enumerate(cleaned_lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         p.text = clean_line
         p.alignment = PP_ALIGN.CENTER
         p.font.name = 'Arial'
-        p.font.size = Pt(38) if len(clean_line) <= 24 else Pt(32)
+        p.font.size = font_sz
         p.font.bold = True
         p.font.color.rgb = RGBColor(255, 255, 255)
         pPr = p._p.get_or_add_pPr()
@@ -826,8 +1054,9 @@ def update_response_slide(prs, response_lines):
         pPr.set('indent', '0')
         for r in p.runs:
             r.font.name = 'Arial'
+            r.font.size = font_sz
 
-    print(f"[Success] Response slide updated: {' / '.join(response_lines)}")
+    print(f"[Success] Response slide updated ({font_sz.pt:.0f}pt): {' / '.join(cleaned_lines)}")
 
 
 def expand_template_sections(prs, hymn_setup):
@@ -1210,20 +1439,27 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
                     populate_lyrics(new_l, verses[v_i])
                     s2_idx += 1 # update slide2 index
 
-            # Last verse -> slide2 with author
-            populate_lyrics(l2, verses[-1], author=author)
+            # Last verse -> slide2 with author and cross collision protection
+            populate_lyrics(l2, verses[-1], author=author, pic_shape=p2, header_shape=h2)
 
         elif N == 2:
             populate_lyrics(l0, verses[0])
-            populate_lyrics(l2, verses[1], author=author)
+            populate_lyrics(l2, verses[1], author=author, pic_shape=p2, header_shape=h2)
             # Delete middle slide
             delete_slides(prs, [s1_idx])
 
         elif N == 1:
-            populate_lyrics(l0, verses[0], author=author)
-            # Add _hymn_end.jpg to slide0
-            if os.path.exists("assets/_assets/_hymn_end.jpg"):
-                slide0.shapes.add_picture("assets/_assets/_hymn_end.jpg", 3962400, 5029200, 1219200, 1544637)
+            # Add _hymn_end.jpg to slide0 before laying out so clearance above the cross is guaranteed
+            pic0 = p0
+            if pic0 is None and os.path.exists("assets/_assets/_hymn_end.jpg"):
+                pic0 = slide0.shapes.add_picture(
+                    "assets/_assets/_hymn_end.jpg",
+                    (SLIDE_WIDTH_EMU - CROSS_DEFAULT_W_EMU) // 2,
+                    Inches(CROSS_DEFAULT_BOTTOM_IN) - CROSS_DEFAULT_H_EMU,
+                    CROSS_DEFAULT_W_EMU,
+                    CROSS_DEFAULT_H_EMU,
+                )
+            populate_lyrics(l0, verses[0], author=author, pic_shape=pic0, header_shape=h0)
             # Delete middle and last slide
             delete_slides(prs, [s1_idx, s2_idx])
 
