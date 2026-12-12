@@ -117,6 +117,54 @@ def get_liturgical_cycle_letter(target_date):
     return cycles[cycle_year % 3]
 
 
+def get_advent_week(title_text, target_date=None):
+    """
+    Returns the Advent week number (1..4) if and only if the celebration is in Advent,
+    otherwise returns None.
+    """
+    nm = (title_text or '').strip().lower()
+    ord_map = {
+        'first': 1, '1st': 1, '1': 1,
+        'second': 2, '2nd': 2, '2': 2,
+        'third': 3, '3rd': 3, '3': 3,
+        'fourth': 4, '4th': 4, '4': 4,
+    }
+
+    if nm:
+        m = (
+            re.search(r'\b(first|second|third|fourth|1st|2nd|3rd|4th|[1-4])\s+sun(?:day)?\s+(?:of|in)\s+advent\b', nm)
+            or re.search(r'\badvent\s*(?:week\s*)?(first|second|third|fourth|1st|2nd|3rd|4th|[1-4])\b', nm)
+            or re.search(r'\b(first|second|third|fourth|1st|2nd|3rd|4th|[1-4])\s+week\s+of\s+advent\b', nm)
+        )
+        if m:
+            return ord_map.get(m.group(1))
+        if 'gaudete' in nm:
+            return 3
+        if 'advent' not in nm:
+            return None
+
+    # Fallback to liturgical date calculation only when title is empty or mentions Advent without a week number
+    if target_date is not None:
+        year = target_date.year
+        advent_1 = None
+        for d in range(27, 31):
+            dt = datetime.date(year, 11, d)
+            if dt.weekday() == 6:
+                advent_1 = dt
+                break
+        if not advent_1:
+            for d in range(1, 4):
+                dt = datetime.date(year, 12, d)
+                if dt.weekday() == 6:
+                    advent_1 = dt
+                    break
+        if advent_1 and advent_1 <= target_date <= datetime.date(year, 12, 24):
+            week = (target_date - advent_1).days // 7 + 1
+            if 1 <= week <= 4:
+                return week
+    return None
+
+
 def resolve_lectionary_psalm_response(title, target_date=None, event_key=''):
     """
     Looks up the Responsorial Psalm refrain text from webapp/psalms.json.
@@ -698,7 +746,7 @@ def get_hymn_shapes(slide):
             pic_shape = s
         elif s.has_text_frame:
             t = s.text_frame.text.strip().lower()
-            if t in ['entrance', 'offertory', 'communion', 'recessional'] or (s.top < 600000 and s.height < 1000000 and ('title' in s.name.lower() or 'text box' in s.name.lower())):
+            if t in ['entrance', 'advent candle', 'offertory', 'communion', 'recessional'] or (s.top < 600000 and s.height < 1000000 and ('title' in s.name.lower() or 'text box' in s.name.lower())):
                 header_shape = s
             else:
                 lyrics_shape = s
@@ -709,6 +757,26 @@ def get_hymn_shapes(slide):
         header_shape = None
 
     return header_shape, lyrics_shape, pic_shape
+
+
+def set_slide_header(header_shape, title_text):
+    """Updates a hymn slide's top header text while preserving the 40pt bold underlined gold style."""
+    if not header_shape or not header_shape.has_text_frame:
+        return
+    tf = header_shape.text_frame
+    tf.clear()
+    p = tf.paragraphs[0]
+    p.alignment = PP_ALIGN.CENTER
+    pPr = p._p.get_or_add_pPr()
+    pPr.set('marL', '0')
+    pPr.set('indent', '0')
+    r = p.add_run()
+    r.text = title_text
+    r.font.name = 'Arial'
+    r.font.size = Pt(40)
+    r.font.bold = True
+    r.font.underline = True
+    r.font.color.rgb = RGBColor(255, 242, 204)
 
 
 def populate_lyrics(lyrics_shape, lines, author=None, font_size=None, pic_shape=None, header_shape=None):
@@ -840,6 +908,21 @@ def clone_slide_to_position(prs, source_slide, insert_before_idx):
         if rel.reltype.endswith('image'):
             new_rid = dest_slide.part.relate_to(rel.target_part, rel.reltype)
             rId_map[rel_id] = new_rid
+
+    # Copy slide background (<p:bg>) if present (critical for divider slides)
+    src_bg = source_slide._element.cSld.find('{http://schemas.openxmlformats.org/presentationml/2006/main}bg')
+    if src_bg is not None:
+        dest_cSld = dest_slide._element.cSld
+        existing_bg = dest_cSld.find('{http://schemas.openxmlformats.org/presentationml/2006/main}bg')
+        if existing_bg is not None:
+            dest_cSld.remove(existing_bg)
+        new_bg = copy.deepcopy(src_bg)
+        for old_rid, new_rid in rId_map.items():
+            for elem in new_bg.xpath(f'.//*[@*="{old_rid}"]'):
+                for attr in elem.attrib:
+                    if elem.attrib[attr] == old_rid:
+                        elem.attrib[attr] = new_rid
+        dest_cSld.insert(0, new_bg)
 
     # Deep copy shapes
     src_spTree = source_slide.shapes._spTree
@@ -1059,22 +1142,42 @@ def update_response_slide(prs, response_lines):
     print(f"[Success] Response slide updated ({font_sz.pt:.0f}pt): {' / '.join(cleaned_lines)}")
 
 
-def expand_template_sections(prs, hymn_setup):
+def expand_template_sections(prs, hymn_setup, advent_week=None):
     """
-    Dynamically expands template slides and section mappings if hymn_setup contains
-    more than 3 offertory hymns or more than 2 communion hymns.
-    Clones slides from existing prototype sections and inserts them with divider slides.
+    Dynamically expands template slides and section mappings:
+    - During Advent (weeks 1..4 only), inserts a 2-slide Advent Candle section
+      (verse + chorus) and trailing divider immediately after the Entrance hymn.
+    - If hymn_setup contains more than 3 offertory hymns or more than 2 communion hymns,
+      clones prototype sections and inserts them with divider slides.
     Returns (expanded_template_sections, optional_hymn_sections).
     """
     sections = [list(item) for item in copy.deepcopy(TEMPLATE_SECTIONS)]
 
-    # Prototypes from initial template:
+    # Prototypes from initial template (captured before any slide insertions):
+    # entrance_hymn: slides 3 (header), 4 (middle), 5 (last with cross); divider: slide 6
     # offertory_3: slides 35, 36, 37; divider: slide 38
     # communion_2: slides 51, 52, 53; divider: slide 54
+    entrance_first_proto = prs.slides[3]
+    entrance_last_proto = prs.slides[5]
+    entrance_divider_proto = prs.slides[6]
     offertory_proto = [prs.slides[35], prs.slides[36], prs.slides[37]]
     off_divider_proto = prs.slides[38]
     communion_proto = [prs.slides[51], prs.slides[52], prs.slides[53]]
     comm_divider_proto = prs.slides[54]
+
+    # Advent Rule: For each week in Advent (1..4) and ONLY in Advent, insert a 2-slide
+    # Advent Candle section (relevant week's verse + chorus) right after the Entrance hymn.
+    if advent_week in (1, 2, 3, 4):
+        confessio_pos = [s[0] for s in sections].index('confessio')
+        insert_pos = sections[confessio_pos][1][0]
+        clone_slide_to_position(prs, entrance_first_proto, insert_pos)
+        clone_slide_to_position(prs, entrance_last_proto, insert_pos + 1)
+        clone_slide_to_position(prs, entrance_divider_proto, insert_pos + 2)
+        sections.insert(confessio_pos, ['advent_candle', [insert_pos, insert_pos + 1]])
+        sections.insert(confessio_pos + 1, ['divider', [insert_pos + 2]])
+        for s in sections[confessio_pos + 2:]:
+            s[1] = [idx + 3 for idx in s[1]]
+        print(f"[Advent Rule] Added 2-slide Advent Candle section for Week {advent_week} (slides {insert_pos}..{insert_pos+2})")
 
     # Check max offertory index in setup
     off_nums = [int(m.group(1)) for k in hymn_setup for m in [re.match(r'^offertory_(\d+)$', k)] if m]
@@ -1371,10 +1474,37 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
     update_response_slide(prs, format_psalm_response(response_text))
 
     # 6. Process Sections (Backwards to preserve slide index stability)
-    template_sections, optional_hymn_sections = expand_template_sections(prs, hymn_setup)
+    advent_week = get_advent_week(title_text, target_date)
+    if advent_week:
+        print(f"[Advent Rule] Detected Advent Week {advent_week} -> will insert 'Advent Candle' (light_the_advent_candle_{advent_week}) after Entrance hymn.")
+
+    template_sections, optional_hymn_sections = expand_template_sections(prs, hymn_setup, advent_week=advent_week)
     sections_reversed = list(reversed(template_sections))
 
     for sec_name, slide_indices in sections_reversed:
+        # Advent Candle (2 slides: relevant week's verse with title "Advent Candle", then chorus)
+        if sec_name == 'advent_candle':
+            advent_hymn_key = f'light_the_advent_candle_{advent_week}'
+            advent_path = resolve_hymn_file(advent_hymn_key)
+            if not advent_path:
+                print(f"[Warning] Advent Candle file '{advent_hymn_key}' not found in assets.")
+                continue
+            verses, author = parse_hymn_markdown(advent_path)
+            if len(verses) < 2:
+                print(f"[Warning] Expected 2 sections (verse + chorus) in '{advent_path}', found {len(verses)}.")
+                continue
+            slide0 = prs.slides[slide_indices[0]]
+            slide1 = prs.slides[slide_indices[1]]
+            h0, l0, _ = get_hymn_shapes(slide0)
+            h1, l1, p1 = get_hymn_shapes(slide1)
+            set_slide_header(h0, "Advent Candle")
+            populate_lyrics(l0, verses[0], header_shape=h0)
+            if h1 and h1 != l1:
+                h1.text_frame.clear()
+            populate_lyrics(l1, verses[1], author=author, pic_shape=p1, header_shape=h1)
+            print(f"[Populate Advent] Section 'advent_candle' with '{advent_hymn_key}' (2 slides: verse + chorus)")
+            continue
+
         # Check if this is one of the 5 mass parts
         if sec_name in MASS_PARTS:
             md_path = os.path.join('assets', 'Masses', mass_folder, MASS_PARTS[sec_name])

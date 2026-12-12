@@ -3,6 +3,8 @@ welcome_message
 divider
 entrance_hymn
 divider
+advent_candle (Advent weeks 1-4 only: 2 slides - verse with title "Advent Candle", then chorus)
+divider (Advent weeks 1-4 only)
 confessio
 divider
 kyrie
