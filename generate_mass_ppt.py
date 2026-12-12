@@ -245,6 +245,93 @@ def resolve_lectionary_psalm_response(title, target_date=None, event_key=''):
     return None
 
 
+def resolve_lectionary_theme(title, target_date=None, event_key=''):
+    """
+    Looks up the Sunday liturgical theme, Scripture readings, and theme tags
+    from webapp/lectionary.json (shared with the webapp recommendation engine).
+    """
+    json_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'webapp', 'lectionary.json')
+    if not os.path.exists(json_path):
+        json_path = 'webapp/lectionary.json'
+    if not os.path.exists(json_path):
+        return None
+
+    try:
+        with open(json_path, 'r', encoding='utf-8') as f:
+            lec = json.load(f)
+    except Exception:
+        return None
+
+    y = get_liturgical_cycle_letter(target_date) if target_date else 'A'
+    ev_k = (event_key or '').lower()
+    nm = (title or '').lower()
+
+    # 1. Ordinary Sunday
+    m = re.search(r'ordsunday(\d+)', ev_k) or re.search(r'(\d+)(?:st|nd|rd|th)?\s+sun(?:day)?\s+(?:in|of)\s+ord(?:inary)?\s+time', nm)
+    if m:
+        w = str(int(m.group(1)))
+        return lec.get('ordinary', {}).get(y, {}).get(w)
+
+    # 2. Christ the King
+    if 'christking' in ev_k or 'christ the king' in nm or 'king of the universe' in nm:
+        return lec.get('ordinary', {}).get(y, {}).get('34')
+
+    # 3. Cycle-specific solemnities
+    if 'trinity' in ev_k or 'trinity' in nm:
+        return lec.get('solemnities', {}).get('trinity', {}).get(y)
+    if 'corpuschristi' in ev_k or 'corpus christi' in nm or 'body and blood' in nm:
+        return lec.get('solemnities', {}).get('corpus_christi', {}).get(y)
+    if 'holyfamily' in ev_k or 'holy family' in nm:
+        return lec.get('solemnities', {}).get('holy_family', {}).get(y)
+
+    # 4. Advent
+    m = re.search(r'advent(\d)', ev_k) or re.search(r'(first|second|third|fourth|1st|2nd|3rd|4th|\d+)(?:st|nd|rd|th)?\s+sun(?:day)?\s+(?:of|in)\s+advent', nm)
+    if m:
+        wMap = {'first': '1', '1st': '1', 'second': '2', '2nd': '2', 'third': '3', '3rd': '3', 'fourth': '4', '4th': '4'}
+        w = wMap.get(m.group(1).lower(), m.group(1))
+        return lec.get('advent', {}).get(y, {}).get(w)
+
+    # 5. Lent & Palm Sunday
+    if 'palmsun' in ev_k or 'palm sunday' in nm or 'palm sun' in nm:
+        return lec.get('lent', {}).get(y, {}).get('palm')
+    m = re.search(r'lent(\d)', ev_k) or re.search(r'(first|second|third|fourth|fifth|1st|2nd|3rd|4th|5th|\d+)(?:st|nd|rd|th)?\s+sun(?:day)?\s+(?:of|in)\s+lent', nm)
+    if m:
+        wMap = {'first': '1', '1st': '1', 'second': '2', '2nd': '2', 'third': '3', '3rd': '3', 'fourth': '4', '4th': '4', 'fifth': '5', '5th': '5'}
+        w = wMap.get(m.group(1).lower(), m.group(1))
+        return lec.get('lent', {}).get(y, {}).get(w)
+
+    # 6. Easter, Ascension & Pentecost
+    if ev_k == 'easter' or 'easter sunday' in nm or 'easter sun' in nm or nm == 'easter':
+        return lec.get('easter', {}).get(y, {}).get('1')
+    if 'ascension' in ev_k or 'ascension' in nm:
+        return lec.get('easter', {}).get(y, {}).get('ascension')
+    if 'pentecost' in ev_k or 'pentecost' in nm:
+        return lec.get('easter', {}).get(y, {}).get('pentecost')
+    m = re.search(r'easter(\d)', ev_k) or re.search(r'(second|third|fourth|fifth|sixth|seventh|2nd|3rd|4th|5th|6th|7th|\d+)(?:st|nd|rd|th)?\s+sun(?:day)?\s+(?:of|in)\s+easter', nm)
+    if m:
+        wMap = {'second': '2', '2nd': '2', 'third': '3', '3rd': '3', 'fourth': '4', '4th': '4', 'fifth': '5', '5th': '5', 'sixth': '6', '6th': '6', 'seventh': '7', '7th': '7'}
+        w = wMap.get(m.group(1).lower(), m.group(1))
+        return lec.get('easter', {}).get(y, {}).get(w)
+
+    # 7. Solemnities & major feasts
+    sol = lec.get('solemnities', {})
+    if 'christmas2' in ev_k or 'second sunday after christmas' in nm or '2nd sunday after christmas' in nm:
+        return sol.get('christmas2')
+    if 'christmas' in ev_k or 'christmas' in nm or 'nativity of the lord' in nm:
+        return sol.get('christmas')
+    if 'marymotherofgod' in ev_k or 'mother of god' in nm:
+        return sol.get('mary_mother_of_god')
+    if 'epiphany' in ev_k or 'epiphany' in nm:
+        return sol.get('epiphany')
+    if 'baptism' in ev_k or 'baptism of the lord' in nm:
+        return lec.get('ordinary', {}).get(y, {}).get('1') or sol.get('baptism')
+    for s_key in ['presentation', 'sacred_heart', 'transfiguration', 'assumption', 'all_saints', 'immaculate_conception']:
+        if s_key.replace('_', '') in ev_k or s_key.replace('_', ' ') in nm:
+            return sol.get(s_key)
+
+    return None
+
+
 def fetch_liturgical_info(target_date):
     """
     Fetches the Catholic liturgical title and Responsorial Psalm response

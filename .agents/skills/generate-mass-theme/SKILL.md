@@ -11,21 +11,25 @@ This skill automates creating a Catholic liturgical divider image for the upcomi
 ## Workflow Steps
 
 ### Step 1: Determine the Target Sunday & Liturgical Info
-Run a quick python check to get the upcoming Sunday date, liturgical title, and Responsorial Psalm:
+Run a quick python check to get the upcoming Sunday date, liturgical title, Responsorial Psalm, and weekly Lectionary theme & Scripture readings (from `webapp/lectionary.json`):
 ```bash
 python3 -c "
 import datetime
-from generate_mass_ppt import get_upcoming_sunday, fetch_liturgical_info, get_liturgical_cycle_letter
+from generate_mass_ppt import get_upcoming_sunday, fetch_liturgical_info, get_liturgical_cycle_letter, resolve_lectionary_theme
 sunday = get_upcoming_sunday()
 title, psalm = fetch_liturgical_info(sunday)
 cycle = get_liturgical_cycle_letter(sunday)
+lec = resolve_lectionary_theme(title, sunday)
 print(f'Sunday: {sunday} (Year {cycle})')
 print(f'Title: {title}')
 print(f'Psalm: {psalm}')
+if lec:
+    print(f'Theme: {lec[\"theme\"]}')
+    print(f'Readings: {lec[\"readings\"]}')
 "
 ```
 
-Look up or query the Gospel and First Reading themes for that Sunday (Year A, B, or C).
+Use the resolved Gospel and First Reading themes for that Sunday (Year A, B, or C).
 
 ### Step 2: Invoke the `image-generator` Subagent
 Use the `invoke_subagent` tool with `typeName="image-generator"`, `role="Liturgical Image Designer"`, and a structured prompt following these strict visual guidelines:

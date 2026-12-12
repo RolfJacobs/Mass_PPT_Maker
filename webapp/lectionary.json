@@ -1,0 +1,1859 @@
+{
+  "theme_labels": {
+    "advent_waiting": "Advent & Coming Lord",
+    "nativity": "Nativity & Christmas",
+    "epiphany_star": "Epiphany & Nations",
+    "shepherd": "Good Shepherd",
+    "bread_eucharist": "Bread of Life & Eucharist",
+    "offering_surrender": "Offering & Surrender",
+    "joy_rejoice": "Joy & Rejoicing",
+    "light": "Christ the Light",
+    "water_thirst": "Living Water & Thirst",
+    "mercy_repentance": "Mercy & Repentance",
+    "cross_passion": "Cross & Passion",
+    "palm_king": "Christ the King",
+    "resurrection": "Resurrection & Easter",
+    "holy_spirit": "Holy Spirit",
+    "mission_call": "Discipleship & Mission",
+    "love_service": "Love & Service",
+    "peace_trust": "Peace & Trust",
+    "word_church_faith": "Word, Faith & Church",
+    "healing_comfort": "Healing & Comfort",
+    "creation_praise": "Praise & Creation",
+    "trinity": "Holy Trinity",
+    "mary": "Mary, Mother of God",
+    "saints_eternity": "Saints & Eternal Life",
+    "family_children": "Family & Children",
+    "sacred_heart": "Sacred Heart & Mercy"
+  },
+  "advent": {
+    "A": {
+      "1": {
+        "theme": "Stay Awake — Walking in the Light of the Lord",
+        "readings": "Is 2:1-5 • Rom 13:11-14 • Mt 24:37-44",
+        "tags": [
+          "advent_waiting",
+          "light",
+          "peace_trust",
+          "word_church_faith"
+        ]
+      },
+      "2": {
+        "theme": "Prepare the Way — John the Baptist & Peaceable Kingdom",
+        "readings": "Is 11:1-10 • Rom 15:4-9 • Mt 3:1-12",
+        "tags": [
+          "advent_waiting",
+          "mercy_repentance",
+          "peace_trust",
+          "holy_spirit"
+        ]
+      },
+      "3": {
+        "theme": "Gaudete Sunday — Rejoice, the Lord Comes to Save",
+        "readings": "Is 35:1-6, 10 • Jas 5:7-10 • Mt 11:2-11",
+        "tags": [
+          "joy_rejoice",
+          "advent_waiting",
+          "healing_comfort",
+          "peace_trust"
+        ]
+      },
+      "4": {
+        "theme": "Emmanuel, God With Us — Joseph's Trust & the Annunciation",
+        "readings": "Is 7:10-14 • Rom 1:1-7 • Mt 1:18-24",
+        "tags": [
+          "advent_waiting",
+          "mary",
+          "peace_trust",
+          "nativity"
+        ]
+      }
+    },
+    "B": {
+      "1": {
+        "theme": "Be Watchful — Come, Lord, and Rend the Heavens",
+        "readings": "Is 63:16-17; 64:1-8 • 1 Cor 1:3-9 • Mk 13:33-37",
+        "tags": [
+          "advent_waiting",
+          "mercy_repentance",
+          "peace_trust",
+          "offering_surrender"
+        ]
+      },
+      "2": {
+        "theme": "Comfort My People — Prepare the Way of the Lord",
+        "readings": "Is 40:1-5, 9-11 • 2 Pt 3:8-14 • Mk 1:1-8",
+        "tags": [
+          "advent_waiting",
+          "shepherd",
+          "healing_comfort",
+          "mercy_repentance"
+        ]
+      },
+      "3": {
+        "theme": "Gaudete Sunday — Rejoice in the Lord & Witness to the Light",
+        "readings": "Is 61:1-2, 10-11 • 1 Thes 5:16-24 • Jn 1:6-8, 19-28",
+        "tags": [
+          "joy_rejoice",
+          "light",
+          "advent_waiting",
+          "holy_spirit"
+        ]
+      },
+      "4": {
+        "theme": "The Annunciation — Mary's Yes & the Everlasting Kingdom",
+        "readings": "2 Sm 7:1-5, 8-12, 14, 16 • Rom 16:25-27 • Lk 1:26-38",
+        "tags": [
+          "mary",
+          "advent_waiting",
+          "joy_rejoice",
+          "palm_king"
+        ]
+      }
+    },
+    "C": {
+      "1": {
+        "theme": "Stand Erect — Your Redemption Is at Hand",
+        "readings": "Jer 33:14-16 • 1 Thes 3:12–4:2 • Lk 21:25-28, 34-36",
+        "tags": [
+          "advent_waiting",
+          "peace_trust",
+          "love_service",
+          "light"
+        ]
+      },
+      "2": {
+        "theme": "Prepare the Way — Every Valley Shall Be Filled",
+        "readings": "Bar 5:1-9 • Phil 1:4-6, 8-11 • Lk 3:1-6",
+        "tags": [
+          "advent_waiting",
+          "mercy_repentance",
+          "joy_rejoice",
+          "peace_trust"
+        ]
+      },
+      "3": {
+        "theme": "Gaudete Sunday — Rejoice in the Lord Always",
+        "readings": "Zep 3:14-18 • Phil 4:4-7 • Lk 3:10-18",
+        "tags": [
+          "joy_rejoice",
+          "advent_waiting",
+          "love_service",
+          "peace_trust"
+        ]
+      },
+      "4": {
+        "theme": "The Visitation — Blessed Are You Among Women",
+        "readings": "Mi 5:1-4 • Heb 10:5-10 • Lk 1:39-45",
+        "tags": [
+          "mary",
+          "joy_rejoice",
+          "advent_waiting",
+          "offering_surrender"
+        ]
+      }
+    }
+  },
+  "lent": {
+    "A": {
+      "1": {
+        "theme": "Temptation in the Desert — God's Word & Mercy",
+        "readings": "Gn 2:7-9; 3:1-7 • Rom 5:12-19 • Mt 4:1-11",
+        "tags": [
+          "mercy_repentance",
+          "word_church_faith",
+          "cross_passion",
+          "peace_trust"
+        ]
+      },
+      "2": {
+        "theme": "The Transfiguration — Listen to My Beloved Son",
+        "readings": "Gn 12:1-4 • 2 Tm 1:8-10 • Mt 17:1-9",
+        "tags": [
+          "light",
+          "word_church_faith",
+          "cross_passion",
+          "peace_trust"
+        ]
+      },
+      "3": {
+        "theme": "The Samaritan Woman — Living Water",
+        "readings": "Ex 17:3-7 • Rom 5:1-2, 5-8 • Jn 4:5-42",
+        "tags": [
+          "water_thirst",
+          "mercy_repentance",
+          "holy_spirit",
+          "love_service"
+        ]
+      },
+      "4": {
+        "theme": "Laetare Sunday — Man Born Blind, Christ the Light",
+        "readings": "1 Sm 16:1, 6-7, 10-13 • Eph 5:8-14 • Jn 9:1-41",
+        "tags": [
+          "light",
+          "shepherd",
+          "healing_comfort",
+          "mercy_repentance"
+        ]
+      },
+      "5": {
+        "theme": "Raising of Lazarus — I Am the Resurrection and the Life",
+        "readings": "Ez 37:12-14 • Rom 8:8-11 • Jn 11:1-45",
+        "tags": [
+          "healing_comfort",
+          "mercy_repentance",
+          "holy_spirit",
+          "saints_eternity"
+        ]
+      },
+      "palm": {
+        "theme": "Palm Sunday of the Passion of the Lord",
+        "readings": "Is 50:4-7 • Phil 2:6-11 • Mt 26:14–27:66",
+        "tags": [
+          "cross_passion",
+          "palm_king",
+          "offering_surrender",
+          "mercy_repentance"
+        ]
+      }
+    },
+    "B": {
+      "1": {
+        "theme": "Forty Days in the Desert — Repent and Believe the Gospel",
+        "readings": "Gn 9:8-15 • 1 Pt 3:18-22 • Mk 1:12-15",
+        "tags": [
+          "mercy_repentance",
+          "cross_passion",
+          "peace_trust",
+          "word_church_faith"
+        ]
+      },
+      "2": {
+        "theme": "The Transfiguration — This Is My Beloved Son",
+        "readings": "Gn 22:1-2, 9-13, 15-18 • Rom 8:31-34 • Mk 9:2-10",
+        "tags": [
+          "light",
+          "offering_surrender",
+          "peace_trust",
+          "cross_passion"
+        ]
+      },
+      "3": {
+        "theme": "Cleansing the Temple — Christ Crucified, Wisdom of God",
+        "readings": "Ex 20:1-17 • 1 Cor 1:22-25 • Jn 2:13-25",
+        "tags": [
+          "cross_passion",
+          "mercy_repentance",
+          "word_church_faith",
+          "offering_surrender"
+        ]
+      },
+      "4": {
+        "theme": "Laetare Sunday — God So Loved the World",
+        "readings": "2 Chr 36:14-16, 19-23 • Eph 2:4-10 • Jn 3:14-21",
+        "tags": [
+          "love_service",
+          "light",
+          "cross_passion",
+          "mercy_repentance"
+        ]
+      },
+      "5": {
+        "theme": "The Grain of Wheat — Drawn Up on the Cross",
+        "readings": "Jer 31:31-34 • Heb 5:7-9 • Jn 12:20-33",
+        "tags": [
+          "cross_passion",
+          "offering_surrender",
+          "mercy_repentance",
+          "love_service"
+        ]
+      },
+      "palm": {
+        "theme": "Palm Sunday of the Passion of the Lord",
+        "readings": "Is 50:4-7 • Phil 2:6-11 • Mk 14:1–15:47",
+        "tags": [
+          "cross_passion",
+          "palm_king",
+          "offering_surrender",
+          "mercy_repentance"
+        ]
+      }
+    },
+    "C": {
+      "1": {
+        "theme": "Temptation in the Desert — Trust in the Lord",
+        "readings": "Dt 26:4-10 • Rom 10:8-13 • Lk 4:1-13",
+        "tags": [
+          "mercy_repentance",
+          "peace_trust",
+          "cross_passion",
+          "word_church_faith"
+        ]
+      },
+      "2": {
+        "theme": "The Transfiguration — The Lord Is My Light and Salvation",
+        "readings": "Gn 15:5-12, 17-18 • Phil 3:17–4:1 • Lk 9:28-36",
+        "tags": [
+          "light",
+          "peace_trust",
+          "word_church_faith",
+          "cross_passion"
+        ]
+      },
+      "3": {
+        "theme": "The Burning Bush & Barren Fig Tree — Call to Conversion",
+        "readings": "Ex 3:1-8, 13-15 • 1 Cor 10:1-6, 10-12 • Lk 13:1-9",
+        "tags": [
+          "mercy_repentance",
+          "healing_comfort",
+          "cross_passion",
+          "love_service"
+        ]
+      },
+      "4": {
+        "theme": "Laetare Sunday — The Prodigal Son & Father's Mercy",
+        "readings": "Jos 5:9-12 • 2 Cor 5:17-21 • Lk 15:1-3, 11-32",
+        "tags": [
+          "mercy_repentance",
+          "love_service",
+          "healing_comfort",
+          "peace_trust"
+        ]
+      },
+      "5": {
+        "theme": "The Woman Caught in Adultery — Doing Something New",
+        "readings": "Is 43:16-21 • Phil 3:8-14 • Jn 8:1-11",
+        "tags": [
+          "mercy_repentance",
+          "water_thirst",
+          "cross_passion",
+          "love_service"
+        ]
+      },
+      "palm": {
+        "theme": "Palm Sunday of the Passion of the Lord",
+        "readings": "Is 50:4-7 • Phil 2:6-11 • Lk 22:14–23:56",
+        "tags": [
+          "cross_passion",
+          "palm_king",
+          "offering_surrender",
+          "mercy_repentance"
+        ]
+      }
+    }
+  },
+  "easter": {
+    "A": {
+      "1": {
+        "theme": "Easter Sunday — The Resurrection of the Lord",
+        "readings": "Acts 10:34, 37-43 • Col 3:1-4 • Jn 20:1-9",
+        "tags": [
+          "resurrection",
+          "joy_rejoice",
+          "light",
+          "creation_praise"
+        ]
+      },
+      "2": {
+        "theme": "Divine Mercy Sunday — Peace Be With You, Doubting Thomas",
+        "readings": "Acts 2:42-47 • 1 Pt 1:3-9 • Jn 20:19-31",
+        "tags": [
+          "resurrection",
+          "peace_trust",
+          "mercy_repentance",
+          "word_church_faith"
+        ]
+      },
+      "3": {
+        "theme": "Road to Emmaus — Known in the Breaking of the Bread",
+        "readings": "Acts 2:14, 22-33 • 1 Pt 1:17-21 • Lk 24:13-35",
+        "tags": [
+          "bread_eucharist",
+          "resurrection",
+          "word_church_faith",
+          "peace_trust"
+        ]
+      },
+      "4": {
+        "theme": "Good Shepherd Sunday — I Am the Gate for the Sheep",
+        "readings": "Acts 2:14, 36-41 • 1 Pt 2:20-25 • Jn 10:1-10",
+        "tags": [
+          "shepherd",
+          "resurrection",
+          "peace_trust",
+          "healing_comfort"
+        ]
+      },
+      "5": {
+        "theme": "I Am the Way, the Truth, and the Life",
+        "readings": "Acts 6:1-7 • 1 Pt 2:4-9 • Jn 14:1-12",
+        "tags": [
+          "word_church_faith",
+          "resurrection",
+          "peace_trust",
+          "saints_eternity"
+        ]
+      },
+      "6": {
+        "theme": "The Promise of the Advocate — If You Love Me",
+        "readings": "Acts 8:5-8, 14-17 • 1 Pt 3:15-18 • Jn 14:15-21",
+        "tags": [
+          "holy_spirit",
+          "love_service",
+          "resurrection",
+          "joy_rejoice"
+        ]
+      },
+      "ascension": {
+        "theme": "The Ascension of the Lord — Go Make Disciples of All Nations",
+        "readings": "Acts 1:1-11 • Eph 1:17-23 • Mt 28:16-20",
+        "tags": [
+          "resurrection",
+          "palm_king",
+          "mission_call",
+          "creation_praise"
+        ]
+      },
+      "7": {
+        "theme": "Jesus' High Priestly Prayer — Eternal Life & Unity",
+        "readings": "Acts 1:12-14 • 1 Pt 4:13-16 • Jn 17:1-11",
+        "tags": [
+          "resurrection",
+          "love_service",
+          "saints_eternity",
+          "holy_spirit"
+        ]
+      },
+      "pentecost": {
+        "theme": "Pentecost Sunday — Send Forth Your Spirit",
+        "readings": "Acts 2:1-11 • 1 Cor 12:3-7, 12-13 • Jn 20:19-23",
+        "tags": [
+          "holy_spirit",
+          "peace_trust",
+          "mission_call",
+          "joy_rejoice"
+        ]
+      }
+    },
+    "B": {
+      "1": {
+        "theme": "Easter Sunday — The Resurrection of the Lord",
+        "readings": "Acts 10:34, 37-43 • Col 3:1-4 • Jn 20:1-9",
+        "tags": [
+          "resurrection",
+          "joy_rejoice",
+          "light",
+          "creation_praise"
+        ]
+      },
+      "2": {
+        "theme": "Divine Mercy Sunday — Peace Be With You",
+        "readings": "Acts 4:32-35 • 1 Jn 5:1-6 • Jn 20:19-31",
+        "tags": [
+          "resurrection",
+          "peace_trust",
+          "mercy_repentance",
+          "love_service"
+        ]
+      },
+      "3": {
+        "theme": "Peace Be With You — Witnesses to the Risen Lord",
+        "readings": "Acts 3:13-15, 17-19 • 1 Jn 2:1-5 • Lk 24:35-48",
+        "tags": [
+          "resurrection",
+          "peace_trust",
+          "light",
+          "mission_call"
+        ]
+      },
+      "4": {
+        "theme": "Good Shepherd Sunday — The Good Shepherd Lays Down His Life",
+        "readings": "Acts 4:8-12 • 1 Jn 3:1-2 • Jn 10:11-18",
+        "tags": [
+          "shepherd",
+          "resurrection",
+          "love_service",
+          "word_church_faith"
+        ]
+      },
+      "5": {
+        "theme": "The True Vine — Remain in Me and Bear Much Fruit",
+        "readings": "Acts 9:26-31 • 1 Jn 3:18-24 • Jn 15:1-8",
+        "tags": [
+          "love_service",
+          "resurrection",
+          "bread_eucharist",
+          "creation_praise"
+        ]
+      },
+      "6": {
+        "theme": "Remain in My Love — No Greater Love",
+        "readings": "Acts 10:25-26, 34-35, 44-48 • 1 Jn 4:7-10 • Jn 15:9-17",
+        "tags": [
+          "love_service",
+          "joy_rejoice",
+          "resurrection",
+          "holy_spirit"
+        ]
+      },
+      "ascension": {
+        "theme": "The Ascension of the Lord — Proclaim the Gospel to Every Creature",
+        "readings": "Acts 1:1-11 • Eph 1:17-23 • Mk 16:15-20",
+        "tags": [
+          "resurrection",
+          "palm_king",
+          "mission_call",
+          "creation_praise"
+        ]
+      },
+      "7": {
+        "theme": "Consecrate Them in the Truth — Praying for Unity",
+        "readings": "Acts 1:15-17, 20-26 • 1 Jn 4:11-16 • Jn 17:11-19",
+        "tags": [
+          "love_service",
+          "word_church_faith",
+          "resurrection",
+          "holy_spirit"
+        ]
+      },
+      "pentecost": {
+        "theme": "Pentecost Sunday — The Spirit of Truth",
+        "readings": "Acts 2:1-11 • Gal 5:16-25 • Jn 15:26-27; 16:12-15",
+        "tags": [
+          "holy_spirit",
+          "peace_trust",
+          "mission_call",
+          "joy_rejoice"
+        ]
+      }
+    },
+    "C": {
+      "1": {
+        "theme": "Easter Sunday — The Resurrection of the Lord",
+        "readings": "Acts 10:34, 37-43 • Col 3:1-4 • Jn 20:1-9",
+        "tags": [
+          "resurrection",
+          "joy_rejoice",
+          "light",
+          "creation_praise"
+        ]
+      },
+      "2": {
+        "theme": "Divine Mercy Sunday — Peace Be With You",
+        "readings": "Acts 5:12-16 • Rev 1:9-13, 17-19 • Jn 20:19-31",
+        "tags": [
+          "resurrection",
+          "peace_trust",
+          "mercy_repentance",
+          "healing_comfort"
+        ]
+      },
+      "3": {
+        "theme": "Breakfast by the Sea — Do You Love Me? Feed My Sheep",
+        "readings": "Acts 5:27-32, 40-41 • Rev 5:11-14 • Jn 21:1-19",
+        "tags": [
+          "love_service",
+          "shepherd",
+          "resurrection",
+          "mission_call"
+        ]
+      },
+      "4": {
+        "theme": "Good Shepherd Sunday — My Sheep Hear My Voice",
+        "readings": "Acts 13:14, 43-52 • Rev 7:9, 14-17 • Jn 10:27-30",
+        "tags": [
+          "shepherd",
+          "resurrection",
+          "saints_eternity",
+          "peace_trust"
+        ]
+      },
+      "5": {
+        "theme": "A New Commandment — Love One Another",
+        "readings": "Acts 14:21-27 • Rev 21:1-5 • Jn 13:31-35",
+        "tags": [
+          "love_service",
+          "resurrection",
+          "saints_eternity",
+          "creation_praise"
+        ]
+      },
+      "6": {
+        "theme": "Peace I Leave With You — The Advocate Will Teach You",
+        "readings": "Acts 15:1-2, 22-29 • Rev 21:10-14, 22-23 • Jn 14:23-29",
+        "tags": [
+          "peace_trust",
+          "holy_spirit",
+          "love_service",
+          "resurrection"
+        ]
+      },
+      "ascension": {
+        "theme": "The Ascension of the Lord — Clothed With Power from on High",
+        "readings": "Acts 1:1-11 • Eph 1:17-23 • Lk 24:46-53",
+        "tags": [
+          "resurrection",
+          "palm_king",
+          "mission_call",
+          "joy_rejoice"
+        ]
+      },
+      "7": {
+        "theme": "That They May All Be One — Come, Lord Jesus",
+        "readings": "Acts 7:55-60 • Rev 22:12-14, 16-20 • Jn 17:20-26",
+        "tags": [
+          "love_service",
+          "resurrection",
+          "saints_eternity",
+          "word_church_faith"
+        ]
+      },
+      "pentecost": {
+        "theme": "Pentecost Sunday — Receive the Holy Spirit",
+        "readings": "Acts 2:1-11 • Rom 8:8-17 • Jn 14:15-16, 23-26",
+        "tags": [
+          "holy_spirit",
+          "peace_trust",
+          "mission_call",
+          "joy_rejoice"
+        ]
+      }
+    }
+  },
+  "ordinary": {
+    "A": {
+      "1": {
+        "theme": "The Baptism of the Lord — This Is My Beloved Son",
+        "readings": "Is 42:1-4, 6-7 • Acts 10:34-38 • Mt 3:13-17",
+        "tags": [
+          "water_thirst",
+          "holy_spirit",
+          "light",
+          "peace_trust"
+        ]
+      },
+      "2": {
+        "theme": "Behold the Lamb of God — Light to the Nations",
+        "readings": "Is 49:3, 5-6 • 1 Cor 1:1-3 • Jn 1:29-34",
+        "tags": [
+          "light",
+          "holy_spirit",
+          "mission_call",
+          "offering_surrender"
+        ]
+      },
+      "3": {
+        "theme": "Call of the First Disciples — Light Shines in Darkness",
+        "readings": "Is 8:23–9:3 • 1 Cor 1:10-13, 17 • Mt 4:12-23",
+        "tags": [
+          "mission_call",
+          "light",
+          "love_service",
+          "word_church_faith"
+        ]
+      },
+      "4": {
+        "theme": "The Beatitudes — Blessed Are the Poor in Spirit",
+        "readings": "Zep 2:3; 3:12-13 • 1 Cor 1:26-31 • Mt 5:1-12",
+        "tags": [
+          "peace_trust",
+          "love_service",
+          "joy_rejoice",
+          "saints_eternity"
+        ]
+      },
+      "5": {
+        "theme": "Salt of the Earth and Light of the World",
+        "readings": "Is 58:7-10 • 1 Cor 2:1-5 • Mt 5:13-16",
+        "tags": [
+          "light",
+          "love_service",
+          "mission_call",
+          "creation_praise"
+        ]
+      },
+      "6": {
+        "theme": "Fulfilling the Law — Reconciliation & Wisdom",
+        "readings": "Sir 15:15-20 • 1 Cor 2:6-10 • Mt 5:17-37",
+        "tags": [
+          "word_church_faith",
+          "peace_trust",
+          "love_service",
+          "mercy_repentance"
+        ]
+      },
+      "7": {
+        "theme": "Love Your Enemies — Be Holy as God Is Holy",
+        "readings": "Lv 19:1-2, 17-18 • 1 Cor 3:16-23 • Mt 5:38-48",
+        "tags": [
+          "love_service",
+          "mercy_repentance",
+          "peace_trust",
+          "holy_spirit"
+        ]
+      },
+      "8": {
+        "theme": "Seek First the Kingdom of God — Do Not Worry",
+        "readings": "Is 49:14-15 • 1 Cor 4:1-5 • Mt 6:24-34",
+        "tags": [
+          "peace_trust",
+          "word_church_faith",
+          "offering_surrender",
+          "creation_praise"
+        ]
+      },
+      "9": {
+        "theme": "House Built on Rock — Hearing and Doing the Word",
+        "readings": "Dt 11:18, 26-28 • Rom 3:21-25, 28 • Mt 7:21-27",
+        "tags": [
+          "word_church_faith",
+          "peace_trust",
+          "offering_surrender",
+          "creation_praise"
+        ]
+      },
+      "10": {
+        "theme": "Call of Matthew — I Desire Mercy, Not Sacrifice",
+        "readings": "Hos 6:3-6 • Rom 4:18-25 • Mt 9:9-13",
+        "tags": [
+          "mercy_repentance",
+          "mission_call",
+          "healing_comfort",
+          "love_service"
+        ]
+      },
+      "11": {
+        "theme": "The Harvest Is Abundant — Sending the Twelve",
+        "readings": "Ex 19:2-6 • Rom 5:6-11 • Mt 9:36–10:8",
+        "tags": [
+          "mission_call",
+          "shepherd",
+          "love_service",
+          "healing_comfort"
+        ]
+      },
+      "12": {
+        "theme": "Do Not Be Afraid — Every Hair Is Counted",
+        "readings": "Jer 20:10-13 • Rom 5:12-15 • Mt 10:26-33",
+        "tags": [
+          "peace_trust",
+          "healing_comfort",
+          "word_church_faith",
+          "mission_call"
+        ]
+      },
+      "13": {
+        "theme": "Take Up Your Cross — Welcoming Christ in Others",
+        "readings": "2 Kgs 4:8-11, 14-16 • Rom 6:3-4, 8-11 • Mt 10:37-42",
+        "tags": [
+          "mission_call",
+          "love_service",
+          "offering_surrender",
+          "water_thirst"
+        ]
+      },
+      "14": {
+        "theme": "Come to Me, All Who Labor — Gentle and Humble of Heart",
+        "readings": "Zec 9:9-10 • Rom 8:9, 11-13 • Mt 11:25-30",
+        "tags": [
+          "healing_comfort",
+          "peace_trust",
+          "sacred_heart",
+          "holy_spirit"
+        ]
+      },
+      "15": {
+        "theme": "Parable of the Sower — The Word Bears Fruit",
+        "readings": "Is 55:10-11 • Rom 8:18-23 • Mt 13:1-23",
+        "tags": [
+          "word_church_faith",
+          "creation_praise",
+          "offering_surrender",
+          "water_thirst"
+        ]
+      },
+      "16": {
+        "theme": "The Wheat and the Weeds — Mustard Seed & Patience of God",
+        "readings": "Wis 12:13, 16-19 • Rom 8:26-27 • Mt 13:24-43",
+        "tags": [
+          "mercy_repentance",
+          "word_church_faith",
+          "holy_spirit",
+          "peace_trust"
+        ]
+      },
+      "17": {
+        "theme": "The Pearl of Great Price — Treasure of the Kingdom",
+        "readings": "1 Kgs 3:5, 7-12 • Rom 8:28-30 • Mt 13:44-52",
+        "tags": [
+          "word_church_faith",
+          "offering_surrender",
+          "joy_rejoice",
+          "peace_trust"
+        ]
+      },
+      "18": {
+        "theme": "Feeding the Five Thousand — Nothing Separates Us From God's Love",
+        "readings": "Is 55:1-3 • Rom 8:35, 37-39 • Mt 14:13-21",
+        "tags": [
+          "bread_eucharist",
+          "love_service",
+          "healing_comfort",
+          "water_thirst"
+        ]
+      },
+      "19": {
+        "theme": "Jesus Walks on Water — Take Courage, Do Not Be Afraid",
+        "readings": "1 Kgs 19:9, 11-13 • Rom 9:1-5 • Mt 14:22-33",
+        "tags": [
+          "peace_trust",
+          "word_church_faith",
+          "healing_comfort",
+          "water_thirst"
+        ]
+      },
+      "20": {
+        "theme": "The Canaanite Woman — Great Is Your Faith, House of Prayer for All",
+        "readings": "Is 56:1, 6-7 • Rom 11:13-15, 29-32 • Mt 15:21-28",
+        "tags": [
+          "word_church_faith",
+          "healing_comfort",
+          "mercy_repentance",
+          "creation_praise"
+        ]
+      },
+      "21": {
+        "theme": "Peter's Confession — Upon This Rock I Will Build My Church",
+        "readings": "Is 22:19-23 • Rom 11:33-36 • Mt 16:13-20",
+        "tags": [
+          "word_church_faith",
+          "palm_king",
+          "creation_praise",
+          "offering_surrender"
+        ]
+      },
+      "22": {
+        "theme": "Take Up Your Cross & Follow Me — Living Sacrifice",
+        "readings": "Jer 20:7-9 • Rom 12:1-2 • Mt 16:21-27",
+        "tags": [
+          "offering_surrender",
+          "mission_call",
+          "cross_passion",
+          "water_thirst"
+        ]
+      },
+      "23": {
+        "theme": "Fraternal Correction — Where Two or Three Are Gathered",
+        "readings": "Ez 33:7-9 • Rom 13:8-10 • Mt 18:15-20",
+        "tags": [
+          "love_service",
+          "peace_trust",
+          "word_church_faith",
+          "mercy_repentance"
+        ]
+      },
+      "24": {
+        "theme": "Forgive Seventy-Seven Times — The Lord Is Kind and Merciful",
+        "readings": "Sir 27:30–28:7 • Rom 14:7-9 • Mt 18:21-35",
+        "tags": [
+          "mercy_repentance",
+          "love_service",
+          "peace_trust",
+          "offering_surrender"
+        ]
+      },
+      "25": {
+        "theme": "Workers in the Vineyard — God's Generous Mercy",
+        "readings": "Is 55:6-9 • Phil 1:20-24, 27 • Mt 20:1-16",
+        "tags": [
+          "mercy_repentance",
+          "love_service",
+          "creation_praise",
+          "peace_trust"
+        ]
+      },
+      "26": {
+        "theme": "The Two Sons — Humility and Obedience of Christ",
+        "readings": "Ez 18:25-28 • Phil 2:1-11 • Mt 21:28-32",
+        "tags": [
+          "mercy_repentance",
+          "offering_surrender",
+          "palm_king",
+          "love_service"
+        ]
+      },
+      "27": {
+        "theme": "The Vineyard of the Lord — The Peace of God",
+        "readings": "Is 5:1-7 • Phil 4:6-9 • Mt 21:33-43",
+        "tags": [
+          "peace_trust",
+          "word_church_faith",
+          "offering_surrender",
+          "love_service"
+        ]
+      },
+      "28": {
+        "theme": "The Wedding Banquet — The Lord Is My Shepherd",
+        "readings": "Is 25:6-10 • Phil 4:12-14, 19-20 • Mt 22:1-14",
+        "tags": [
+          "shepherd",
+          "bread_eucharist",
+          "joy_rejoice",
+          "saints_eternity"
+        ]
+      },
+      "29": {
+        "theme": "Render Unto God What Belongs to God",
+        "readings": "Is 45:1, 4-6 • 1 Thes 1:1-5 • Mt 22:15-21",
+        "tags": [
+          "offering_surrender",
+          "palm_king",
+          "creation_praise",
+          "word_church_faith"
+        ]
+      },
+      "30": {
+        "theme": "The Greatest Commandment — Love God and Neighbor",
+        "readings": "Ex 22:20-26 • 1 Thes 1:5-10 • Mt 22:34-40",
+        "tags": [
+          "love_service",
+          "peace_trust",
+          "offering_surrender",
+          "creation_praise"
+        ]
+      },
+      "31": {
+        "theme": "The Greatest Among You Must Be Your Servant",
+        "readings": "Mal 1:14–2:2, 8-10 • 1 Thes 2:7-9, 13 • Mt 23:1-12",
+        "tags": [
+          "love_service",
+          "peace_trust",
+          "mission_call",
+          "word_church_faith"
+        ]
+      },
+      "32": {
+        "theme": "The Ten Virgins — Stay Awake, My Soul Thirsts for You",
+        "readings": "Wis 6:12-16 • 1 Thes 4:13-18 • Mt 25:1-13",
+        "tags": [
+          "light",
+          "water_thirst",
+          "saints_eternity",
+          "peace_trust"
+        ]
+      },
+      "33": {
+        "theme": "Parable of the Talents — Faithful Stewardship",
+        "readings": "Prv 31:10-13, 19-20, 30-31 • 1 Thes 5:1-6 • Mt 25:14-30",
+        "tags": [
+          "offering_surrender",
+          "mission_call",
+          "light",
+          "love_service"
+        ]
+      },
+      "34": {
+        "theme": "Christ the King — Whatsoever You Do to the Least",
+        "readings": "Ez 34:11-12, 15-17 • 1 Cor 15:20-26, 28 • Mt 25:31-46",
+        "tags": [
+          "palm_king",
+          "shepherd",
+          "love_service",
+          "creation_praise"
+        ]
+      }
+    },
+    "B": {
+      "1": {
+        "theme": "The Baptism of the Lord — You Are My Beloved Son",
+        "readings": "Is 55:1-11 • 1 Jn 5:1-9 • Mk 1:7-11",
+        "tags": [
+          "water_thirst",
+          "holy_spirit",
+          "peace_trust",
+          "word_church_faith"
+        ]
+      },
+      "2": {
+        "theme": "Call of Samuel & First Disciples — Speak Lord, Come and See",
+        "readings": "1 Sm 3:3-10, 19 • 1 Cor 6:13-15, 17-20 • Jn 1:35-42",
+        "tags": [
+          "mission_call",
+          "offering_surrender",
+          "word_church_faith",
+          "love_service"
+        ]
+      },
+      "3": {
+        "theme": "Call of the Fishermen — Come After Me",
+        "readings": "Jon 3:1-5, 10 • 1 Cor 7:29-31 • Mk 1:14-20",
+        "tags": [
+          "mission_call",
+          "mercy_repentance",
+          "word_church_faith",
+          "offering_surrender"
+        ]
+      },
+      "4": {
+        "theme": "Teaching With Authority — Healing in Capernaum",
+        "readings": "Dt 18:15-20 • 1 Cor 7:32-35 • Mk 1:21-28",
+        "tags": [
+          "word_church_faith",
+          "healing_comfort",
+          "creation_praise",
+          "peace_trust"
+        ]
+      },
+      "5": {
+        "theme": "Healing Peter's Mother-in-Law — Healing the Brokenhearted",
+        "readings": "Jb 7:1-4, 6-7 • 1 Cor 9:16-19, 22-23 • Mk 1:29-39",
+        "tags": [
+          "healing_comfort",
+          "mission_call",
+          "peace_trust",
+          "creation_praise"
+        ]
+      },
+      "6": {
+        "theme": "Cleansing of the Leper — Compassionate Healing",
+        "readings": "Lv 13:1-2, 44-46 • 1 Cor 10:31–11:1 • Mk 1:40-45",
+        "tags": [
+          "healing_comfort",
+          "mercy_repentance",
+          "love_service",
+          "joy_rejoice"
+        ]
+      },
+      "7": {
+        "theme": "Healing of the Paralytic — Your Sins Are Forgiven",
+        "readings": "Is 43:18-19, 21-25 • 2 Cor 1:18-22 • Mk 2:1-12",
+        "tags": [
+          "mercy_repentance",
+          "healing_comfort",
+          "water_thirst",
+          "creation_praise"
+        ]
+      },
+      "8": {
+        "theme": "New Wine in New Wineskins — Espoused in Love and Mercy",
+        "readings": "Hos 2:16-17, 21-22 • 2 Cor 3:1-6 • Mk 2:18-22",
+        "tags": [
+          "love_service",
+          "mercy_repentance",
+          "joy_rejoice",
+          "holy_spirit"
+        ]
+      },
+      "9": {
+        "theme": "Lord of the Sabbath — Light Shines Out of Darkness",
+        "readings": "Dt 5:12-15 • 2 Cor 4:6-11 • Mk 2:23–3:6",
+        "tags": [
+          "light",
+          "healing_comfort",
+          "creation_praise",
+          "peace_trust"
+        ]
+      },
+      "10": {
+        "theme": "A Kingdom Divided Cannot Stand — Eternal Glory",
+        "readings": "Gn 3:9-15 • 2 Cor 4:13–5:1 • Mk 3:20-35",
+        "tags": [
+          "mercy_repentance",
+          "family_children",
+          "word_church_faith",
+          "saints_eternity"
+        ]
+      },
+      "11": {
+        "theme": "The Mustard Seed — Walking by Faith, Not by Sight",
+        "readings": "Ez 17:22-24 • 2 Cor 5:6-10 • Mk 4:26-34",
+        "tags": [
+          "word_church_faith",
+          "creation_praise",
+          "peace_trust",
+          "offering_surrender"
+        ]
+      },
+      "12": {
+        "theme": "Calming the Storm — Peace, Be Still!",
+        "readings": "Jb 38:1, 8-11 • 2 Cor 5:14-17 • Mk 4:35-41",
+        "tags": [
+          "peace_trust",
+          "healing_comfort",
+          "love_service",
+          "creation_praise"
+        ]
+      },
+      "13": {
+        "theme": "Jairus' Daughter & Healing Woman — Do Not Be Afraid, Have Faith",
+        "readings": "Wis 1:13-15; 2:23-24 • 2 Cor 8:7, 9, 13-15 • Mk 5:21-43",
+        "tags": [
+          "healing_comfort",
+          "word_church_faith",
+          "peace_trust",
+          "love_service"
+        ]
+      },
+      "14": {
+        "theme": "Prophet Without Honor — My Grace Is Sufficient for You",
+        "readings": "Ez 2:2-5 • 2 Cor 12:7-10 • Mk 6:1-6",
+        "tags": [
+          "mercy_repentance",
+          "peace_trust",
+          "word_church_faith",
+          "mission_call"
+        ]
+      },
+      "15": {
+        "theme": "Sending Out the Twelve Two by Two — Chosen in Christ",
+        "readings": "Am 7:12-15 • Eph 1:3-14 • Mk 6:7-13",
+        "tags": [
+          "mission_call",
+          "mercy_repentance",
+          "creation_praise",
+          "peace_trust"
+        ]
+      },
+      "16": {
+        "theme": "Come Away and Rest — Sheep Without a Shepherd",
+        "readings": "Jer 23:1-6 • Eph 2:13-18 • Mk 6:30-34",
+        "tags": [
+          "shepherd",
+          "peace_trust",
+          "healing_comfort",
+          "love_service"
+        ]
+      },
+      "17": {
+        "theme": "Multiplication of Loaves — One Body, One Spirit",
+        "readings": "2 Kgs 4:42-44 • Eph 4:1-6 • Jn 6:1-15",
+        "tags": [
+          "bread_eucharist",
+          "love_service",
+          "offering_surrender",
+          "peace_trust"
+        ]
+      },
+      "18": {
+        "theme": "I Am the Bread of Life — Bread From Heaven",
+        "readings": "Ex 16:2-4, 12-15 • Eph 4:17, 20-24 • Jn 6:24-35",
+        "tags": [
+          "bread_eucharist",
+          "water_thirst",
+          "offering_surrender",
+          "word_church_faith"
+        ]
+      },
+      "19": {
+        "theme": "The Living Bread Come Down From Heaven",
+        "readings": "1 Kgs 19:4-8 • Eph 4:30–5:2 • Jn 6:41-51",
+        "tags": [
+          "bread_eucharist",
+          "love_service",
+          "healing_comfort",
+          "peace_trust"
+        ]
+      },
+      "20": {
+        "theme": "Whoever Eats This Bread Will Live Forever",
+        "readings": "Prv 9:1-6 • Eph 5:15-20 • Jn 6:51-58",
+        "tags": [
+          "bread_eucharist",
+          "saints_eternity",
+          "creation_praise",
+          "joy_rejoice"
+        ]
+      },
+      "21": {
+        "theme": "To Whom Shall We Go? You Have the Words of Eternal Life",
+        "readings": "Jos 24:1-2, 15-18 • Eph 5:21-32 • Jn 6:60-69",
+        "tags": [
+          "word_church_faith",
+          "bread_eucharist",
+          "offering_surrender",
+          "holy_spirit"
+        ]
+      },
+      "22": {
+        "theme": "Be Doers of the Word — Purity of Heart",
+        "readings": "Dt 4:1-2, 6-8 • Jas 1:17-18, 21-22, 27 • Mk 7:1-8, 14-15, 21-23",
+        "tags": [
+          "word_church_faith",
+          "love_service",
+          "mercy_repentance",
+          "offering_surrender"
+        ]
+      },
+      "23": {
+        "theme": "Ephphatha, Be Opened! — Healing the Deaf Man",
+        "readings": "Is 35:4-7 • Jas 2:1-5 • Mk 7:31-37",
+        "tags": [
+          "healing_comfort",
+          "creation_praise",
+          "water_thirst",
+          "love_service"
+        ]
+      },
+      "24": {
+        "theme": "Who Do You Say I Am? — Take Up Your Cross",
+        "readings": "Is 50:5-9 • Jas 2:14-18 • Mk 8:27-35",
+        "tags": [
+          "mission_call",
+          "cross_passion",
+          "love_service",
+          "word_church_faith"
+        ]
+      },
+      "25": {
+        "theme": "Whoever Wishes to Be First Must Be Servant of All",
+        "readings": "Wis 2:12, 17-20 • Jas 3:16–4:3 • Mk 9:30-37",
+        "tags": [
+          "love_service",
+          "family_children",
+          "peace_trust",
+          "mission_call"
+        ]
+      },
+      "26": {
+        "theme": "Whoever Is Not Against Us Is for Us — The Spirit Blows Freely",
+        "readings": "Nm 11:25-29 • Jas 5:1-6 • Mk 9:38-43, 45, 47-48",
+        "tags": [
+          "holy_spirit",
+          "love_service",
+          "word_church_faith",
+          "mission_call"
+        ]
+      },
+      "27": {
+        "theme": "What God Has Joined Together — Let the Children Come",
+        "readings": "Gn 2:18-24 • Heb 2:9-11 • Mk 10:2-16",
+        "tags": [
+          "family_children",
+          "love_service",
+          "peace_trust",
+          "creation_praise"
+        ]
+      },
+      "28": {
+        "theme": "The Rich Young Man — Go, Sell What You Have & Follow Me",
+        "readings": "Wis 7:7-11 • Heb 4:12-13 • Mk 10:17-30",
+        "tags": [
+          "offering_surrender",
+          "mission_call",
+          "word_church_faith",
+          "love_service"
+        ]
+      },
+      "29": {
+        "theme": "The Son of Man Came to Serve and Give His Life",
+        "readings": "Is 53:10-11 • Heb 4:14-16 • Mk 10:35-45",
+        "tags": [
+          "love_service",
+          "offering_surrender",
+          "mercy_repentance",
+          "peace_trust"
+        ]
+      },
+      "30": {
+        "theme": "Blind Bartimaeus — Master, I Want to See!",
+        "readings": "Jer 31:7-9 • Heb 5:1-6 • Mk 10:46-52",
+        "tags": [
+          "healing_comfort",
+          "light",
+          "joy_rejoice",
+          "mission_call"
+        ]
+      },
+      "31": {
+        "theme": "The Greatest Commandment — Love God and Your Neighbor",
+        "readings": "Dt 6:2-6 • Heb 7:23-28 • Mk 12:28-34",
+        "tags": [
+          "love_service",
+          "offering_surrender",
+          "word_church_faith",
+          "creation_praise"
+        ]
+      },
+      "32": {
+        "theme": "The Widow's Mite — Giving From All We Have",
+        "readings": "1 Kgs 17:10-16 • Heb 9:24-28 • Mk 12:38-44",
+        "tags": [
+          "offering_surrender",
+          "love_service",
+          "peace_trust",
+          "creation_praise"
+        ]
+      },
+      "33": {
+        "theme": "The Son of Man Coming in Glory — My Words Will Not Pass Away",
+        "readings": "Dn 12:1-3 • Heb 10:11-14, 18 • Mk 13:24-32",
+        "tags": [
+          "saints_eternity",
+          "palm_king",
+          "peace_trust",
+          "word_church_faith"
+        ]
+      },
+      "34": {
+        "theme": "Christ the King — My Kingdom Does Not Belong to This World",
+        "readings": "Dn 7:13-14 • Rev 1:5-8 • Jn 18:33-37",
+        "tags": [
+          "palm_king",
+          "creation_praise",
+          "word_church_faith",
+          "resurrection"
+        ]
+      }
+    },
+    "C": {
+      "1": {
+        "theme": "The Baptism of the Lord — The Holy Spirit Descended Upon Him",
+        "readings": "Is 40:1-5, 9-11 • Ti 2:11-14; 3:4-7 • Lk 3:15-16, 21-22",
+        "tags": [
+          "water_thirst",
+          "holy_spirit",
+          "shepherd",
+          "peace_trust"
+        ]
+      },
+      "2": {
+        "theme": "The Wedding at Cana — Do Whatever He Tells You",
+        "readings": "Is 62:1-5 • 1 Cor 12:4-11 • Jn 2:1-11",
+        "tags": [
+          "joy_rejoice",
+          "mary",
+          "holy_spirit",
+          "bread_eucharist"
+        ]
+      },
+      "3": {
+        "theme": "The Spirit of the Lord Is Upon Me — One Body in Christ",
+        "readings": "Neh 8:2-6, 8-10 • 1 Cor 12:12-30 • Lk 1:1-4; 4:14-21",
+        "tags": [
+          "holy_spirit",
+          "word_church_faith",
+          "mission_call",
+          "joy_rejoice"
+        ]
+      },
+      "4": {
+        "theme": "Love Never Fails — Prophet Sent to All Nations",
+        "readings": "Jer 1:4-5, 17-19 • 1 Cor 12:31–13:13 • Lk 4:21-30",
+        "tags": [
+          "love_service",
+          "mission_call",
+          "peace_trust",
+          "word_church_faith"
+        ]
+      },
+      "5": {
+        "theme": "Here I Am, Send Me — Put Out Into Deep Water",
+        "readings": "Is 6:1-8 • 1 Cor 15:1-11 • Lk 5:1-11",
+        "tags": [
+          "mission_call",
+          "offering_surrender",
+          "creation_praise",
+          "word_church_faith"
+        ]
+      },
+      "6": {
+        "theme": "The Beatitudes on the Plain — Blessed Who Trust in the Lord",
+        "readings": "Jer 17:5-8 • 1 Cor 15:12, 16-20 • Lk 6:17, 20-26",
+        "tags": [
+          "peace_trust",
+          "joy_rejoice",
+          "resurrection",
+          "water_thirst"
+        ]
+      },
+      "7": {
+        "theme": "Be Merciful as Your Father Is Merciful — Love Your Enemies",
+        "readings": "1 Sm 26:2, 7-9, 12-13, 22-23 • 1 Cor 15:45-49 • Lk 6:27-38",
+        "tags": [
+          "mercy_repentance",
+          "love_service",
+          "peace_trust",
+          "healing_comfort"
+        ]
+      },
+      "8": {
+        "theme": "A Good Tree Bears Good Fruit — Victory in Christ",
+        "readings": "Sir 27:4-7 • 1 Cor 15:54-58 • Lk 6:39-45",
+        "tags": [
+          "word_church_faith",
+          "love_service",
+          "creation_praise",
+          "offering_surrender"
+        ]
+      },
+      "9": {
+        "theme": "The Centurion's Faith — Say the Word and My Servant Will Be Healed",
+        "readings": "1 Kgs 8:41-43 • Gal 1:1-2, 6-10 • Lk 7:1-10",
+        "tags": [
+          "word_church_faith",
+          "healing_comfort",
+          "mission_call",
+          "creation_praise"
+        ]
+      },
+      "10": {
+        "theme": "Raising the Widow's Son at Nain — Compassion of the Lord",
+        "readings": "1 Kgs 17:17-24 • Gal 1:11-19 • Lk 7:11-17",
+        "tags": [
+          "healing_comfort",
+          "creation_praise",
+          "mercy_repentance",
+          "joy_rejoice"
+        ]
+      },
+      "11": {
+        "theme": "The Sinful Woman Forgiven — Her Many Sins Are Forgiven",
+        "readings": "2 Sm 12:7-10, 13 • Gal 2:16, 19-21 • Lk 7:36–8:3",
+        "tags": [
+          "mercy_repentance",
+          "love_service",
+          "offering_surrender",
+          "cross_passion"
+        ]
+      },
+      "12": {
+        "theme": "Take Up Your Cross Daily — My Soul Thirsts for You",
+        "readings": "Zec 12:10-11; 13:1 • Gal 3:26-29 • Lk 9:18-24",
+        "tags": [
+          "water_thirst",
+          "mission_call",
+          "cross_passion",
+          "offering_surrender"
+        ]
+      },
+      "13": {
+        "theme": "Follow Me — Called for Freedom in the Spirit",
+        "readings": "1 Kgs 19:16, 19-21 • Gal 5:1, 13-18 • Lk 9:51-62",
+        "tags": [
+          "mission_call",
+          "holy_spirit",
+          "peace_trust",
+          "offering_surrender"
+        ]
+      },
+      "14": {
+        "theme": "Sending the Seventy-Two — Peace to This Household",
+        "readings": "Is 66:10-14 • Gal 6:14-18 • Lk 10:1-12, 17-20",
+        "tags": [
+          "mission_call",
+          "peace_trust",
+          "joy_rejoice",
+          "cross_passion"
+        ]
+      },
+      "15": {
+        "theme": "The Good Samaritan — Go and Do Likewise",
+        "readings": "Dt 30:10-14 • Col 1:15-20 • Lk 10:25-37",
+        "tags": [
+          "love_service",
+          "healing_comfort",
+          "mission_call",
+          "word_church_faith"
+        ]
+      },
+      "16": {
+        "theme": "Martha and Mary — Choosing the Better Part",
+        "readings": "Gn 18:1-10 • Col 1:24-28 • Lk 10:38-42",
+        "tags": [
+          "peace_trust",
+          "word_church_faith",
+          "love_service",
+          "offering_surrender"
+        ]
+      },
+      "17": {
+        "theme": "Lord, Teach Us to Pray — Ask and You Will Receive",
+        "readings": "Gn 18:20-32 • Col 2:12-14 • Lk 11:1-13",
+        "tags": [
+          "peace_trust",
+          "holy_spirit",
+          "word_church_faith",
+          "healing_comfort"
+        ]
+      },
+      "18": {
+        "theme": "Rich in What Matters to God — Set Your Heart on Things Above",
+        "readings": "Eccl 1:2; 2:21-23 • Col 3:1-5, 9-11 • Lk 12:13-21",
+        "tags": [
+          "offering_surrender",
+          "saints_eternity",
+          "peace_trust",
+          "word_church_faith"
+        ]
+      },
+      "19": {
+        "theme": "Do Not Be Afraid, Little Flock — Faith Is the Realization",
+        "readings": "Wis 18:6-9 • Heb 11:1-2, 8-19 • Lk 12:32-48",
+        "tags": [
+          "word_church_faith",
+          "peace_trust",
+          "shepherd",
+          "light"
+        ]
+      },
+      "20": {
+        "theme": "Fire on the Earth — Keep Your Eyes Fixed on Jesus",
+        "readings": "Jer 38:4-6, 8-10 • Heb 12:1-4 • Lk 12:49-53",
+        "tags": [
+          "mission_call",
+          "peace_trust",
+          "holy_spirit",
+          "cross_passion"
+        ]
+      },
+      "21": {
+        "theme": "The Narrow Gate — People Will Come From East and West",
+        "readings": "Is 66:18-21 • Heb 12:5-7, 11-13 • Lk 13:22-30",
+        "tags": [
+          "mission_call",
+          "saints_eternity",
+          "word_church_faith",
+          "creation_praise"
+        ]
+      },
+      "22": {
+        "theme": "Humility at the Banquet — Invite the Poor",
+        "readings": "Sir 3:17-18, 20, 28-29 • Heb 12:18-19, 22-24 • Lk 14:1, 7-14",
+        "tags": [
+          "love_service",
+          "bread_eucharist",
+          "saints_eternity",
+          "peace_trust"
+        ]
+      },
+      "23": {
+        "theme": "Cost of Discipleship — Carrying Your Cross",
+        "readings": "Wis 9:13-18 • Phlm 9-10, 12-17 • Lk 14:25-33",
+        "tags": [
+          "mission_call",
+          "offering_surrender",
+          "peace_trust",
+          "word_church_faith"
+        ]
+      },
+      "24": {
+        "theme": "The Lost Sheep & Prodigal Son — Rejoice, the Lost Is Found",
+        "readings": "Ex 32:7-11, 13-14 • 1 Tm 1:12-17 • Lk 15:1-32",
+        "tags": [
+          "mercy_repentance",
+          "shepherd",
+          "joy_rejoice",
+          "love_service"
+        ]
+      },
+      "25": {
+        "theme": "Trustworthy Steward — Serving God Alone",
+        "readings": "Am 8:4-7 • 1 Tm 2:1-8 • Lk 16:1-13",
+        "tags": [
+          "offering_surrender",
+          "love_service",
+          "creation_praise",
+          "word_church_faith"
+        ]
+      },
+      "26": {
+        "theme": "The Rich Man and Lazarus — Care for the Poor",
+        "readings": "Am 6:1, 4-7 • 1 Tm 6:11-16 • Lk 16:19-31",
+        "tags": [
+          "love_service",
+          "creation_praise",
+          "word_church_faith",
+          "mercy_repentance"
+        ]
+      },
+      "27": {
+        "theme": "Increase Our Faith — Faith the Size of a Mustard Seed",
+        "readings": "Hb 1:2-3; 2:2-4 • 2 Tm 1:6-8, 13-14 • Lk 17:5-10",
+        "tags": [
+          "word_church_faith",
+          "holy_spirit",
+          "peace_trust",
+          "offering_surrender"
+        ]
+      },
+      "28": {
+        "theme": "The Grateful Leper — Giving Thanks to God",
+        "readings": "2 Kgs 5:14-17 • 2 Tm 2:8-13 • Lk 17:11-19",
+        "tags": [
+          "creation_praise",
+          "healing_comfort",
+          "joy_rejoice",
+          "word_church_faith"
+        ]
+      },
+      "29": {
+        "theme": "The Persistent Widow — Pray Always Without Losing Heart",
+        "readings": "Ex 17:8-13 • 2 Tm 3:14–4:2 • Lk 18:1-8",
+        "tags": [
+          "peace_trust",
+          "word_church_faith",
+          "healing_comfort",
+          "creation_praise"
+        ]
+      },
+      "30": {
+        "theme": "The Pharisee and the Tax Collector — Humble Prayer",
+        "readings": "Sir 35:12-14, 16-18 • 2 Tm 4:6-8, 16-18 • Lk 18:9-14",
+        "tags": [
+          "mercy_repentance",
+          "peace_trust",
+          "healing_comfort",
+          "offering_surrender"
+        ]
+      },
+      "31": {
+        "theme": "Zacchaeus — Today Salvation Has Come to This House",
+        "readings": "Wis 11:22–12:2 • 2 Thes 1:11–2:2 • Lk 19:1-10",
+        "tags": [
+          "mercy_repentance",
+          "joy_rejoice",
+          "creation_praise",
+          "love_service"
+        ]
+      },
+      "32": {
+        "theme": "God of the Living — Hope of the Resurrection",
+        "readings": "2 Mc 7:1-2, 9-14 • 2 Thes 2:16–3:5 • Lk 20:27-38",
+        "tags": [
+          "saints_eternity",
+          "resurrection",
+          "peace_trust",
+          "word_church_faith"
+        ]
+      },
+      "33": {
+        "theme": "By Your Perseverance You Will Secure Your Lives",
+        "readings": "Mal 3:19-20 • 2 Thes 3:7-12 • Lk 21:5-19",
+        "tags": [
+          "peace_trust",
+          "palm_king",
+          "light",
+          "saints_eternity"
+        ]
+      },
+      "34": {
+        "theme": "Christ the King — Jesus, Remember Me in Your Kingdom",
+        "readings": "2 Sm 5:1-3 • Col 1:12-20 • Lk 23:35-43",
+        "tags": [
+          "palm_king",
+          "mercy_repentance",
+          "creation_praise",
+          "cross_passion"
+        ]
+      }
+    }
+  },
+  "solemnities": {
+    "christmas": {
+      "theme": "The Nativity of the Lord — Unto Us a Child Is Born",
+      "readings": "Is 52:7-10 • Heb 1:1-6 • Jn 1:1-18",
+      "tags": [
+        "nativity",
+        "joy_rejoice",
+        "light",
+        "peace_trust"
+      ]
+    },
+    "christmas2": {
+      "theme": "Second Sunday After Christmas — The Word Became Flesh",
+      "readings": "Sir 24:1-4, 8-12 • Eph 1:3-6, 15-18 • Jn 1:1-18",
+      "tags": [
+        "nativity",
+        "light",
+        "word_church_faith",
+        "joy_rejoice"
+      ]
+    },
+    "holy_family": {
+      "A": {
+        "theme": "The Holy Family — Flight Into Egypt & Family Love",
+        "readings": "Sir 3:2-6, 12-14 • Col 3:12-21 • Mt 2:13-15, 19-23",
+        "tags": [
+          "family_children",
+          "nativity",
+          "love_service",
+          "peace_trust"
+        ]
+      },
+      "B": {
+        "theme": "The Holy Family — Presentation of the Child Jesus",
+        "readings": "Gn 15:1-6; 21:1-3 • Heb 11:8, 11-12, 17-19 • Lk 2:22-40",
+        "tags": [
+          "family_children",
+          "nativity",
+          "light",
+          "peace_trust"
+        ]
+      },
+      "C": {
+        "theme": "The Holy Family — Finding Jesus in the Temple",
+        "readings": "1 Sm 1:20-22, 24-28 • 1 Jn 3:1-2, 21-24 • Lk 2:41-52",
+        "tags": [
+          "family_children",
+          "nativity",
+          "love_service",
+          "word_church_faith"
+        ]
+      }
+    },
+    "mary_mother_of_god": {
+      "theme": "Mary, Mother of God — World Day of Peace",
+      "readings": "Nm 6:22-27 • Gal 4:4-7 • Lk 2:16-21",
+      "tags": [
+        "mary",
+        "nativity",
+        "peace_trust",
+        "joy_rejoice"
+      ]
+    },
+    "epiphany": {
+      "theme": "The Epiphany of the Lord — Arise, Shine, Your Light Has Come",
+      "readings": "Is 60:1-6 • Eph 3:2-3, 5-6 • Mt 2:1-12",
+      "tags": [
+        "epiphany_star",
+        "light",
+        "nativity",
+        "palm_king"
+      ]
+    },
+    "baptism": {
+      "theme": "The Baptism of the Lord — Beloved Son & Living Water",
+      "readings": "Is 42:1-4, 6-7 • Acts 10:34-38 • Lk 3:15-22",
+      "tags": [
+        "water_thirst",
+        "holy_spirit",
+        "light",
+        "peace_trust"
+      ]
+    },
+    "presentation": {
+      "theme": "Presentation of the Lord — A Light for Revelation to the Gentiles",
+      "readings": "Mal 3:1-4 • Heb 2:14-18 • Lk 2:22-40",
+      "tags": [
+        "light",
+        "offering_surrender",
+        "mary",
+        "peace_trust"
+      ]
+    },
+    "trinity": {
+      "A": {
+        "theme": "The Most Holy Trinity — God So Loved the World",
+        "readings": "Ex 34:4-6, 8-9 • 2 Cor 13:11-13 • Jn 3:16-18",
+        "tags": [
+          "trinity",
+          "creation_praise",
+          "love_service",
+          "peace_trust"
+        ]
+      },
+      "B": {
+        "theme": "The Most Holy Trinity — Baptizing in the Name of Father, Son & Spirit",
+        "readings": "Dt 4:32-34, 39-40 • Rom 8:14-17 • Mt 28:16-20",
+        "tags": [
+          "trinity",
+          "creation_praise",
+          "mission_call",
+          "holy_spirit"
+        ]
+      },
+      "C": {
+        "theme": "The Most Holy Trinity — Spirit of Truth & Wisdom of God",
+        "readings": "Prv 8:22-31 • Rom 5:1-5 • Jn 16:12-15",
+        "tags": [
+          "trinity",
+          "creation_praise",
+          "holy_spirit",
+          "love_service"
+        ]
+      }
+    },
+    "corpus_christi": {
+      "A": {
+        "theme": "Corpus Christi — I Am the Living Bread Come Down From Heaven",
+        "readings": "Dt 8:2-3, 14-16 • 1 Cor 10:16-17 • Jn 6:51-58",
+        "tags": [
+          "bread_eucharist",
+          "offering_surrender",
+          "love_service",
+          "creation_praise"
+        ]
+      },
+      "B": {
+        "theme": "Corpus Christi — This Is My Body, This Is My Blood",
+        "readings": "Ex 24:3-8 • Heb 9:11-15 • Mk 14:12-16, 22-26",
+        "tags": [
+          "bread_eucharist",
+          "offering_surrender",
+          "love_service",
+          "creation_praise"
+        ]
+      },
+      "C": {
+        "theme": "Corpus Christi — Multiplication of the Loaves & Cup of Blessing",
+        "readings": "Gn 14:18-20 • 1 Cor 11:23-26 • Lk 9:11-17",
+        "tags": [
+          "bread_eucharist",
+          "offering_surrender",
+          "love_service",
+          "creation_praise"
+        ]
+      }
+    },
+    "sacred_heart": {
+      "theme": "The Most Sacred Heart of Jesus — Come to Me & Learn of Me",
+      "readings": "Hos 11:1, 3-4, 8-9 • Eph 3:8-12, 14-19 • Jn 19:31-37",
+      "tags": [
+        "sacred_heart",
+        "love_service",
+        "shepherd",
+        "mercy_repentance"
+      ]
+    },
+    "transfiguration": {
+      "theme": "The Transfiguration of the Lord — This Is My Beloved Son",
+      "readings": "Dn 7:9-10, 13-14 • 2 Pt 1:16-19 • Mt 17:1-9",
+      "tags": [
+        "light",
+        "palm_king",
+        "creation_praise",
+        "word_church_faith"
+      ]
+    },
+    "assumption": {
+      "theme": "The Assumption of the Blessed Virgin Mary — My Soul Proclaims",
+      "readings": "Rev 11:19; 12:1-6, 10 • 1 Cor 15:20-27 • Lk 1:39-56",
+      "tags": [
+        "mary",
+        "joy_rejoice",
+        "saints_eternity",
+        "creation_praise"
+      ]
+    },
+    "all_saints": {
+      "theme": "Solemnity of All Saints — The Beatitudes & Great Multitude",
+      "readings": "Rev 7:2-4, 9-14 • 1 Jn 3:1-3 • Mt 5:1-12",
+      "tags": [
+        "saints_eternity",
+        "joy_rejoice",
+        "creation_praise",
+        "peace_trust"
+      ]
+    },
+    "immaculate_conception": {
+      "theme": "The Immaculate Conception — Hail, Full of Grace",
+      "readings": "Gn 3:9-15, 20 • Eph 1:3-6, 11-12 • Lk 1:26-38",
+      "tags": [
+        "mary",
+        "joy_rejoice",
+        "light",
+        "creation_praise"
+      ]
+    }
+  }
+}
