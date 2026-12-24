@@ -1,5 +1,22 @@
 [
   {
+    "date": "2026-12-25",
+    "sundayTitle": "The Nativity of the Lord (Year B)",
+    "massSetting": "mass_of_christ_the_saviour",
+    "entrance": "angles_we_have_heard_on_high",
+    "offertory": [
+      "away_in_a_manger",
+      "hark_the_herald_angels_song",
+      "o_little_town_of_bethlehem"
+    ],
+    "communion": [
+      "mary_did_you_know",
+      "o_holy_night",
+      "silent_night"
+    ],
+    "recessional": "joy_to_the_world"
+  },
+  {
     "date": "2026-12-06",
     "sundayTitle": "Second Sun of Advent (Year B)",
     "massSetting": "mass_of_renew",
