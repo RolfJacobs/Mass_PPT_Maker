@@ -1,0 +1,21 @@
+ORALS KLINK ‘N HELDER ROEPSTEM,
+EN DEURKLINK ELK DAL EN VLEI;
+“JUL WAT SLAAP, DIS TYD VIR OPSTAAN,
+JESUS CHRISTUS IS NABY”.
+
+---
+
+SIEN DIE LAM VAN GOD WAT NADER,
+LAM WAT ONS VERLOSSING BRING.
+VRA HOM WENEND OM VERGEWING,
+BRING IN ORDER ELKE DING.”
+
+---
+
+EER EN GLORIE, MAG EN STERKTE
+SY AAN VADER, SEUN EN GEES.
+SOOS DIT WAS SO BLY DIT ALTYD,
+SO SAL DIT VIR EWIG WEES.
+<span style="color:LightSkyBlue; font-size:20px">-Traditional (Latin, 6th c.)</span>
+<span style="color:LightSkyBlue; font-size:20px">-tr. Edward Caswall</span>
+![](_assets/_hymn_end.jpg)

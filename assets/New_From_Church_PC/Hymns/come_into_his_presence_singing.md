@@ -1,0 +1,37 @@
+COME INTO HIS PRESENCE SINGING.
+
+---
+
+ALLELUIA, ALLELUIA, ALLELUIA.
+
+---
+
+COME INTO HIS PRESENCE SINGING
+
+---
+
+JESUS IS LORD,
+JESUS IS LORD,
+JESUS IS LORD.
+
+---
+
+COME INTO HIS PRESENCE SINGING.
+
+---
+
+I LOVE YOU LORD,
+I LOVE YOU LORD,
+I LOVE YOU LORD.
+
+---
+
+COME INTO HIS PRESENCE SINGING.
+
+---
+
+JESUS AROSE,
+JESUS AROSE,
+JESUS AROSE.
+<span style="color:LightSkyBlue; font-size:20px">-Anonymous</span>
+![](_assets/_hymn_end.jpg)

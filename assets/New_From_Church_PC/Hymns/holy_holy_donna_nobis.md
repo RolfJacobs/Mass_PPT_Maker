@@ -1,0 +1,12 @@
+HOLY,HOLY, HOLY LORD
+GOD OF MIGHT AND GOD OF POW’R
+GLORY FILLS ALL HEAV’N AND EARTH
+SING HOSANNA , SING HOSANNA
+
+---
+
+BLESSED IS HE BRINGING GREAT GLORY
+HOLY HOLY
+SING HOSANNA.
+<span style="color:LightSkyBlue; font-size:20px">-Traditional</span>
+![](_assets/_hymn_end.jpg)

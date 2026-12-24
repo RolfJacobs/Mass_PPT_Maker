@@ -5049,5 +5049,4670 @@
     ],
     "season": "any",
     "has_alleluia": false
+  },
+  {
+    "id": "a_mohela_hle_morena",
+    "title": "A Mohela Hle Morena",
+    "first_line": "A MOHELA HLE MORENA (X3)",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "a_ray_of_hope",
+    "title": "A Ray Of Hope",
+    "first_line": "A RAY OF HOPE FLICKERS IN THE SKY,",
+    "author": "Fred Jay",
+    "category": "Traditional",
+    "themes": [
+      "nativity",
+      "light",
+      "advent_waiting",
+      "peace_trust"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "aan_god_al_die_ere",
+    "title": "Aan God Al Die Ere",
+    "first_line": "AAN GOD AL DIE ERE,",
+    "author": "Fanny Crosby",
+    "category": "Traditional",
+    "themes": [
+      "offering_surrender"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "aan_u_die_eer_heiland_opgestaan",
+    "title": "Aan U Die Eer Heiland Opgestaan",
+    "first_line": "AAN U DIE ERE, HEILAND OPGESTAAN:",
+    "author": "Edmond Budry",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "abba_father_old_advent",
+    "title": "Abba Father Old Advent",
+    "first_line": "COME, LORD JESUS, LIGHT OF NATIONS",
+    "author": "Virginia Vissing",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "advent_waiting",
+      "mary"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "al_wat_ek_is",
+    "title": "Al Wat Ek Is",
+    "first_line": "AL WAT EK IS, AL WAT EK TRAG,",
+    "author": "Sebastian Temple",
+    "category": "Traditional",
+    "themes": [
+      "offering_surrender"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "alive_alive_my_jesus_is_alive",
+    "title": "Alive Alive My Jesus Is Alive",
+    "first_line": "ALIVE, ALIVE, ALIVE FOREVERMORE",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "love_service",
+      "palm_king",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "all_creatures_of_our_god",
+    "title": "All Creatures Of Our God",
+    "first_line": "ALL CREATURES OF OUR GOD AND KING,",
+    "author": "St. Francis of Assisi (1182-1226)",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "healing_comfort",
+      "trinity",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "all_over_the_world",
+    "title": "All Over The World",
+    "first_line": "ALL OVER THE WORLD THE SPIRIT IS MOVING",
+    "author": "Roy Turner",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "all_those_who_live_in_christ_jesus",
+    "title": "All Those Who Live In Christ Jesus",
+    "first_line": "ALL THOSE WHO LIVE IN CHRIST JESUS",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "saints_eternity",
+      "family_children",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "alleluia_alleluia_give_thanks",
+    "title": "Alleluia Alleluia Give Thanks",
+    "first_line": "ALLELUIA, ALLELUIA",
+    "author": "Donald E. Fishel",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "resurrection"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "alleluia_the_strife_is_over",
+    "title": "Alleluia The Strife Is Over",
+    "first_line": "ALLELUIA! ALLELUIA! ALLELUIA!",
+    "author": "Latin, 17th c.",
+    "category": "Traditional",
+    "themes": [
+      "resurrection",
+      "cross_passion",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "almighty_father_take_this_bread",
+    "title": "Almighty Father Take This Bread",
+    "first_line": "ALMIGHTY FATHER,",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "offering_surrender",
+      "trinity",
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "and_can_it_be_that_i_should_gain",
+    "title": "And Can It Be That I Should Gain",
+    "first_line": "AND CAN IT BE THAT I SHOULD GAIN",
+    "author": "Charles Wesley",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "palm_king",
+      "saints_eternity",
+      "healing_comfort"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "antiphon",
+    "title": "Antiphon",
+    "first_line": "WE WORSHIP YOU LORD, WE VENERATE YOUR CROSS,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "cross_passion",
+      "resurrection",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false,
+    "no_recommend": true
+  },
+  {
+    "id": "as_we_come_before_you",
+    "title": "As We Come Before You",
+    "first_line": "AS WE COME BEFORE YOU NOW",
+    "author": "Steven Jones",
+    "category": "Traditional",
+    "themes": [
+      "mary",
+      "love_service",
+      "saints_eternity",
+      "sacred_heart"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "as_with_gladness_men_of_old",
+    "title": "As With Gladness Men Of Old",
+    "first_line": "AS WITH GLADNESS, MEN OF OLD",
+    "author": "William Chatterton Dix",
+    "category": "Traditional",
+    "themes": [
+      "joy_rejoice",
+      "nativity",
+      "light",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "ask_and_you_will_receive",
+    "title": "Ask And You Will Receive",
+    "first_line": "ASK, AND YOU WILL RECEIVE.",
+    "author": "Michael Cockett",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "attend_and_keep_this_happy_fast",
+    "title": "Attend And Keep This Happy Fast",
+    "first_line": "ATTEND AND KEEP THIS HAPPY FAST",
+    "author": "Roger Ruston",
+    "category": "Traditional",
+    "themes": [
+      "love_service",
+      "light",
+      "healing_comfort",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "ave_maria_schoenstatt",
+    "title": "Ave Maria Schoenstatt",
+    "first_line": "HAIL MARY FULL OF GRACE",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "mary",
+      "cross_passion",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "awake_from_your_slumber",
+    "title": "Awake From Your Slumber",
+    "first_line": "AWAKE FROM YOUR SLUMBER!",
+    "author": "Dan Schutte",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "mission_call",
+      "light",
+      "joy_rejoice"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "baptised_in_water",
+    "title": "Baptised In Water",
+    "first_line": "BAPTISED IN WATER, SEALED BY THE SPIRIT",
+    "author": "Michael Saward",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "resurrection",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "beautiful_beautiful",
+    "title": "Beautiful Beautiful",
+    "first_line": "BEAUTIFUL, BEAUTIFUL",
+    "author": "Dennis Cleveland",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "because_he_lives",
+    "title": "Because He Lives",
+    "first_line": "GOD SENT HIS SON, THEY CALLED HIM JESUS",
+    "author": "Bill & Gloria Gaither",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "healing_comfort",
+      "water_thirst",
+      "resurrection"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "beyond_the_days_of_hope",
+    "title": "Beyond The Days Of Hope",
+    "first_line": "BEYOND THE DAYS OF HOPE AND MYST\u2019RY",
+    "author": "Ricky Manalo, CSP",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "water_thirst",
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "blessed_are_the_poor_in_spirit",
+    "title": "Blessed Are The Poor In Spirit",
+    "first_line": "BLESSED ARE THE POOR IN SPIRIT;",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "palm_king",
+      "mercy_repentance",
+      "love_service"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "bread_and_wine_we_bring",
+    "title": "Bread And Wine We Bring",
+    "first_line": "BREAD AND WINE WE BRING LORD OUR GOD.",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "bread_eucharist"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "bring_lof_aan_die_vader",
+    "title": "Bring Lof Aan Die Vader",
+    "first_line": "BRING LOF AAN DIE VADER,",
+    "author": "Fanny Crosby",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "by_the_blood_that_flowd",
+    "title": "By The Blood That Flowd",
+    "first_line": "BY THE BLOOD THAT FLOW\u2019D FROM THREE",
+    "author": "Cecilia Mary Caddell (1814-1877)",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "palm_king",
+      "cross_passion",
+      "sacred_heart"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "child_in_the_manger",
+    "title": "Child In The Manger",
+    "first_line": "CHILD IN THE MANGER, INFANT OF MARY;",
+    "author": "Mary MacDonald",
+    "category": "Traditional",
+    "themes": [
+      "nativity",
+      "saints_eternity",
+      "palm_king",
+      "mary"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "christ_be_our_light",
+    "title": "Christ Be Our Light",
+    "first_line": "LONGING FOR LIGHT, WE WAIT IN DARKNESS.",
+    "author": "Bernadette Farrell",
+    "category": "Traditional",
+    "themes": [
+      "light",
+      "word_church_faith",
+      "peace_trust",
+      "water_thirst"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "christ_is_coming",
+    "title": "Christ Is Coming",
+    "first_line": "CHRIS IS COMING TO SET THE CAPTIVES FREE,",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "light",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "christus_is_die_ware_wynstok",
+    "title": "Christus Is Die Ware Wynstok",
+    "first_line": "CHRISTUS IS DIE WARE WYNSTOK,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "come_all_and_join_in_canas_feast",
+    "title": "Come All And Join In Canas Feast",
+    "first_line": "COME ALL AND JOIN IN CANAS FEAST",
+    "author": "Herman G. Stuempfle, Jr.",
+    "category": "Traditional",
+    "themes": [
+      "trinity",
+      "saints_eternity",
+      "palm_king",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "come_and_go_with_me",
+    "title": "Come And Go With Me",
+    "first_line": "COME AND GO WITH ME",
+    "author": "Traditional Spiritual",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "come_into_his_presence_singing",
+    "title": "Come Into His Presence Singing",
+    "first_line": "COME INTO HIS PRESENCE SINGING.",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "come_lord_jesus_and_be_born",
+    "title": "Come Lord Jesus And Be Born",
+    "first_line": "COME LORD JESUS,",
+    "author": "Carey Landry",
+    "category": "Traditional",
+    "themes": [
+      "advent_waiting",
+      "peace_trust",
+      "trinity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "come_my_brothers_praise_the_lord",
+    "title": "Come My Brothers Praise The Lord",
+    "first_line": "COME MY BROTHERS PRAISE THE LORD, ALLELUIA",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "trinity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "come_thou_long_expected_jesus",
+    "title": "Come Thou Long Expected Jesus",
+    "first_line": "COME, THOU LONG-EXPECTED JESUS,",
+    "author": "Charles Wesley",
+    "category": "Traditional",
+    "themes": [
+      "palm_king",
+      "saints_eternity",
+      "mercy_repentance",
+      "healing_comfort"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "come_to_me_all_who_labour",
+    "title": "Come To Me All Who Labour",
+    "first_line": "COME TO ME, ALL WHO LABOUR",
+    "author": "Gregory Norbet, OSB",
+    "category": "Traditional",
+    "themes": [
+      "shepherd",
+      "mary"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "comfort_comfort_my_people",
+    "title": "Comfort Comfort My People",
+    "first_line": "\u2018COMFORT, COMFORT MY PEOPLE\u2019",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "creation_praise",
+      "advent_waiting"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "communion_song",
+    "title": "Communion Song",
+    "first_line": "JESUS, LAMB OF GOD",
+    "author": "Paul Inwood",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "peace_trust",
+      "bread_eucharist",
+      "saints_eternity"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false,
+    "no_recommend": true
+  },
+  {
+    "id": "confitemini_domino",
+    "title": "Confitemini Domino",
+    "first_line": "IN THE STILL OF MORNING",
+    "author": "Taiz\u00e9 Community",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "confitemini_domino_english",
+    "title": "Confitemini Domino English",
+    "first_line": "COME AND FILL OUR HEARTS WITH YOUR PEACE.",
+    "author": "Taiz\u00e9 Community",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "die_doper_roep_langs_die_jordaan",
+    "title": "Die Doper Roep Langs Die Jordaan",
+    "first_line": "DIE DOPER ROEP LANGS DIE JORDAAN",
+    "author": "Charles Coffin",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "do_not_be_afraid",
+    "title": "Do Not Be Afraid",
+    "first_line": "DO NOT BE AFRAID,",
+    "author": "Gerard Markland",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "do_you_know_that_the_lord_walks_on_earth",
+    "title": "Do You Know That The Lord Walks On Earth",
+    "first_line": "DO YOU KNOW THAT THE LORD WALKS ON EARTH?",
+    "author": "Sebastian Temple",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "advent_waiting",
+      "love_service"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "dominican_magnificat",
+    "title": "Dominican Magnificat",
+    "first_line": "DOMINICAN MAGNIFICAT",
+    "author": "Feargal King",
+    "category": "Traditional",
+    "themes": [
+      "mary",
+      "creation_praise",
+      "mission_call"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "down_by_the_jordan",
+    "title": "Down By The Jordan",
+    "first_line": "DOWN BY THE JORDAN,",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "water_thirst",
+      "mercy_repentance",
+      "holy_spirit"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "dumisani_nkosi",
+    "title": "Dumisani Nkosi",
+    "first_line": "ALL CREATION BLESS THE LORD,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "enter_in_the_wilderness",
+    "title": "Enter In The Wilderness",
+    "first_line": "ENTER IN THE WILDERNESS,",
+    "author": "Willard F. Jabusch",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "peace_trust",
+      "creation_praise",
+      "advent_waiting"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "faith_of_our_fathers",
+    "title": "Faith Of Our Fathers",
+    "first_line": "FAITH OF OUR FATHERS! LIVING STILL",
+    "author": "Frederick William Faber",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "mary",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "faithful_god_you_sent_your_spirit",
+    "title": "Faithful God You Sent Your Spirit",
+    "first_line": "FAITHFUL GOD, YOU SENT YOUR SPIRIT",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "word_church_faith",
+      "love_service",
+      "palm_king"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "father_we_adore_you",
+    "title": "Father We Adore You",
+    "first_line": "FATHER, WE ADORE YOU,",
+    "author": "Terrye Coelho",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "father_we_love_you",
+    "title": "Father We Love You",
+    "first_line": "FATHER, WE LOVE YOU,",
+    "author": "Donna Adkins",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "fear_not_for_i_have_redeemed_you",
+    "title": "Fear Not For I Have Redeemed You",
+    "first_line": "FEAR NOT FOR I HAVE REDEEMED YOU;",
+    "author": "Jodi Page-Clark",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "word_church_faith",
+      "mission_call",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "fill_your_hearts_with_joy_and_gladness",
+    "title": "Fill Your Hearts With Joy And Gladness",
+    "first_line": "FILL YOUR HEARTS WITH JOY AND GLADNESS,",
+    "author": "Timothy Dudley-Smith",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "joy_rejoice",
+      "peace_trust",
+      "healing_comfort"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "follow_christ",
+    "title": "Follow Christ",
+    "first_line": "FOLLOW CHRIST AND LOVE",
+    "author": "Sebastian Temple",
+    "category": "Traditional",
+    "themes": [
+      "love_service",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "for_all_the_saints",
+    "title": "For All The Saints",
+    "first_line": "FOR ALL THE SAINTS WHO FROM THEIR LABOURS REST,",
+    "author": "William Walsham How",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "creation_praise",
+      "word_church_faith",
+      "peace_trust"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "for_the_beauty_of_the_earth",
+    "title": "For The Beauty Of The Earth",
+    "first_line": "FOR THE BEAUTY OF THE EARTH,",
+    "author": "Folliott Sandford Pierpoint",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "saints_eternity",
+      "love_service"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "from_heaven_you_came_servant_king",
+    "title": "From Heaven You Came Servant King",
+    "first_line": "FROM HEAVEN YOU CAME, HELPLESS BABE,",
+    "author": "Graham Kendrick",
+    "category": "Traditional",
+    "themes": [
+      "mission_call",
+      "saints_eternity",
+      "love_service",
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "gather_round_the_supper_table",
+    "title": "Gather Round The Supper Table",
+    "first_line": "GATHER \u2018ROUND THE SUPPER TABLE",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "mission_call",
+      "bread_eucharist"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "gather_us_in",
+    "title": "Gather Us In",
+    "first_line": "HERE IN THIS PLACE ,",
+    "author": "Marty Haugen",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "palm_king",
+      "mercy_repentance",
+      "love_service"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "gentle_jesus_risen_lord",
+    "title": "Gentle Jesus Risen Lord",
+    "first_line": "GENTLE JESUS RISEN LORD,",
+    "author": "Carey Landry",
+    "category": "Traditional",
+    "themes": [
+      "resurrection",
+      "saints_eternity",
+      "joy_rejoice"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "give_thanks_with_a_grateful_heart",
+    "title": "Give Thanks With A Grateful Heart",
+    "first_line": "GIVE THANKS WITH A GRATEFUL HEART.",
+    "author": "Henry Smith",
+    "category": "Traditional",
+    "themes": [
+      "love_service"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "gloria_land_of_hope_and_glory",
+    "title": "Gloria Land Of Hope And Glory",
+    "first_line": "GLORY IN THE HIGHEST",
+    "author": "Christopher Idle",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "saints_eternity",
+      "resurrection",
+      "peace_trust"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": true,
+    "no_recommend": true
+  },
+  {
+    "id": "gloria_maccabeaus",
+    "title": "Gloria Maccabeaus",
+    "first_line": "GLORY TO GOD,",
+    "author": "Edwin Le Grice",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "peace_trust",
+      "saints_eternity",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false,
+    "no_recommend": true
+  },
+  {
+    "id": "gloria_senor",
+    "title": "Gloria Senor",
+    "first_line": "GLORIA! GLORIA! GLORIA AL SE-\u00d1OR.",
+    "author": "George Salazar",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "saints_eternity",
+      "peace_trust",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false,
+    "no_recommend": true
+  },
+  {
+    "id": "gloria_sing_to_god_a_song",
+    "title": "Gloria Sing To God A Song",
+    "first_line": "SING TO GOD A SONG OF GLORY,",
+    "author": "Francesca Leftley",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "mercy_repentance",
+      "trinity",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false,
+    "no_recommend": true
+  },
+  {
+    "id": "glory_and_praise",
+    "title": "Glory And Praise",
+    "first_line": "1. LORD,SEND FORTH YOUR SPIRIT AND RENEW THE FACE OF THE EARTH.",
+    "author": "Bobby Fisher",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "glory_and_praise_to_our_god",
+    "title": "Glory And Praise To Our God",
+    "first_line": "GLORY AND PRAISE TO OUR GOD,",
+    "author": "Dan Schutte",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "peace_trust",
+      "advent_waiting"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "god_gives_his_people_strength",
+    "title": "God Gives His People Strength",
+    "first_line": "GOD GIVES HIS PEOPLE STRENGTH.",
+    "author": "Miriam Therese Winter",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "god_of_all_living",
+    "title": "God Of All Living",
+    "first_line": "GOD OF ALL LIVING,",
+    "author": "M. J. M. Walker",
+    "category": "Traditional",
+    "themes": [
+      "holy_spirit",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "grant_to_us_o_lord",
+    "title": "Grant To Us O Lord",
+    "first_line": "GRANT TO US, O LORD A HEART RENEWED;",
+    "author": "Lucien Deiss, CSSp (1921-2007)",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "hail_holy_queen",
+    "title": "Hail Holy Queen",
+    "first_line": "HAIL, HOLY QUEEN ENTHRONED ABOVE,",
+    "author": "Salve Regina (11th c.)",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "creation_praise",
+      "mary",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "hail_mary_full_of_grace",
+    "title": "Hail Mary Full Of Grace",
+    "first_line": "HAIL MARY, FULL OF GRACE,",
+    "author": "Carey Landry",
+    "category": "Traditional",
+    "themes": [
+      "mary",
+      "light",
+      "holy_spirit",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "hail_the_day_that_sees_him_rise",
+    "title": "Hail The Day That Sees Him Rise",
+    "first_line": "HAIL THE DAY THAT SEES HIM RISE",
+    "author": "Charles Wesley",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "creation_praise",
+      "palm_king",
+      "word_church_faith"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "hallelu_hallelu_halleluja_praise_the_lord",
+    "title": "Hallelu Hallelu Halleluja Praise The Lord",
+    "first_line": "HALLELU, HALLELU, HALLELU, HALLELUJAH;",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "halleluja_lof_aan_jesus",
+    "title": "Halleluja Lof Aan Jesus",
+    "first_line": "HALLELUJA, LOF AAN JESUS,",
+    "author": "William Chatterton Dix",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "hark_a_herald_voice_is_calling",
+    "title": "Hark A Herald Voice Is Calling",
+    "first_line": "HARK! A HERALD VOICE IS CALLING:",
+    "author": "Latin, 6th c.",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "saints_eternity",
+      "healing_comfort",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "he_calls_us_all_to_his_banqueting_table",
+    "title": "He Calls Us All To His Banqueting Table",
+    "first_line": "HE CALLS US ALL TO HIS BANQUETING TABLE",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "peace_trust",
+      "cross_passion",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "he_did_no_wrong",
+    "title": "He Did No Wrong",
+    "first_line": "HE DID NO WRONG, HE TOLD NO LIE",
+    "author": "H. J. Richards",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "cross_passion",
+      "shepherd"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "he_holds_my_hand",
+    "title": "He Holds My Hand",
+    "first_line": "HE HOLDS MY HAND! JESUS HOLDS MY HAND!",
+    "author": "Norman J. Clayton",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "he_will_carry_you",
+    "title": "He Will Carry You",
+    "first_line": "THERE IS NO PROBLEM TOO BIG",
+    "author": "Scott Wesley Brown",
+    "category": "Traditional",
+    "themes": [
+      "love_service",
+      "healing_comfort",
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "heart_of_jesus",
+    "title": "Heart Of Jesus",
+    "first_line": "HEART OF JESUS MEEK AND MILD.",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "sacred_heart",
+      "family_children",
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "here_is_our_gift",
+    "title": "Here Is Our Gift",
+    "first_line": "HERE IS OUR GIFT",
+    "author": "Carey Landry & Carol Jean Kinghorn-Landry",
+    "category": "Traditional",
+    "themes": [
+      "family_children",
+      "word_church_faith"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "holy_ground",
+    "title": "Holy Ground",
+    "first_line": "WE ARE STANDING ON HOLY GROUND",
+    "author": "Geron Davis",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "holy_holy_donna_nobis",
+    "title": "Holy Holy Donna Nobis",
+    "first_line": "HOLY,HOLY, HOLY LORD",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "palm_king",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false,
+    "no_recommend": true
+  },
+  {
+    "id": "holy_is_the_lamb_of_god",
+    "title": "Holy Is The Lamb Of God",
+    "first_line": "HOLY, HOLY, HOLY, HOLY,",
+    "author": "Tore W. Aas",
+    "category": "Traditional",
+    "themes": [
+      "trinity"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "holy_spirit_breathe_on_me",
+    "title": "Holy Spirit Breathe On Me",
+    "first_line": "HOLY SPIRIT BREATHE ON ME,",
+    "author": "B. B. McKinney",
+    "category": "Traditional",
+    "themes": [
+      "holy_spirit"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "holy_spirit_we_welcome_you",
+    "title": "Holy Spirit We Welcome You",
+    "first_line": "HOLY SPIRIT, WE WELCOME YOU,",
+    "author": "Chris Bowater",
+    "category": "Traditional",
+    "themes": [
+      "holy_spirit",
+      "mercy_repentance",
+      "family_children"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_am_the_light1",
+    "title": "I Am The Light1",
+    "first_line": "I AM THE LIGHT,",
+    "author": "Aniceto Nazareth (1938-2021)",
+    "category": "Traditional",
+    "themes": [
+      "mission_call",
+      "shepherd",
+      "love_service",
+      "light"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_believe_that_god_appeared_in_human_form",
+    "title": "I Believe That God Appeared In Human Form",
+    "first_line": "I BELIEVE THAT GOD APPEARED IN HUMAN FORM",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "family_children",
+      "cross_passion",
+      "palm_king"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_cannot_tell",
+    "title": "I Cannot Tell",
+    "first_line": "I CANNOT TELL WHY HE,",
+    "author": "William Young Fullerton (1857-1932)",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "saints_eternity",
+      "creation_praise",
+      "peace_trust"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_found_a_treasure",
+    "title": "I Found A Treasure",
+    "first_line": "I FOUND A TREASURE IN A FIELD,",
+    "author": "Dan Schutte",
+    "category": "Traditional",
+    "themes": [
+      "offering_surrender",
+      "word_church_faith",
+      "saints_eternity",
+      "palm_king"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_give_my_hands",
+    "title": "I Give My Hands",
+    "first_line": "I GIVE MY HANDS",
+    "author": "Estelle White",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_have_decided_to_follow_jesus",
+    "title": "I Have Decided To Follow Jesus",
+    "first_line": "I HAVE DECIDED TO FOLLOW JESUS;",
+    "author": "Traditional (Assam, India)",
+    "category": "Traditional",
+    "themes": [
+      "cross_passion"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_lift_my_hands",
+    "title": "I Lift My Hands",
+    "first_line": "I LIFT MY HANDS",
+    "author": "Andr\u00e9 Kempen",
+    "category": "Traditional",
+    "themes": [
+      "palm_king",
+      "love_service"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_met_you_at_the_cross",
+    "title": "I Met You At The Cross",
+    "first_line": "I MET YOU AT THE CROSS,",
+    "author": "Eric A. Thorn",
+    "category": "Traditional",
+    "themes": [
+      "cross_passion",
+      "creation_praise",
+      "palm_king"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_saw_the_trees",
+    "title": "I Saw The Trees",
+    "first_line": "I SAW THE GRASS, I SAW THE TREES",
+    "author": "Estelle White (1925-2011)",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "i_will_enter_his_gates",
+    "title": "I Will Enter His Gates",
+    "first_line": "I WILL ENTER HIS GATES",
+    "author": "Leona Von Brethorst",
+    "category": "Traditional",
+    "themes": [
+      "joy_rejoice",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "if_god_is_our_defender",
+    "title": "If God Is Our Defender",
+    "first_line": "IF GOD IS OUR DEFENDER",
+    "author": "Archbishop Denis E. Hurley",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "mercy_repentance",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "if_i_were_a_butterfly",
+    "title": "If I Were A Butterfly",
+    "first_line": "IF I WERE A BUTTERFLY,",
+    "author": "Brian M. Howard",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "ill_love_him",
+    "title": "Ill Love Him",
+    "first_line": "I WANT TO BUILD MY LIFE ON THE LORD,",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "in_brood_bring_ons_u_heer",
+    "title": "In Brood Bring Ons U Heer",
+    "first_line": "IN BROOD BRING ONS U, HEER, ONS LIGGAAMS ARBEID,",
+    "author": "Kevin Nichols",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "in_christ_alone",
+    "title": "In Christ Alone",
+    "first_line": "IN CHRIST ALONE MY HOPE IS FOUND;",
+    "author": "Keith Getty & Stuart Townend",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "light",
+      "resurrection",
+      "healing_comfort"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "in_his_time",
+    "title": "In His Time",
+    "first_line": "IN HIS TIME, IN HIS TIME",
+    "author": "Diane Ball",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "in_the_earth_the_small_seed_is_hidden",
+    "title": "In The Earth The Small Seed Is Hidden",
+    "first_line": "IN THE EARTH THE SMALL SEED IS HIDDEN AND",
+    "author": "Estelle White",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "infant_holy",
+    "title": "Infant Holy",
+    "first_line": "INFANT HOLY",
+    "author": "Traditional Polish Carol",
+    "category": "Traditional",
+    "themes": [
+      "nativity",
+      "saints_eternity",
+      "creation_praise",
+      "word_church_faith"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "into_my_heart",
+    "title": "Into My Heart",
+    "first_line": "INTO MY HEART, INTO MY HEART",
+    "author": "Harry D. Clarke",
+    "category": "Traditional",
+    "themes": [
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "it_is_good_to_be_here_modified",
+    "title": "It Is Good To Be Here Modified",
+    "first_line": "LORD, IT IS GOOD, LORD IT IS GOOD TO BE HERE,",
+    "author": "David Haas",
+    "category": "Traditional",
+    "themes": [
+      "mission_call",
+      "light",
+      "family_children",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "it_is_no_secret_what_god_can_do_for_you",
+    "title": "It Is No Secret What God Can Do For You",
+    "first_line": "THE CHIMES OF TIME RING OUT THE NEWS, ANOTHER DAY IS THROUGH",
+    "author": "Stuart Hamblen",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "healing_comfort",
+      "family_children"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "jesu_word_of_god_incarnate",
+    "title": "Jesu Word Of God Incarnate",
+    "first_line": "JESU, WORD OF GOD INCARNATE",
+    "author": "Pope Innocent VI",
+    "category": "Traditional",
+    "themes": [
+      "mary",
+      "cross_passion",
+      "sacred_heart",
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "jesus_hou_my_by_die_kruis",
+    "title": "Jesus Hou My By Die Kruis",
+    "first_line": "JESUS HOU MY BY DIE KRUIS,",
+    "author": "Fanny Crosby",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "jesus_is_lord",
+    "title": "Jesus Is Lord",
+    "first_line": "JESUS IS LORD!",
+    "author": "David John Mansell",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "saints_eternity",
+      "palm_king",
+      "holy_spirit"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "jesus_lamb_of_god_donna_nobis",
+    "title": "Jesus Lamb Of God Donna Nobis",
+    "first_line": "JESUS LAMB OF GOD",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false,
+    "no_recommend": true
+  },
+  {
+    "id": "jesus_name_above_all_names",
+    "title": "Jesus Name Above All Names",
+    "first_line": "JESUS, NAME ABOVE ALL NAMES,",
+    "author": "Naida Hearn",
+    "category": "Traditional",
+    "themes": [
+      "joy_rejoice",
+      "advent_waiting"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "jingle_bells",
+    "title": "Jingle Bells",
+    "first_line": "JINGLE BELLS",
+    "author": "James Lord Pierpont",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "joyful_joyful_we_adore_thee",
+    "title": "Joyful Joyful We Adore Thee",
+    "first_line": "JOYFUL, JOYFUL, WE ADORE THEE,",
+    "author": "Henry van Dyke",
+    "category": "Traditional",
+    "themes": [
+      "joy_rejoice",
+      "creation_praise",
+      "water_thirst",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "just_a_closer_walk_with_thee_nr_159",
+    "title": "Just A Closer Walk With Thee Nr 159",
+    "first_line": "JUST A CLOSER WALK WITH THEE,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "kinders_van_die_here_medley",
+    "title": "Kinders Van Die Here Medley",
+    "first_line": "KINDERS VAN DIE HERE",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "palm_king"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "kom_kniel_by_die_kruis",
+    "title": "Kom Kniel By Die Kruis",
+    "first_line": "KOM KNIEL BY DIE KRUIS (X3)",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "laudato_si_o_mi_signore",
+    "title": "Laudato Si O Mi Signore",
+    "first_line": "LAUDATO SI', O MI' SIGNORE",
+    "author": "Damian Lundy",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "water_thirst",
+      "peace_trust",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "lead_me_lord",
+    "title": "Lead Me Lord",
+    "first_line": "LEAD ME LORD,",
+    "author": "Samuel Sebastian Wesley",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "peace_trust",
+      "love_service",
+      "joy_rejoice"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "let_us_bring_our_gifts_to_god",
+    "title": "Let Us Bring Our Gifts To God",
+    "first_line": "LET US BRING OUR GIFTS TO GOD",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "bread_eucharist",
+      "offering_surrender",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "like_a_sea_without_a_shore",
+    "title": "Like A Sea Without A Shore",
+    "first_line": "LIKE A SEA WITHOUT A SHORE",
+    "author": "Estelle White",
+    "category": "Traditional",
+    "themes": [
+      "advent_waiting",
+      "word_church_faith",
+      "resurrection",
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "like_a_shepherd",
+    "title": "Like A Shepherd",
+    "first_line": "LIKE A SHEPHERD HE FEEDS HIS FLOCK",
+    "author": "Bob Dufford",
+    "category": "Traditional",
+    "themes": [
+      "shepherd",
+      "family_children",
+      "healing_comfort",
+      "advent_waiting"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "listen_let_your_heart_keep_seeking",
+    "title": "Listen Let Your Heart Keep Seeking",
+    "first_line": "LISTEN, LET YOUR HEART KEEP SEEKING;",
+    "author": "Aniceto Nazareth",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "family_children"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "lonely_travellers_flight_into_egypt",
+    "title": "Lonely Travellers Flight Into Egypt",
+    "first_line": "LONELY TRAVELLERS FROM THE STABLE",
+    "author": "Vincent Wm. Uher III",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "palm_king",
+      "mercy_repentance",
+      "mary"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "long_time_ago_in_bethlehem",
+    "title": "Long Time Ago In Bethlehem",
+    "first_line": "LONG TIME AGO IN BETHLEHEM",
+    "author": "Jester Hairston",
+    "category": "Traditional",
+    "themes": [
+      "nativity",
+      "saints_eternity",
+      "shepherd",
+      "mary"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "lord_accept_this_bread_and_wine",
+    "title": "Lord Accept This Bread And Wine",
+    "first_line": "LORD ACCEPT THE BREAD AND WINE",
+    "author": "Fr. Steve Nazareth",
+    "category": "Traditional",
+    "themes": [
+      "bread_eucharist"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "lord_of_all_hopefulenss",
+    "title": "Lord Of All Hopefulenss",
+    "first_line": "LORD OF ALL HOPEFULNESS,",
+    "author": "Jan Struther",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "word_church_faith",
+      "mercy_repentance",
+      "healing_comfort"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "lord_our_god_redeemer_king",
+    "title": "Lord Our God Redeemer King",
+    "first_line": "LORD OUR GOD REDEEMER KING",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "saints_eternity",
+      "palm_king",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "lord_who_throughout_these_forty_days",
+    "title": "Lord Who Throughout These Forty Days",
+    "first_line": "LORD, WHO THROUGHOUT THESE FORTY DAYS",
+    "author": "Claudia Frances Hernaman",
+    "category": "Traditional",
+    "themes": [
+      "water_thirst",
+      "peace_trust",
+      "mercy_repentance",
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "lord_you_are_my_shepherd",
+    "title": "Lord You Are My Shepherd",
+    "first_line": "LORD, YOU ARE MY SHEPHERD",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "shepherd",
+      "peace_trust",
+      "healing_comfort",
+      "mission_call"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "lord_you_are_so_precious_to_me",
+    "title": "Lord You Are So Precious To Me",
+    "first_line": "LORD, YOU ARE SO PRECIOUS TO ME,",
+    "author": "Graham Kendrick",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "lord_you_give_the_great_commission",
+    "title": "Lord You Give The Great Commission",
+    "first_line": "LORD, YOU GIVE THE GREAT COMMISSION:",
+    "author": "Jeffery W. Rowthorn",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "mercy_repentance",
+      "creation_praise",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "love_divine",
+    "title": "Love Divine",
+    "first_line": "LOVE DIVINE, ALL LOVES EXCELLING,",
+    "author": "Charles Wesley",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "love_service",
+      "saints_eternity",
+      "peace_trust"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "masidumese_inkosi",
+    "title": "Masidumese Inkosi",
+    "first_line": "MASIDUMISE INKOSI YEZULU NOMHLABA,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "masiti_amen",
+    "title": "Masiti Amen",
+    "first_line": "MASITHI, - AMEN SIYAKUDUMISA, (X2)",
+    "author": "Stephen Cuthbert Molefe",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "mass_367_israeli_mass",
+    "title": "Mass 367 Israeli Mass",
+    "first_line": "KYRIE",
+    "author": "Anthony Hamson",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "creation_praise",
+      "peace_trust",
+      "trinity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false,
+    "no_recommend": true
+  },
+  {
+    "id": "melchizedek_alleluia",
+    "title": "Melchizedek Alleluia",
+    "first_line": "ALLELUIA, ALLELUIA, ALLELUIA! (X2)",
+    "author": "Roger Smith",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "mine_eyes_have_seen_the_glory",
+    "title": "Mine Eyes Have Seen The Glory",
+    "first_line": "MINE EYES HAVE SEEN THE GLORY OF THE COMING OF THE LORD;",
+    "author": "Julia Ward Howe",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "mothers_day_song",
+    "title": "Mothers Day Song",
+    "first_line": "\"M\" IS FOR THE MILLION THINGS SHE GAVE ME,",
+    "author": "Howard Johnson",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "must_jesus_bear_the_cross_alone",
+    "title": "Must Jesus Bear The Cross Alone",
+    "first_line": "MUST JESUS BEAR THE CROSS ALONE",
+    "author": "Thomas Shepherd",
+    "category": "Traditional",
+    "themes": [
+      "cross_passion",
+      "saints_eternity",
+      "sacred_heart",
+      "resurrection"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "my_god_and_is_thy_table_spread",
+    "title": "My God And Is Thy Table Spread",
+    "first_line": "MY GOD, AND IS THY TABLE SPREAD,",
+    "author": "Philip Doddridge",
+    "category": "Traditional",
+    "themes": [
+      "water_thirst",
+      "joy_rejoice",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "my_god_min_my",
+    "title": "My God Min My",
+    "first_line": "MY GOD MIN MY,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "my_greatest_love_is_you",
+    "title": "My Greatest Love Is You",
+    "first_line": "EVERY NEW DAY",
+    "author": "Russell Fragar & Reuben Morgan",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "water_thirst",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "my_peace",
+    "title": "My Peace",
+    "first_line": "MY PEACE I GIVE UNTO YOU,",
+    "author": "Keith Routledge",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "my_soul_proclaims_the_lord_my_god",
+    "title": "My Soul Proclaims The Lord My God",
+    "first_line": "MY SOUL PROCLAIMS THE LORD MY GOD",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "mary",
+      "mercy_repentance",
+      "love_service"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "neem_my_lewe",
+    "title": "Neem My Lewe",
+    "first_line": "NEEM MY LEWE, LAAT DIT HEER,",
+    "author": "Frances Ridley Havergal",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "now_watch_for_gods_coming",
+    "title": "Now Watch For Gods Coming",
+    "first_line": "NOW WATCH FOR GOD\u2019S COMING,",
+    "author": "Willard F. Jabusch",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "love_service",
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_christ_when_you_ascended",
+    "title": "O Christ When You Ascended",
+    "first_line": "O CHRIST, WHEN YOU ASCENDED,",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "word_church_faith",
+      "saints_eternity",
+      "palm_king"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_come_to_the_manger",
+    "title": "O Come To The Manger",
+    "first_line": "O COME TO THE MANGER,",
+    "author": "Christoph von Schmid",
+    "category": "Traditional",
+    "themes": [
+      "nativity",
+      "saints_eternity",
+      "mary",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_god_be_merciful_to_me",
+    "title": "O God Be Merciful To Me",
+    "first_line": "O GOD, BE MERCIFUL TO ME",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_god_in_your_love",
+    "title": "O God In Your Love",
+    "first_line": "O GOD, IN YOUR LOVE,",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "love_service",
+      "family_children",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_god_thy_people_gather",
+    "title": "O God Thy People Gather",
+    "first_line": "O GOD, THY PEOPLE GATHER,",
+    "author": "Anthony Nye",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "word_church_faith",
+      "saints_eternity",
+      "love_service"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_god_we_give_ourselves_today",
+    "title": "O God We Give Ourselves Today",
+    "first_line": "O GOD WE GIVE OURSELVES TODAY",
+    "author": "Anthony Nye, SJ",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "word_church_faith",
+      "cross_passion",
+      "bread_eucharist"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_how_good_is_the_lord",
+    "title": "O How Good Is The Lord",
+    "first_line": "OH, HOW GOOD IS THE LORD! (3)",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_jesus_christ_remember",
+    "title": "O Jesus Christ Remember",
+    "first_line": "O JESUS CHRIST, REMEMBER,",
+    "author": "Edward Caswall",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_jesus_i_have_promised",
+    "title": "O Jesus I Have Promised",
+    "first_line": "O JESUS, I HAVE PROMISED",
+    "author": "John Ernest Bode",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "love_service",
+      "saints_eternity",
+      "peace_trust"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_lord_your_tenderness",
+    "title": "O Lord Your Tenderness",
+    "first_line": "O LORD YOUR TENDERNESS",
+    "author": "Graham Kendrick",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_sacrament_most_holy",
+    "title": "O Sacrament Most Holy",
+    "first_line": "O SACRAMENT MOST HOLY,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "bread_eucharist",
+      "healing_comfort",
+      "creation_praise",
+      "saints_eternity"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "o_saving_victim1",
+    "title": "O Saving Victim1",
+    "first_line": "O SAVING VICTIM OPEN WIDE",
+    "author": "St. Thomas Aquinas",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "healing_comfort",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "oh_sacred_head",
+    "title": "Oh Sacred Head",
+    "first_line": "OH SACRED HEAD, NOW WOUNDED,",
+    "author": "Paul Gerhardt",
+    "category": "Traditional",
+    "themes": [
+      "cross_passion",
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "oh_when_the_saints",
+    "title": "Oh When The Saints",
+    "first_line": "OH WHEN THE SAINTS GO MARCHING IN. (2)",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "one_day_jesus_climbed_a_mountain",
+    "title": "One Day Jesus Climbed A Mountain",
+    "first_line": "ONE DAY JESUS CLIMBED A MOUNTAIN TO A PLACE OF PRAYER AND REST.",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "healing_comfort",
+      "saints_eternity",
+      "peace_trust"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "only_a_shadow",
+    "title": "Only A Shadow",
+    "first_line": "THE LOVE I HAVE FOR YOU MY LORD,",
+    "author": "Carey Landry",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "open_your_ears_o_christian_people",
+    "title": "Open Your Ears O Christian People",
+    "first_line": "OPEN YOUR EARS, O CHRISTIAN PEOPLE,",
+    "author": "Willard F. Jabusch",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "orals_klink_n_helder_roepstem",
+    "title": "Orals Klink N Helder Roepstem",
+    "first_line": "ORALS KLINK \u2018N HELDER ROEPSTEM,",
+    "author": "Traditional (Latin, 6th c.)",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "our_father_kumba_ya",
+    "title": "Our Father Kumba Ya",
+    "first_line": "FATHER GOD IN HEAVEN,",
+    "author": "James E. Seddon",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "mercy_repentance",
+      "saints_eternity",
+      "palm_king"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "our_father_we_have_wandered",
+    "title": "Our Father We Have Wandered",
+    "first_line": "OUR FATHER, WE HAVE WANDERED",
+    "author": "Kevin Nichols",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "mercy_repentance",
+      "joy_rejoice",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "panis_angelicus",
+    "title": "Panis Angelicus",
+    "first_line": "PANIS ANGELICUS",
+    "author": "St. Thomas Aquinas",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "love_service"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "peace_i_give_to_you_my_friends",
+    "title": "Peace I Give To You My Friends",
+    "first_line": "PEACE I GIVE TO YOU, MY FRIENDS,",
+    "author": "Anthony Sharpe",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "praise_the_lord",
+    "title": "Praise The Lord",
+    "first_line": "SING, SING, PRAISE AND SING!",
+    "author": "Elizabeth Syr\u00e9",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "joy_rejoice",
+      "saints_eternity",
+      "peace_trust"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "praise_to_god_for_saints_and_martyrs",
+    "title": "Praise To God For Saints And Martyrs",
+    "first_line": "PRAISE TO GOD FOR SAINTS AND MARTYRS INSPIRATION TO US ALL;",
+    "author": "Michael Forster",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "saints_eternity",
+      "trinity",
+      "peace_trust"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "praise_we_our_god_with_joy",
+    "title": "Praise We Our God With Joy",
+    "first_line": "PRAISE WE OUR GOD WITH JOY",
+    "author": "Frederick Oakeley",
+    "category": "Traditional",
+    "themes": [
+      "shepherd",
+      "saints_eternity",
+      "peace_trust",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "reach_out_and_touch_the_lord",
+    "title": "Reach Out And Touch The Lord",
+    "first_line": "REACH OUT AND TOUCH THE LORD",
+    "author": "Bill Harmon",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "rejoice_the_lord_is_king",
+    "title": "Rejoice The Lord Is King",
+    "first_line": "REJOICE! THE LORD IS KING!",
+    "author": "Charles Wesley",
+    "category": "Traditional",
+    "themes": [
+      "joy_rejoice",
+      "palm_king",
+      "saints_eternity",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "remember_me",
+    "title": "Remember Me",
+    "first_line": "IN THE NIGHT IN WHICH",
+    "author": "Deborah Govenor",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "see_the_church_assembled_here",
+    "title": "See The Church Assembled Here",
+    "first_line": "SEE THE CHURCH ASSEMBLED HERE",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "creation_praise",
+      "joy_rejoice",
+      "trinity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "seed_scattered_and_sown",
+    "title": "Seed Scattered And Sown",
+    "first_line": "SEED, SCATTERED AND SOWN,",
+    "author": "Dan Feiten",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "word_church_faith"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "seek_first_the_kingdom",
+    "title": "Seek First The Kingdom",
+    "first_line": "SEEK FIRST THE KINGDOM OF HEAVEN,",
+    "author": "Miriam Therese Winter",
+    "category": "Traditional",
+    "themes": [
+      "palm_king",
+      "saints_eternity",
+      "love_service",
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "send_me_jesus",
+    "title": "Send Me Jesus",
+    "first_line": "SEND ME JESUS, SEND ME JESUS,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "mission_call"
+    ],
+    "slots": [
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "sent_forth_by_gods_blessing",
+    "title": "Sent Forth By Gods Blessing",
+    "first_line": "SEND FORTH BY GOD\u2019S BLESSING ,",
+    "author": "Omer Westendorf",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "creation_praise",
+      "palm_king",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "sing_a_new_song",
+    "title": "Sing A New Song",
+    "first_line": "SING A NEW SONG UNTO THE LORD;",
+    "author": "Dan Schutte",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "healing_comfort",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "sing_alleluia_to_the_lord",
+    "title": "Sing Alleluia To The Lord",
+    "first_line": "SING ALLELUIA TO THE LORD.",
+    "author": "Linda Stassen",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "sing_of_mary",
+    "title": "Sing Of Mary",
+    "first_line": "SING OF MARY, PURE AND LOWLY,",
+    "author": "Roland F. Palmer",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "mary",
+      "healing_comfort",
+      "word_church_faith"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "sing_praises_to_god_sing_praises",
+    "title": "Sing Praises To God Sing Praises",
+    "first_line": "SING PRAISES TO GOD, SING PRAISES,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "sing_praises_to_the_living_god",
+    "title": "Sing Praises To The Living God",
+    "first_line": "SING PRAISES TO THE LIVING GOD,",
+    "author": "Sebastian Temple",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "trinity",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "siyaqubuda_kuwe_thixo",
+    "title": "Siyaqubuda Kuwe Thixo",
+    "first_line": "SIYAQUBUDA KUWE THIXO,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "sleep_holy_child",
+    "title": "Sleep Holy Child",
+    "first_line": "SLEEP HOLY CHILD FOR THOU ART SAFE IN HEAVEN'S KEEPING",
+    "author": "John W. Peterson",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "word_church_faith",
+      "light",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "soos_n_hert",
+    "title": "Soos N Hert",
+    "first_line": "SOOS \u2018N HERT SMAG NA DIE WATER SMAG MY SIEL NA U O HEER.",
+    "author": "Martin Nystrom",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "springs_of_water_bless_the_lord",
+    "title": "Springs Of Water Bless The Lord",
+    "first_line": "SPRINGS OF WATER, BLESS THE LORD! (X3)",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "st_therese_the_little_flower",
+    "title": "St Therese The Little Flower",
+    "first_line": "ST. THERESE, THE LITTLE FLOWER",
+    "author": "Sr. Debra-Therese Carroll, CTC",
+    "category": "Traditional",
+    "themes": [
+      "light",
+      "word_church_faith",
+      "saints_eternity",
+      "palm_king"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "still_still_still",
+    "title": "Still Still Still",
+    "first_line": "STILL, STILL, STILL,",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "summoned_by_the_god_who_made_us",
+    "title": "Summoned By The God Who Made Us",
+    "first_line": "SUMMONED BY THE GOD WHO MADE US",
+    "author": "Delores Dufner, OSB",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "creation_praise",
+      "peace_trust",
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "sweet_saviour_bless_us_ere_we_go",
+    "title": "Sweet Saviour Bless Us Ere We Go",
+    "first_line": "SWEET SAVIOUR, BLESS US ERE WE GO,",
+    "author": "Frederick William Faber (1814-1863)",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "love_service",
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "table_of_plenty",
+    "title": "Table Of Plenty",
+    "first_line": "COME TO THE FEAST OF HEAVEN AND EARTH!",
+    "author": "Dan Schutte",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "creation_praise",
+      "joy_rejoice",
+      "word_church_faith"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "take_me_lord",
+    "title": "Take Me Lord",
+    "first_line": "TAKE ME, LORD, USE MY LIFE",
+    "author": "Francesca Leftley",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "offering_surrender",
+      "healing_comfort"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "thank_you_for_giving_me_the_morning",
+    "title": "Thank You For Giving Me The Morning",
+    "first_line": "THANK YOU FOR GIVING ME THE MORNING.",
+    "author": "Martin Gotthard Schneider",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "mercy_repentance",
+      "joy_rejoice",
+      "bread_eucharist"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_angel_gabriel",
+    "title": "The Angel Gabriel",
+    "first_line": "THE ANGEL GABRIEL FROM HEAVEN CAME,",
+    "author": "Traditional Basque Carol",
+    "category": "Traditional",
+    "themes": [
+      "mary",
+      "advent_waiting",
+      "saints_eternity",
+      "nativity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_baker_woman",
+    "title": "The Baker Woman",
+    "first_line": "THE BAKERWOMAN IN HER HUMBLE LODGE",
+    "author": "Marie No\u00ebl (1883-1967)",
+    "category": "Traditional",
+    "themes": [
+      "mary",
+      "shepherd",
+      "nativity",
+      "love_service"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_coming_of_our_god_2",
+    "title": "The Coming Of Our God 2",
+    "first_line": "THE COMING OF OUR GOD",
+    "author": "Charles Coffin",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "palm_king",
+      "mission_call",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_coming_of_the_lord_our_god",
+    "title": "The Coming Of The Lord Our God",
+    "first_line": "THE COMING OF THE LORD OUR GOD",
+    "author": "Charles Coffin",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "mercy_repentance",
+      "saints_eternity",
+      "light"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_day_of_resurrection",
+    "title": "The Day Of Resurrection",
+    "first_line": "THE DAY OF RESURRECTION!",
+    "author": "St. John of Damascus",
+    "category": "Traditional",
+    "themes": [
+      "resurrection",
+      "creation_praise",
+      "joy_rejoice",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_day_thou_gavest_lord_is_ended",
+    "title": "The Day Thou Gavest Lord Is Ended",
+    "first_line": "THE DAY THOU GAVEST, LORD, IS ENDED,",
+    "author": "John Ellerton",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "palm_king",
+      "light",
+      "word_church_faith"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_light_of_christ",
+    "title": "The Light Of Christ",
+    "first_line": "THE LIGHT OF CHRIST",
+    "author": "Donald Fishel",
+    "category": "Traditional",
+    "themes": [
+      "palm_king",
+      "mercy_repentance",
+      "light",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_light_of_christ_2",
+    "title": "The Light Of Christ 2",
+    "first_line": "OUR SHEPHERD AND KING",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "shepherd",
+      "resurrection",
+      "healing_comfort",
+      "sacred_heart"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_little_drummer_boy",
+    "title": "The Little Drummer Boy",
+    "first_line": "COME THEY TOLD ME,",
+    "author": "Katherine Kennicott Davis",
+    "category": "Traditional",
+    "themes": [
+      "offering_surrender",
+      "mary",
+      "love_service"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_lord_is_my_shepherd",
+    "title": "The Lord Is My Shepherd",
+    "first_line": "THE LORD IS MY SHEPHERD.",
+    "author": "Hubert J. Richards",
+    "category": "Traditional",
+    "themes": [
+      "shepherd",
+      "light",
+      "joy_rejoice",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_mass_is_ended_all_go_in_peace",
+    "title": "The Mass Is Ended All Go In Peace",
+    "first_line": "THE MASS IS ENDED,",
+    "author": "Sebastian Temple",
+    "category": "Traditional",
+    "themes": [
+      "mission_call",
+      "peace_trust",
+      "trinity",
+      "light"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_messaih_medley",
+    "title": "The Messaih Medley",
+    "first_line": "THE MESSIAH IS THE KING OF KINGS",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "love_service",
+      "family_children",
+      "palm_king",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "the_summons",
+    "title": "The Summons",
+    "first_line": "WILL YOU COME AND FOLLOW ME",
+    "author": "John L. Bell",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "mission_call"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "the_thirteenth_of_may",
+    "title": "The Thirteenth Of May",
+    "first_line": "THE THIRTEENTH OF MAY",
+    "author": "Afonso Lopes Vieira (1878-1946)",
+    "category": "Traditional",
+    "themes": [
+      "mary",
+      "shepherd",
+      "saints_eternity",
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "theres_a_new_world",
+    "title": "Theres A New World",
+    "first_line": "THERE\u2019S A NEW WORLD SOMEWHERE",
+    "author": "Tom Springfield",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "thine_be_the_glory",
+    "title": "Thine Be The Glory",
+    "first_line": "THINE BE THE GLORY,",
+    "author": "Edmond Louis Budry",
+    "category": "Traditional",
+    "themes": [
+      "resurrection",
+      "creation_praise",
+      "word_church_faith",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "this_day_god_gives_me",
+    "title": "This Day God Gives Me",
+    "first_line": "THIS DAY GOD GIVES ME",
+    "author": "James Quinn, SJ",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "healing_comfort",
+      "creation_praise",
+      "trinity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "this_is_the_bread",
+    "title": "This Is The Bread",
+    "first_line": "THIS IS THE BREAD I GIVE BEFORE I GO,",
+    "author": "Luke Connaughton",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "resurrection",
+      "joy_rejoice",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "though_the_mountains_may_fall",
+    "title": "Though The Mountains May Fall",
+    "first_line": "THOUGH THE MOUNTAINS MAY FALL,",
+    "author": "Dan Schutte",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "peace_trust",
+      "healing_comfort"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "thy_hand_o_god_has_guided",
+    "title": "Thy Hand O God Has Guided",
+    "first_line": "THY HAND, O GOD, HAS GUIDED",
+    "author": "Edward H. Plumptre (1821-1891)",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "mercy_repentance",
+      "shepherd",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "trust_and_obey",
+    "title": "Trust And Obey",
+    "first_line": "WHEN WE WALK WITH THE LORD",
+    "author": "John H. Sammis",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "turn_your_eyes_upon_jesus",
+    "title": "Turn Your Eyes Upon Jesus",
+    "first_line": "TURN YOUR EYES UPON JESUS",
+    "author": "Helen H. Lemmel",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_are_children_of_the_lord",
+    "title": "We Are Children Of The Lord",
+    "first_line": "WE ARE THE CHILDREN OF THE LORD,",
+    "author": "James V. Marchionda, O.P.",
+    "category": "Traditional",
+    "themes": [
+      "family_children",
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_are_children_of_the_lord2",
+    "title": "We Are Children Of The Lord2",
+    "first_line": "WE ARE CHILDREN OF THE LORD,",
+    "author": "Frank Docherty",
+    "category": "Traditional",
+    "themes": [
+      "family_children",
+      "creation_praise",
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_are_marching",
+    "title": "We Are Marching",
+    "first_line": "SIYAHAMB\u2019 EKUKHANYENI KWENKOS,",
+    "author": "Traditional South African",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_are_marching_in_the_light_of_god",
+    "title": "We Are Marching In The Light Of God",
+    "first_line": "WE ARE MARCHING IN THE LIGHT OF GOD,",
+    "author": "Traditional South African",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_are_the_church",
+    "title": "We Are The Church",
+    "first_line": "WE ARE THE CHURCH,",
+    "author": "Miriam Therese Winter",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "creation_praise",
+      "peace_trust",
+      "mission_call"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_behold_the_splendour_of_god",
+    "title": "We Behold The Splendour Of God",
+    "first_line": "WE BEHOLD THE SPLENDOUR OF GOD",
+    "author": "Carey Landry",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_give_you_thanks",
+    "title": "We Give You Thanks",
+    "first_line": "FOR THE BREAD AND WINE WE SHARE HERE,",
+    "author": "David Haas",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "mercy_repentance",
+      "peace_trust",
+      "palm_king"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_have_come_into_this_place_thanksgiving_personalised",
+    "title": "We Have Come Into This Place Thanksgiving Personalised",
+    "first_line": "WE HAVE COME INTO THIS PLACE",
+    "author": "Bruce Ballinger",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_hve_come_into_his_house",
+    "title": "We Hve Come Into His House",
+    "first_line": "ON THIS DAY O BEAUTIFUL MOTHER",
+    "author": "Bruce Ballinger",
+    "category": "Traditional",
+    "themes": [
+      "saints_eternity",
+      "mary",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_lift_our_hands_2",
+    "title": "We Lift Our Hands 2",
+    "first_line": "WE LIFT OUR HANDS",
+    "author": "Tore W. Aas & Calvin Bridges",
+    "category": "Traditional",
+    "themes": [
+      "palm_king",
+      "joy_rejoice"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "we_wish_you_a_merry_christmas",
+    "title": "We Wish You A Merry Christmas",
+    "first_line": "WE WISH YOU A MERRY CHRISTMAS",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "nativity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "wees_genadig_heer",
+    "title": "Wees Genadig Heer",
+    "first_line": "WEES GENADIG HEER, SPREEK MY VRY.",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "what_child_is_this_who_fled_that_night",
+    "title": "What Child Is This Who Fled That Night",
+    "first_line": "WHAT CHILD IS THIS WHO FLED THAT NIGHT",
+    "author": "Victoria Emily Jones",
+    "category": "Traditional",
+    "themes": [
+      "mary",
+      "family_children"
+    ],
+    "slots": [
+      "entrance",
+      "offertory",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "what_do_you_ask_of_me",
+    "title": "What Do You Ask Of Me",
+    "first_line": "WHAT DO YOU ASK OF ME?",
+    "author": "Miriam Therese Winter",
+    "category": "Traditional",
+    "themes": [
+      "offering_surrender"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "what_do_you_want_of_me_lord",
+    "title": "What Do You Want Of Me Lord",
+    "first_line": "WHAT DO YOU WANT OF ME, LORD?",
+    "author": "Donna Marie McGargill, OSM",
+    "category": "Traditional",
+    "themes": [
+      "healing_comfort",
+      "mission_call",
+      "mary",
+      "love_service"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "when_christ_went_to_the_temple",
+    "title": "When Christ Went To The Temple",
+    "first_line": "WHEN CHRIST WENT TO THE TEMPLE",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "shepherd",
+      "mercy_repentance"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "when_i_look_into_your_holiness",
+    "title": "When I Look Into Your Holiness",
+    "first_line": "WHEN I LOOK INTO YOUR HOLINESS",
+    "author": "Wayne & Cathy Perrin",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "when_jesus_came_to_jordan",
+    "title": "When Jesus Came To Jordan",
+    "first_line": "WHEN JESUS CAME TO JORDAN",
+    "author": "Fred Pratt Green",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "holy_spirit",
+      "resurrection",
+      "cross_passion"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "when_the_son_of_god_was_born",
+    "title": "When The Son Of God Was Born",
+    "first_line": "IN THE DARKNESS O\u2019ER JUDEA",
+    "author": "Sally DeFord",
+    "category": "Traditional",
+    "themes": [
+      "light",
+      "saints_eternity",
+      "nativity",
+      "mission_call"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "when_the_spirit_of_the_lord_is_within_my_heart_dance_like_david_danced",
+    "title": "When The Spirit Of The Lord Is Within My Heart Dance Like David Danced",
+    "first_line": "WHEN THE SPIRIT OF THE LORD",
+    "author": "Traditional",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "when_the_trumpet_of_the_lord_shall_sound",
+    "title": "When The Trumpet Of The Lord Shall Sound",
+    "first_line": "WHEN THE TRUMPET OF THE LORD SHALL SOUND, AND TIME SHALL BE NO MORE,",
+    "author": "James Milton Black",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "saints_eternity",
+      "resurrection",
+      "light"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "when_we_come_to_the_table_of_life",
+    "title": "When We Come To The Table Of Life",
+    "first_line": "WHEN WE COME TO THE TABLE OF LIFE,",
+    "author": "Gregory Norbet, OSB",
+    "category": "Traditional",
+    "themes": [
+      "word_church_faith",
+      "healing_comfort",
+      "resurrection",
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "when_you_are_praying",
+    "title": "When You Are Praying",
+    "first_line": "\"WHEN YOU ARE PRAYING,\" JESUS SAID,",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "mercy_repentance",
+      "peace_trust",
+      "palm_king",
+      "offering_surrender"
+    ],
+    "slots": [
+      "offertory",
+      "communion",
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "with_these_ashes",
+    "title": "With These Ashes",
+    "first_line": "WITH THESE ASHES,",
+    "author": "Mary Hochman",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "ye_sons_and_daughters",
+    "title": "Ye Sons And Daughters",
+    "first_line": "ALLELUIA, ALLELUIA, ALLELUIA",
+    "author": "Jean Tisserand (d. 1494)",
+    "category": "Traditional",
+    "themes": [
+      "creation_praise",
+      "resurrection",
+      "word_church_faith",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional"
+    ],
+    "season": "any",
+    "has_alleluia": true
+  },
+  {
+    "id": "you_formed_us_in_your_image_lord",
+    "title": "You Formed Us In Your Image Lord",
+    "first_line": "YOU FORMED US IN YOUR IMAGE, LORD;",
+    "author": "Carolyn Winfrey Gillette",
+    "category": "Traditional",
+    "themes": [
+      "family_children",
+      "word_church_faith",
+      "peace_trust",
+      "love_service"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "you_who_dwell_in_the_shelter_of_the_lord",
+    "title": "You Who Dwell In The Shelter Of The Lord",
+    "first_line": "YOU WHO DWELL IN THE SHELTER OF THE LORD,",
+    "author": "Michael Joncas",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "light",
+      "word_church_faith",
+      "saints_eternity"
+    ],
+    "slots": [
+      "entrance",
+      "recessional",
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
+  },
+  {
+    "id": "your_peace",
+    "title": "Your Peace",
+    "first_line": "YOUR PEACE, YOUR PEACE",
+    "author": "Anonymous",
+    "category": "Traditional",
+    "themes": [
+      "peace_trust",
+      "saints_eternity"
+    ],
+    "slots": [
+      "offertory",
+      "communion"
+    ],
+    "season": "any",
+    "has_alleluia": false
   }
 ]

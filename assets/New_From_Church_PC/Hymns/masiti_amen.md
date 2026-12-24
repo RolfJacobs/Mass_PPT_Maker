@@ -1,0 +1,17 @@
+MASITHI, - AMEN SIYAKUDUMISA, (X2)
+MASITHI, - AMEN, BAWO, AMEN BAWO,
+AMEN, SIYAKUDUMISA.
+
+---
+
+A RE RE, - AMEN, RE A U RORISA (X2)
+A RE RE, - AMEN, NTATE, AMEN NTATE,
+AMEN, RE A U RORISA.
+
+---
+
+SING AMEN, - AMEN WE PRAISE YOUR NAME O GOD, (X2)
+SING AMEN, - AMEN FATHER, AMEN FATHER,
+AMEN WE PRAISE YOUR NAME O GOD.
+<span style="color:LightSkyBlue; font-size:20px">-Stephen Cuthbert Molefe</span>
+![](_assets/_hymn_end.jpg)

@@ -1,0 +1,14 @@
+JESU, WORD OF GOD INCARNATE
+OF THE VIRGIN MARY BORN
+ON THE CROSS THY SACRED BODY
+FOR US MEN WITH NAILS WAS TORN
+
+---
+
+CLEANSE US BY THE BLOOD AND WATER STREAMING FROM THY PIERCED SIDE.
+FEED US WITH THY BODY BROKEN
+NOW AND IN DEATH’S AGONY,
+NOW,NOW AND IN DEATH’S AGONY
+<span style="color:LightSkyBlue; font-size:20px">-Pope Innocent VI</span>
+<span style="color:LightSkyBlue; font-size:20px">-tr. Anonymous</span>
+![](_assets/_hymn_end.jpg)

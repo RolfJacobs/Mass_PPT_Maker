@@ -40,6 +40,16 @@ NO_RECOMMEND_IDS = {
     'angles_we_have_heard_on_high',
     'oh_lord_my_god_when_i_in_awesome_wonder',
     'when_peace_like_a_river',
+    # Additional Mass ordinary parts & generic labels from Church PC import
+    'gloria_land_of_hope_and_glory',
+    'gloria_maccabeaus',
+    'gloria_senor',
+    'gloria_sing_to_god_a_song',
+    'holy_holy_donna_nobis',
+    'jesus_lamb_of_god_donna_nobis',
+    'mass_367_israeli_mass',
+    'antiphon',
+    'communion_song',
 }
 
 # Strict seasonal locks so seasonal hymns are never recommended out of season

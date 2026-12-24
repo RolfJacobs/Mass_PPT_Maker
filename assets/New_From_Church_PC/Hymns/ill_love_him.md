@@ -1,0 +1,29 @@
+I WANT TO BUILD MY LIFE ON THE LORD,
+MY GOD,
+BUILD MY LIFE ON THE LORD,
+I WANT TO BUILD MY LIFE,
+I WANT TO BUILD MY LIFE,
+I WANT TO BUILD MY LIFE ON THE LORD.
+
+---
+
+I’LL LOVE HIM,
+LOVE HIM,
+LOVE HIM,
+LOVE HIM.
+
+---
+
+I’LL PRAISE HIM,
+PRAISE HIM,
+PRAISE HIM,
+PRAISE HIM,
+
+---
+
+I’LL THANK HIM,
+THANK HIM,
+THANK HIM,
+THANK HIM,
+<span style="color:LightSkyBlue; font-size:20px">-Anonymous</span>
+![](_assets/_hymn_end.jpg)

@@ -1,0 +1,15 @@
+LORD, YOU ARE SO PRECIOUS TO ME,
+LORD, YOU ARE SO PRECIOUS TO ME,
+AND I LOVE YOU,
+YES, I LOVE YOU,
+BECAUSE YOU FIRST LOVED ME.
+
+---
+
+LORD, YOU ARE SO GRACIOUS TO ME,
+LORD, YOU ARE SO GRACIOUS TO ME,
+AND I LOVE YOU,
+YES, I LOVE YOU,
+BECAUSE YOU FIRST LOVED ME.
+<span style="color:LightSkyBlue; font-size:20px">-Graham Kendrick</span>
+![](_assets/_hymn_end.jpg)

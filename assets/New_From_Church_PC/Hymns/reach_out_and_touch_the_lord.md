@@ -1,0 +1,13 @@
+REACH OUT AND TOUCH THE LORD
+AS HE PASSES BY,
+YOU’LL FIND HIM NOT TOO BUSY
+TO HEAR YOUR HEART’S CRY
+
+---
+
+HE’S PASSING BY THIS MOMENT
+YOUR NEEDS TO SUPPLY.
+REACH OUT AND TOUCH THE LORD
+AS HE PASSES BY.
+<span style="color:LightSkyBlue; font-size:20px">-Bill Harmon</span>
+![](_assets/_hymn_end.jpg)
