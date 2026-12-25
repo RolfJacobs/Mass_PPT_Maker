@@ -238,9 +238,13 @@ def resolve_lectionary_psalm_response(title, target_date=None, event_key=''):
         return ps.get('easter', {}).get(y, {}).get(w)
 
     # Solemnities and feasts
-    for s_key in ['christmas2', 'epiphany', 'baptism', 'all_saints']:
+    if 'christmas2' in ev_k or 'second sunday after christmas' in nm or '2nd sunday after christmas' in nm or 'second sunday of christmas' in nm or '2nd sunday of christmas' in nm:
+        return ps.get('solemnities', {}).get('christmas2')
+    for s_key in ['epiphany', 'baptism', 'all_saints']:
         if s_key in ev_k or s_key.replace('_', ' ') in nm or s_key in nm:
             return ps.get('solemnities', {}).get(s_key)
+    if 'christmas' in ev_k or 'christmas' in nm or 'nativity of the lord' in nm:
+        return ps.get('solemnities', {}).get('christmas')
 
     return None
 
@@ -613,8 +617,8 @@ def parse_hymn_markdown(filepath):
     return sections, author
 
 
-def get_template_font_size(shape, default_pt=28):
-    """Inspects shape for template body font size (e.g. 28pt), ignoring whitespace-only runs."""
+def get_template_font_size(shape, default_pt=36):
+    """Inspects shape for template body font size (default 36pt), ignoring whitespace-only runs."""
     if not shape or not shape.has_text_frame:
         return Pt(default_pt)
     for p in shape.text_frame.paragraphs:
@@ -714,10 +718,10 @@ def _count_wrapped_lines(text, size_pt, max_w_pt):
     return lines
 
 
-def estimate_text_frame_bottom_in(shape, default_pt=28.0):
+def estimate_text_frame_bottom_in(shape, default_pt=36.0):
     """
     Conservatively estimates the bottom Y position (in inches) of rendered text
-    inside `shape` so we can guarantee clearance above the end-of-hymn cross.
+    inside `shape` so we can guarantee clearance above the end-of-hymn banner.
     """
     tf = shape.text_frame
     l_ins_pt = (tf.margin_left if tf.margin_left is not None else 91440) / 12700.0
@@ -755,11 +759,78 @@ def _send_shape_behind(pic_shape, text_shape):
             spTree.insert(txt_idx, pic_shape._element)
 
 
-# Standard bottom-centered dimensions for the end-of-hymn cross (_hymn_end.jpg, 154x195)
+DEFAULT_TEMPLATE_PATH = "mass_template_16x9.pptx"
+DEFAULT_BODY_FONT_PT = 36
+
+# Legacy end-of-hymn cross height reference (_hymn_end.jpg, 154x195)
 CROSS_DEFAULT_W_EMU = 1219200   # ~1.333"
 CROSS_DEFAULT_H_EMU = 1544637   # ~1.689"
 CROSS_DEFAULT_BOTTOM_IN = 7.30
-SLIDE_WIDTH_EMU = 9144000       # 10.00"
+
+# New end-of-hymn banner (_hymn_end_banner.png, 1024x256, 4:1 aspect ratio):
+# Half the height of the previous cross (~0.845"), bottom aligned to the same Y (7.30").
+HYMN_END_BANNER_REL_PATH = os.path.join("assets", "_assets", "_hymn_end_banner.png")
+HYMN_END_LEGACY_REL_PATH = os.path.join("assets", "_assets", "_hymn_end.jpg")
+HYMN_END_DEFAULT_H_EMU = CROSS_DEFAULT_H_EMU // 2   # 772318 EMU (~0.845")
+HYMN_END_DEFAULT_W_EMU = HYMN_END_DEFAULT_H_EMU * 4 # 3089272 EMU (~3.378", 4:1 ratio)
+HYMN_END_DEFAULT_BOTTOM_IN = CROSS_DEFAULT_BOTTOM_IN
+
+SLIDE_WIDTH_EMU = 12192000      # 13.333" (16:9 widescreen default)
+SLIDE_HEIGHT_EMU = 6858000      # 7.500"
+
+
+def _resolve_hymn_end_image_path():
+    """Resolves the end-of-hymn banner PNG path (falling back to legacy cross only if missing)."""
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    for rel in (HYMN_END_BANNER_REL_PATH, HYMN_END_LEGACY_REL_PATH):
+        if os.path.exists(rel):
+            return rel
+        abs_candidate = os.path.join(script_dir, rel)
+        if os.path.exists(abs_candidate):
+            return abs_candidate
+    return None
+
+
+def _get_hymn_end_default_size_emu(image_path=None):
+    """Returns (width_emu, height_emu) for the end-of-hymn image at half the legacy cross height."""
+    h_emu = HYMN_END_DEFAULT_H_EMU
+    if image_path and os.path.exists(image_path):
+        try:
+            with Image.open(image_path) as im:
+                iw, ih = im.size
+                if ih > 0:
+                    w_emu = int(round(h_emu * (iw / ih)))
+                    return w_emu, h_emu
+        except Exception:
+            pass
+    return HYMN_END_DEFAULT_W_EMU, h_emu
+
+
+def replace_hymn_end_picture(slide, existing_pic=None, slide_width_emu=None, slide_height_emu=None):
+    """
+    Replaces any existing end-of-hymn picture (e.g. legacy cross) on `slide` with
+    assets/_assets/_hymn_end_banner.png sized to half the previous cross height,
+    horizontally centered, with its bottom lined up with the previous cross bottom.
+    """
+    img_path = _resolve_hymn_end_image_path()
+    if not img_path:
+        return existing_pic
+
+    slide_w = slide_width_emu if slide_width_emu is not None else SLIDE_WIDTH_EMU
+    slide_h = slide_height_emu if slide_height_emu is not None else SLIDE_HEIGHT_EMU
+    slide_h_in = slide_h / 914400.0
+
+    target_w, target_h = _get_hymn_end_default_size_emu(img_path)
+    bottom_in = min(HYMN_END_DEFAULT_BOTTOM_IN, slide_h_in - 0.20)
+    left = (slide_w - target_w) // 2
+    top = Inches(bottom_in) - target_h
+
+    if existing_pic is not None:
+        parent = existing_pic._element.getparent()
+        if parent is not None:
+            parent.remove(existing_pic._element)
+
+    return slide.shapes.add_picture(img_path, left, top, target_w, target_h)
 
 
 def _write_lyrics_paragraphs(
@@ -822,28 +893,92 @@ def _write_lyrics_paragraphs(
                     r.font.size = Pt(author_pt)
 
 
+_HEADER_TITLES = {
+    'entrance', 'advent candle', 'confessio', 'kyrie eleison', 'gloria',
+    'response', 'credo', 'offertory', 'sanctus', 'mysterium fideii',
+    'mysterium fidei', 'agnus dei', 'communion', 'recessional',
+}
+
+
+def _is_header_text_shape(s):
+    """Returns True if `s` is a top section header box rather than a main text body box."""
+    if not s.has_text_frame:
+        return False
+    t = s.text_frame.text.strip().lower()
+    if t in _HEADER_TITLES:
+        return True
+    name_l = s.name.lower()
+    if s.top < 600000 and s.height < 1000000 and (
+        'title' in name_l or 'text box' in name_l or 'rectangle 2' in name_l
+    ):
+        return True
+    return False
+
+
 def get_hymn_shapes(slide):
-    """Identifies header_shape, lyrics_shape, pic_shape on a hymn slide."""
+    """Identifies header_shape, lyrics_shape, pic_shape on a hymn or mass-part slide."""
     header_shape = None
-    lyrics_shape = None
+    lyrics_candidates = []
     pic_shape = None
 
     for s in slide.shapes:
-        if s.shape_type == 13: # Picture
+        if s.shape_type == 13:  # Picture
             pic_shape = s
         elif s.has_text_frame:
-            t = s.text_frame.text.strip().lower()
-            if t in ['entrance', 'advent candle', 'offertory', 'communion', 'recessional'] or (s.top < 600000 and s.height < 1000000 and ('title' in s.name.lower() or 'text box' in s.name.lower())):
+            if _is_header_text_shape(s):
                 header_shape = s
             else:
-                lyrics_shape = s
+                lyrics_candidates.append(s)
 
-    # Fallback if both text frames were assigned
+    lyrics_shape = max(lyrics_candidates, key=lambda sh: sh.height) if lyrics_candidates else None
+
+    # Fallback if only a header text frame was found
     if not lyrics_shape and header_shape:
         lyrics_shape = header_shape
         header_shape = None
 
     return header_shape, lyrics_shape, pic_shape
+
+
+def get_main_body_shape(slide, slide_index=None):
+    """
+    Identifies the main text body box on a content slide, or returns None for
+    title slides, welcome-card slides, and divider slides.
+    """
+    if slide_index in (0, 1):
+        return None
+    if is_divider_slide(slide, slide_index if slide_index is not None else -1):
+        return None
+    # Skip slides whose text sits inside a decorative backdrop card (e.g., Welcome slide)
+    if any('rounded rectangle' in s.name.lower() for s in slide.shapes):
+        return None
+
+    candidates = []
+    for s in slide.shapes:
+        if s.shape_type == 6 or not s.has_text_frame:  # Ignore groups and non-text shapes
+            continue
+        if _is_header_text_shape(s):
+            continue
+        if s.height < Inches(2.0):  # Ignore small decorative/helper auto-shapes
+            continue
+        candidates.append(s)
+
+    if not candidates:
+        return None
+    return max(candidates, key=lambda sh: sh.height)
+
+
+def enforce_full_width_body_boxes(prs):
+    """
+    Presentation-wide rule ensuring the main text body box on any slide that
+    contains one spans the full width of the slide so 36pt Arial text fits cleanly.
+    """
+    slide_w = prs.slide_width
+    for idx, slide in enumerate(prs.slides):
+        body_shape = get_main_body_shape(slide, idx)
+        if body_shape is not None:
+            body_shape.left = 0
+            body_shape.width = slide_w
 
 
 def set_slide_header(header_shape, title_text):
@@ -866,11 +1001,29 @@ def set_slide_header(header_shape, title_text):
     r.font.color.rgb = RGBColor(255, 242, 204)
 
 
-def populate_lyrics(lyrics_shape, lines, author=None, font_size=None, pic_shape=None, header_shape=None):
+def populate_lyrics(
+    lyrics_shape,
+    lines,
+    author=None,
+    font_size=None,
+    pic_shape=None,
+    header_shape=None,
+    slide_width_emu=None,
+    slide_height_emu=None,
+):
     """
-    Populates lines of lyrics and optional composer/writer footer into a text frame
-    with uniform body font size and automatic clearance above any end-of-hymn cross.
+    Populates lines of lyrics and optional composer/writer footer into a full-width
+    body text frame with uniform 36pt Arial default font size and automatic overflow /
+    end-of-hymn banner clearance protection.
     """
+    slide_w = slide_width_emu if slide_width_emu is not None else SLIDE_WIDTH_EMU
+    slide_h = slide_height_emu if slide_height_emu is not None else SLIDE_HEIGHT_EMU
+    slide_h_in = slide_h / 914400.0
+
+    # Ensure the main text body box spans the full width of the slide before measuring line wrapping
+    lyrics_shape.left = 0
+    lyrics_shape.width = slide_w
+
     tf = lyrics_shape.text_frame
 
     # Preserve template vertical alignment (leading empty paragraph) and line spacing,
@@ -880,7 +1033,7 @@ def populate_lyrics(lyrics_shape, lines, author=None, font_size=None, pic_shape=
     template_line_spacing = tf.paragraphs[0].line_spacing if tf.paragraphs else None
 
     if font_size is None:
-        font_sz = get_template_font_size(lyrics_shape, default_pt=28)
+        font_sz = Pt(DEFAULT_BODY_FONT_PT)
     else:
         font_sz = font_size
 
@@ -896,33 +1049,41 @@ def populate_lyrics(lyrics_shape, lines, author=None, font_size=None, pic_shape=
         line_spacing=template_line_spacing,
     )
 
+    has_visible_header = (
+        header_shape is not None
+        and header_shape.has_text_frame
+        and bool(header_shape.text_frame.text.strip())
+    )
+    if has_visible_header:
+        min_top_in = (header_shape.top + header_shape.height) / 914400.0 + 0.12
+    else:
+        min_top_in = 0.35
+
+    step_down_candidates = (34, 32, 30, 28, 26, 24, 22, 20)
+
     if pic_shape is not None:
-        # 1. Standardize cross placement (bottom-centered on 10"x7.5" slide) so sections like
-        #    Communion (whose template cross was at T=4.67") match Entrance/Offertory/Recessional.
-        pic_shape.width = CROSS_DEFAULT_W_EMU
-        pic_shape.height = CROSS_DEFAULT_H_EMU
-        pic_shape.left = (SLIDE_WIDTH_EMU - CROSS_DEFAULT_W_EMU) // 2
-        pic_shape.top = Inches(CROSS_DEFAULT_BOTTOM_IN) - CROSS_DEFAULT_H_EMU
+        # 1. Standardize end-of-hymn banner placement (half the legacy cross height,
+        #    horizontally centered on slide width, bottom aligned to previous cross bottom).
+        pic_default_w, pic_default_h = _get_hymn_end_default_size_emu(_resolve_hymn_end_image_path())
+        pic_shape.width = pic_default_w
+        pic_shape.height = pic_default_h
+        pic_shape.left = (slide_w - pic_default_w) // 2
+        pic_bottom_in = min(HYMN_END_DEFAULT_BOTTOM_IN, slide_h_in - 0.20)
+        pic_shape.top = Inches(pic_bottom_in) - pic_default_h
 
-        # Normalize horizontal alignment of lyrics box on cross slides
-        lyrics_shape.left = Inches(0.50)
-        lyrics_shape.width = Inches(9.00)
-
-        has_visible_header = (
-            header_shape is not None
-            and header_shape.has_text_frame
-            and bool(header_shape.text_frame.text.strip())
-        )
-        if has_visible_header:
-            min_top_in = (header_shape.top + header_shape.height) / 914400.0 + 0.12
-        else:
-            min_top_in = 0.35
-
-        min_gap_in = 0.25
+        min_gap_in = 0.20
         pic_top_in = pic_shape.top / 914400.0
         y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=font_sz.pt)
 
-        # Stage A: Move lyrics box upward (up to min_top_in) if text approaches the cross
+        # Stage A: Move lyrics box upward (up to min_top_in) and drop leading blank if approaching banner
+        if y_end_in > pic_top_in - min_gap_in:
+            if had_leading_blank and final_lines and final_lines[0] == '':
+                final_lines = final_lines[1:]
+                _write_lyrics_paragraphs(
+                    tf, final_lines, font_sz=font_sz, author=author,
+                    line_spacing=template_line_spacing
+                )
+                y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=font_sz.pt)
         if y_end_in > pic_top_in - min_gap_in:
             needed = y_end_in - (pic_top_in - min_gap_in)
             cur_top_in = lyrics_shape.top / 914400.0
@@ -945,23 +1106,25 @@ def populate_lyrics(lyrics_shape, lines, author=None, font_size=None, pic_shape=
                 if y_end_in <= pic_top_in - min_gap_in:
                     break
 
-        # Stage C: Proportionally scale down cross slightly (keeping bottom at 7.35") if still tight
-        if y_end_in > pic_top_in - 0.20:
-            max_bottom_in = 7.35
-            target_pic_top_in = y_end_in + 0.20
-            avail_h_in = max(1.15, min(CROSS_DEFAULT_H_EMU / 914400.0, max_bottom_in - target_pic_top_in))
-            scale = avail_h_in / (CROSS_DEFAULT_H_EMU / 914400.0)
-            new_h_emu = int(round(CROSS_DEFAULT_H_EMU * scale))
-            new_w_emu = int(round(CROSS_DEFAULT_W_EMU * scale))
+        # Stage C: Proportionally scale down banner slightly (keeping bottom near slide edge) if still tight
+        if y_end_in > pic_top_in - 0.15:
+            max_bottom_in = min(7.35, slide_h_in - 0.15)
+            target_pic_top_in = y_end_in + 0.15
+            default_h_in = pic_default_h / 914400.0
+            min_h_in = default_h_in * 0.65
+            avail_h_in = max(min_h_in, min(default_h_in, max_bottom_in - target_pic_top_in))
+            scale = avail_h_in / default_h_in
+            new_h_emu = int(round(pic_default_h * scale))
+            new_w_emu = int(round(pic_default_w * scale))
             pic_shape.height = new_h_emu
             pic_shape.width = new_w_emu
-            pic_shape.left = (SLIDE_WIDTH_EMU - new_w_emu) // 2
+            pic_shape.left = (slide_w - new_w_emu) // 2
             pic_shape.top = Inches(max_bottom_in) - new_h_emu
             pic_top_in = pic_shape.top / 914400.0
 
         # Stage D (last resort): Uniformly step down body font size for ALL body lines together
-        if y_end_in > pic_top_in - 0.20:
-            for candidate_pt in (26, 24, 22, 20):
+        if y_end_in > pic_top_in - 0.15:
+            for candidate_pt in step_down_candidates:
                 if candidate_pt >= font_sz.pt:
                     continue
                 auth_pt = min(18, candidate_pt - 4)
@@ -970,14 +1133,62 @@ def populate_lyrics(lyrics_shape, lines, author=None, font_size=None, pic_shape=
                     line_spacing=cur_ls or 0.90, blank_pt=6, author_pt=auth_pt
                 )
                 y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=candidate_pt)
-                if y_end_in <= pic_top_in - 0.20:
+                if y_end_in <= pic_top_in - 0.15:
                     break
 
-        # Keep lyrics frame height cleanly above cross and place cross behind text in z-order
+        # Keep lyrics frame height cleanly above banner and place banner behind text in z-order
         avail_frame_h = pic_shape.top - lyrics_shape.top - Inches(0.05)
         if avail_frame_h > Inches(1.0):
             lyrics_shape.height = avail_frame_h
         _send_shape_behind(pic_shape, lyrics_shape)
+    else:
+        # Non-cross slide: ensure 36pt text does not overflow past the bottom edge of the slide
+        max_bottom_in = slide_h_in - 0.15
+        y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=font_sz.pt)
+
+        if y_end_in > max_bottom_in and had_leading_blank and final_lines and final_lines[0] == '':
+            final_lines = final_lines[1:]
+            _write_lyrics_paragraphs(
+                tf, final_lines, font_sz=font_sz, author=author,
+                line_spacing=template_line_spacing
+            )
+            y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=font_sz.pt)
+
+        if y_end_in > max_bottom_in:
+            needed = y_end_in - max_bottom_in
+            cur_top_in = lyrics_shape.top / 914400.0
+            new_top_in = max(min_top_in, cur_top_in - needed)
+            lyrics_shape.top = Inches(new_top_in)
+            y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=font_sz.pt)
+
+        cur_ls = template_line_spacing
+        if y_end_in > max_bottom_in:
+            for candidate_ls in (0.95, 0.90):
+                cur_ls = candidate_ls
+                _write_lyrics_paragraphs(
+                    tf, final_lines, font_sz=font_sz, author=author,
+                    line_spacing=cur_ls, blank_pt=6
+                )
+                y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=font_sz.pt)
+                if y_end_in <= max_bottom_in:
+                    break
+
+        if y_end_in > max_bottom_in:
+            for candidate_pt in step_down_candidates:
+                if candidate_pt >= font_sz.pt:
+                    continue
+                auth_pt = min(18, candidate_pt - 4)
+                _write_lyrics_paragraphs(
+                    tf, final_lines, font_sz=Pt(candidate_pt), author=author,
+                    line_spacing=cur_ls or 0.90, blank_pt=6, author_pt=auth_pt
+                )
+                y_end_in = estimate_text_frame_bottom_in(lyrics_shape, default_pt=candidate_pt)
+                if y_end_in <= max_bottom_in:
+                    break
+
+        avail_frame_h = slide_h - lyrics_shape.top - Inches(0.10)
+        if avail_frame_h > lyrics_shape.height:
+            lyrics_shape.height = avail_frame_h
 
 
 def clone_slide_to_position(prs, source_slide, insert_before_idx):
@@ -1075,10 +1286,10 @@ def update_divider_background(prs, image_path):
         print(f"[Warning] Background image {image_path} not found. Skipping background update.")
         return
 
-    # Convert/resize image to PNG with 4:3 ratio if needed
+    # Convert/resize image to PNG matching the presentation's aspect ratio (16:9 default, or 4:3 backup)
     im = Image.open(image_path)
     w, h = im.size
-    target_ratio = 4.0 / 3.0
+    target_ratio = prs.slide_width / prs.slide_height
     current_ratio = w / h
     if abs(current_ratio - target_ratio) > 0.02:
         if current_ratio > target_ratio:
@@ -1090,8 +1301,12 @@ def update_divider_background(prs, image_path):
             top = (h - new_h) // 2
             im = im.crop((0, top, w, top + new_h))
 
-    # Resize to 1024x768 (standard 4:3 projection)
-    im = im.resize((1024, 768), Image.Resampling.LANCZOS)
+    if target_ratio >= 1.6:
+        out_w, out_h, ratio_label = 1920, 1080, "16:9"
+    else:
+        out_w, out_h, ratio_label = 1024, 768, "4:3"
+
+    im = im.resize((out_w, out_h), Image.Resampling.LANCZOS)
     import io
     buf = io.BytesIO()
     im.save(buf, format='PNG')
@@ -1102,7 +1317,7 @@ def update_divider_background(prs, image_path):
     blip = slide3.background._element.xpath('.//a:blip/@r:embed')[0]
     img_part = slide3.part.rels[blip].target_part
     img_part._blob = png_bytes
-    print(f"[Success] Updated divider background using {image_path} (1024x768 4:3)")
+    print(f"[Success] Updated divider background using {image_path} ({out_w}x{out_h} {ratio_label})")
 
 
 def expand_celebration_title(title):
@@ -1199,17 +1414,19 @@ def enforce_center_alignment(prs):
 
 
 def update_response_slide(prs, response_lines):
-    """Updates Slide 18 with Responsorial Psalm refrain using one uniform font size."""
+    """Updates Slide 18 with Responsorial Psalm refrain using uniform 36pt Arial default."""
     # Find response slide (Slide 18 in template)
     slide18 = prs.slides[17]
-    sub = slide18.shapes[0]
+    sub = get_main_body_shape(slide18, 17) or slide18.shapes[0]
+    sub.left = 0
+    sub.width = prs.slide_width
+
     tf = sub.text_frame
     tf.clear()
 
     cleaned_lines = [line.replace('\t', '').strip(' \t\r\n\xa0') for line in response_lines]
     cleaned_lines = [line for line in cleaned_lines if line]
-    max_len = max((len(line) for line in cleaned_lines), default=0)
-    font_sz = Pt(38) if max_len <= 24 else Pt(32)
+    font_sz = Pt(DEFAULT_BODY_FONT_PT)
 
     for i, clean_line in enumerate(cleaned_lines):
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
@@ -1252,9 +1469,10 @@ def expand_template_sections(prs, hymn_setup, advent_week=None):
     communion_proto = [prs.slides[51], prs.slides[52], prs.slides[53]]
     comm_divider_proto = prs.slides[54]
 
-    # Advent Rule: For each week in Advent (1..4) and ONLY in Advent, insert a 2-slide
-    # Advent Candle section (relevant week's verse + chorus) right after the Entrance hymn.
-    if advent_week in (1, 2, 3, 4):
+    # Advent Rule: For each week in Advent (1..4) automatically — or week 5 when explicitly
+    # requested via CLI — insert a 2-slide Advent Candle section (verse + chorus) right after
+    # the Entrance hymn.
+    if advent_week in (1, 2, 3, 4, 5):
         confessio_pos = [s[0] for s in sections].index('confessio')
         insert_pos = sections[confessio_pos][1][0]
         clone_slide_to_position(prs, entrance_first_proto, insert_pos)
@@ -1361,9 +1579,12 @@ def populate_mass_part(prs, sec_name, slide_indices, md_file_path):
     M = len(slide_indices)
     print(f"[Populate Mass] Section '{sec_name}' from '{md_file_path}' ({N} verses, author: {repr(author)})")
 
+    slide_w = prs.slide_width
+    slide_h = prs.slide_height
+
     if M == 1 and N > 1:
-        _, l0, _ = get_hymn_shapes(prs.slides[slide_indices[0]])
-        populate_lyrics(l0, verses[0])
+        h0, l0, _ = get_hymn_shapes(prs.slides[slide_indices[0]])
+        populate_lyrics(l0, verses[0], header_shape=h0, slide_width_emu=slide_w, slide_height_emu=slide_h)
         insert_pos = slide_indices[0] + 1
         template_to_clone = prs.slides[slide_indices[0]]
         for v_i in range(1, N):
@@ -1372,22 +1593,25 @@ def populate_mass_part(prs, sec_name, slide_indices, md_file_path):
             if h_new and h_new != l_new:
                 h_new.text_frame.clear()
             is_last = (v_i == N - 1)
-            populate_lyrics(l_new, verses[v_i], author=author if is_last else None)
+            populate_lyrics(
+                l_new, verses[v_i], author=author if is_last else None,
+                header_shape=h_new, slide_width_emu=slide_w, slide_height_emu=slide_h
+            )
             insert_pos += 1
         return
 
     if N <= M:
         for i in range(N - 1):
-            _, l, _ = get_hymn_shapes(prs.slides[slide_indices[i]])
-            populate_lyrics(l, verses[i])
-        _, l_last, _ = get_hymn_shapes(prs.slides[slide_indices[N - 1]])
-        populate_lyrics(l_last, verses[N - 1], author=author)
+            h, l, _ = get_hymn_shapes(prs.slides[slide_indices[i]])
+            populate_lyrics(l, verses[i], header_shape=h, slide_width_emu=slide_w, slide_height_emu=slide_h)
+        h_last, l_last, _ = get_hymn_shapes(prs.slides[slide_indices[N - 1]])
+        populate_lyrics(l_last, verses[N - 1], author=author, header_shape=h_last, slide_width_emu=slide_w, slide_height_emu=slide_h)
         if M > N:
             delete_slides(prs, slide_indices[N:])
     else:
         for i in range(M - 1):
-            _, l, _ = get_hymn_shapes(prs.slides[slide_indices[i]])
-            populate_lyrics(l, verses[i])
+            h, l, _ = get_hymn_shapes(prs.slides[slide_indices[i]])
+            populate_lyrics(l, verses[i], header_shape=h, slide_width_emu=slide_w, slide_height_emu=slide_h)
         last_slide_idx = slide_indices[-1]
         template_to_clone = prs.slides[slide_indices[-1]]
         for v_i in range(M - 1, N - 1):
@@ -1395,10 +1619,10 @@ def populate_mass_part(prs, sec_name, slide_indices, md_file_path):
             h_new, l_new, _ = get_hymn_shapes(new_slide)
             if h_new and h_new != l_new:
                 h_new.text_frame.clear()
-            populate_lyrics(l_new, verses[v_i])
+            populate_lyrics(l_new, verses[v_i], header_shape=h_new, slide_width_emu=slide_w, slide_height_emu=slide_h)
             last_slide_idx += 1
-        _, l_last, _ = get_hymn_shapes(prs.slides[last_slide_idx])
-        populate_lyrics(l_last, verses[-1], author=author)
+        h_last, l_last, _ = get_hymn_shapes(prs.slides[last_slide_idx])
+        populate_lyrics(l_last, verses[-1], author=author, header_shape=h_last, slide_width_emu=slide_w, slide_height_emu=slide_h)
 
 
 def update_webapp_history(hymn_setup, target_date, title_text, history_path=None):
@@ -1500,7 +1724,7 @@ def update_webapp_history(hymn_setup, target_date, title_text, history_path=None
             print(f"[Warning] Failed to embed history into {html_path}: {e}")
 
 
-def generate_presentation(csv_path, template_path, output_path, title_text=None, response_text=None, image_path=None, target_date=None):
+def generate_presentation(csv_path, template_path, output_path, title_text=None, response_text=None, image_path=None, target_date=None, advent_candle_week=None):
     """Main generation workflow."""
     print("=" * 60)
     print("Mass PowerPoint Presentation Generator")
@@ -1561,9 +1785,10 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
     update_response_slide(prs, format_psalm_response(response_text))
 
     # 6. Process Sections (Backwards to preserve slide index stability)
-    advent_week = get_advent_week(title_text, target_date)
+    advent_week = advent_candle_week if advent_candle_week is not None else get_advent_week(title_text, target_date)
     if advent_week:
-        print(f"[Advent Rule] Detected Advent Week {advent_week} -> will insert 'Advent Candle' (light_the_advent_candle_{advent_week}) after Entrance hymn.")
+        label = "Explicit override" if advent_candle_week is not None else f"Detected Advent Week {advent_week}"
+        print(f"[Advent Rule] {label} -> will insert 'Advent Candle' (light_the_advent_candle_{advent_week}) after Entrance hymn.")
 
     template_sections, optional_hymn_sections = expand_template_sections(prs, hymn_setup, advent_week=advent_week)
     sections_reversed = list(reversed(template_sections))
@@ -1585,10 +1810,11 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
             h0, l0, _ = get_hymn_shapes(slide0)
             h1, l1, p1 = get_hymn_shapes(slide1)
             set_slide_header(h0, "Advent Candle")
-            populate_lyrics(l0, verses[0], header_shape=h0)
+            populate_lyrics(l0, verses[0], header_shape=h0, slide_width_emu=prs.slide_width, slide_height_emu=prs.slide_height)
             if h1 and h1 != l1:
                 h1.text_frame.clear()
-            populate_lyrics(l1, verses[1], author=author, pic_shape=p1, header_shape=h1)
+            p1 = replace_hymn_end_picture(slide1, p1, prs.slide_width, prs.slide_height)
+            populate_lyrics(l1, verses[1], author=author, pic_shape=p1, header_shape=h1, slide_width_emu=prs.slide_width, slide_height_emu=prs.slide_height)
             print(f"[Populate Advent] Section 'advent_candle' with '{advent_hymn_key}' (2 slides: verse + chorus)")
             continue
 
@@ -1642,9 +1868,9 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
 
         if N >= 3:
             # Verse 1 -> slide0
-            populate_lyrics(l0, verses[0])
+            populate_lyrics(l0, verses[0], header_shape=h0, slide_width_emu=prs.slide_width, slide_height_emu=prs.slide_height)
             # Verse 2 -> slide1
-            populate_lyrics(l1, verses[1])
+            populate_lyrics(l1, verses[1], header_shape=h1, slide_width_emu=prs.slide_width, slide_height_emu=prs.slide_height)
 
             # If N > 3, clone slide1 for verses 2 through N-2
             if N > 3:
@@ -1652,31 +1878,25 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
                 # Each insertion shifts s2_idx by 1, so inserting at s2_idx repeatedly places them in order!
                 for v_i in range(2, N - 1):
                     new_slide = clone_slide_to_position(prs, slide1, s2_idx)
-                    _, new_l, _ = get_hymn_shapes(new_slide)
-                    populate_lyrics(new_l, verses[v_i])
+                    new_h, new_l, _ = get_hymn_shapes(new_slide)
+                    populate_lyrics(new_l, verses[v_i], header_shape=new_h, slide_width_emu=prs.slide_width, slide_height_emu=prs.slide_height)
                     s2_idx += 1 # update slide2 index
 
-            # Last verse -> slide2 with author and cross collision protection
-            populate_lyrics(l2, verses[-1], author=author, pic_shape=p2, header_shape=h2)
+            # Last verse -> slide2 with author and end-of-hymn banner collision protection
+            p2 = replace_hymn_end_picture(slide2, p2, prs.slide_width, prs.slide_height)
+            populate_lyrics(l2, verses[-1], author=author, pic_shape=p2, header_shape=h2, slide_width_emu=prs.slide_width, slide_height_emu=prs.slide_height)
 
         elif N == 2:
-            populate_lyrics(l0, verses[0])
-            populate_lyrics(l2, verses[1], author=author, pic_shape=p2, header_shape=h2)
+            populate_lyrics(l0, verses[0], header_shape=h0, slide_width_emu=prs.slide_width, slide_height_emu=prs.slide_height)
+            p2 = replace_hymn_end_picture(slide2, p2, prs.slide_width, prs.slide_height)
+            populate_lyrics(l2, verses[1], author=author, pic_shape=p2, header_shape=h2, slide_width_emu=prs.slide_width, slide_height_emu=prs.slide_height)
             # Delete middle slide
             delete_slides(prs, [s1_idx])
 
         elif N == 1:
-            # Add _hymn_end.jpg to slide0 before laying out so clearance above the cross is guaranteed
-            pic0 = p0
-            if pic0 is None and os.path.exists("assets/_assets/_hymn_end.jpg"):
-                pic0 = slide0.shapes.add_picture(
-                    "assets/_assets/_hymn_end.jpg",
-                    (SLIDE_WIDTH_EMU - CROSS_DEFAULT_W_EMU) // 2,
-                    Inches(CROSS_DEFAULT_BOTTOM_IN) - CROSS_DEFAULT_H_EMU,
-                    CROSS_DEFAULT_W_EMU,
-                    CROSS_DEFAULT_H_EMU,
-                )
-            populate_lyrics(l0, verses[0], author=author, pic_shape=pic0, header_shape=h0)
+            # Add _hymn_end_banner.png to slide0 before laying out so clearance above the banner is guaranteed
+            pic0 = replace_hymn_end_picture(slide0, p0, prs.slide_width, prs.slide_height)
+            populate_lyrics(l0, verses[0], author=author, pic_shape=pic0, header_shape=h0, slide_width_emu=prs.slide_width, slide_height_emu=prs.slide_height)
             # Delete middle and last slide
             delete_slides(prs, [s1_idx, s2_idx])
 
@@ -1685,7 +1905,8 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
     if removed_adj > 0:
         print(f"[Sanity Check] Removed {removed_adj} adjacent divider slide(s).")
 
-    # 8. Enforce rule: all text across all slides is centre aligned
+    # 8. Enforce rules: full-width main text body boxes & centre-aligned Arial text across all slides
+    enforce_full_width_body_boxes(prs)
     enforce_center_alignment(prs)
 
     # 9. Determine Output Path and Save Final Presentation
@@ -1721,12 +1942,13 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
 def main():
     parser = argparse.ArgumentParser(description="Automate Catholic Mass PowerPoint generation.")
     parser.add_argument("--csv", default="mass_setup.csv", help="Path to input CSV setup file.")
-    parser.add_argument("--template", default="mass_template.pptx", help="Path to PowerPoint template.")
+    parser.add_argument("--template", default=DEFAULT_TEMPLATE_PATH, help="Path to PowerPoint template (default: mass_template_16x9.pptx; mass_template.pptx kept as 4:3 backup).")
     parser.add_argument("--output", default=None, help="Path for generated output presentation (defaults to Slide 1 title + cycle + year).")
     parser.add_argument("--title", default=None, help="Override title slide text (e.g. '27th Sunday in Ordinary Time').")
     parser.add_argument("--response", default=None, help="Override responsorial psalm response text.")
-    parser.add_argument("--image", default=None, help="Path to 4:3 background image for divider slides.")
+    parser.add_argument("--image", default=None, help="Path to 16:9 background image for divider slides.")
     parser.add_argument("--date", default=None, help="Target date in YYYY-MM-DD format (defaults to upcoming Sunday).")
+    parser.add_argument("--advent-candle", type=int, choices=[1, 2, 3, 4, 5], default=None, help="Explicitly insert 'Advent Candle' 2-slide section (verse + chorus) for light_the_advent_candle_<N>.")
     parser.add_argument("--sync-catalog", action="store_true", help="Sync assets catalog to webapp/hymns.json.")
 
     args = parser.parse_args()
@@ -1751,7 +1973,8 @@ def main():
         title_text=args.title,
         response_text=args.response,
         image_path=args.image,
-        target_date=target_date
+        target_date=target_date,
+        advent_candle_week=args.advent_candle
     )
 
 

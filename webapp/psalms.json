@@ -4,29 +4,29 @@
       "1": "The Lord will bless his people with peace.",
       "2": "Here am I, Lord; I come to do your will.",
       "3": "The Lord is my light and my salvation.",
-      "4": "Blessed are the poor in spirit; the kingdom of heaven is theirs!",
+      "4": "How happy are the poor in spirit: theirs is the kingdom of heaven.",
       "5": "A light rises in the darkness for the upright.",
       "6": "They are happy who follow God's law!",
       "7": "The Lord is compassion and love.",
-      "8": "Rest in God alone, my soul.",
+      "8": "In God alone is my soul at rest.",
       "9": "Lord, be my rock of safety.",
       "10": "To one whose way is blameless, I will show the salvation of God.",
       "11": "We are his people: the sheep of his flock.",
       "12": "Lord, in your great love, answer me.",
       "13": "Forever I will sing the goodness of the Lord.",
-      "14": "I will praise your name for ever, my king and my God.",
-      "15": "The seed that falls on good ground will yield a fruitful harvest.",
+      "14": "I will praise your name forever, my king and my God.",
+      "15": "Some seed fell into rich soil and produced its crop.",
       "16": "Lord, you are good and forgiving.",
       "17": "Lord, I love your commands.",
       "18": "The hand of the Lord feeds us; he answers all our needs.",
-      "19": "Lord, let us see your kindness, and grant us your salvation.",
+      "19": "Lord, show us your mercy and love, and grant us your salvation.",
       "20": "O God, let all the nations praise you!",
       "21": "Lord, your love is eternal; do not forsake the work of your hands.",
       "22": "For you my soul is thirsting, O Lord my God.",
       "23": "If today you hear his voice, harden not your hearts.",
       "24": "The Lord is compassion and love, slow to anger and rich in mercy.",
       "25": "The Lord is near to all who call upon him.",
-      "26": "Remember your mercies, O Lord.",
+      "26": "Remember your mercy, Lord.",
       "27": "The vineyard of the Lord is the house of Israel.",
       "28": "In the Lord's own house shall I dwell for length of days unending.",
       "29": "Give the Lord glory and power.",
@@ -50,8 +50,8 @@
       "11": "It is good to give you thanks, O Lord.",
       "12": "Give thanks to the Lord, his love is everlasting.",
       "13": "I will praise you, Lord, for you have rescued me.",
-      "14": "Our eyes are on the Lord till he shows us his mercy.",
-      "15": "Let us see, O Lord, Your mercy and grant us Your salvation.",
+      "14": "Our eyes are on the Lord till he show us his mercy.",
+      "15": "Let us see, O Lord, your mercy, and grant us your salvation.",
       "16": "The Lord is my shepherd; there is nothing I shall want.",
       "17": "The hand of the Lord feeds us; he answers all our needs.",
       "18": "The Lord gave them bread from heaven.",
@@ -64,7 +64,7 @@
       "25": "The Lord upholds my life.",
       "26": "The precepts of the Lord gladden the heart.",
       "27": "May the Lord bless us all the days of our lives.",
-      "28": "Fill us with your merciful love and we shall exult.",
+      "28": "Fill us with your love, O Lord, and we will sing for joy.",
       "29": "May your love be upon us, O Lord, as we place all our hope in you.",
       "30": "What marvels the Lord worked for us! Indeed we were glad.",
       "31": "I love you, Lord, my strength.",
@@ -74,8 +74,8 @@
     },
     "C": {
       "1": "The Lord will bless his people with peace.",
-      "2": "Proclaim his marvelous deeds to all the nations.",
-      "3": "Your words, Lord, are spirit and life.",
+      "2": "Proclaim his marvellous deeds to all the nations.",
+      "3": "Your words are spirit, Lord, and they are life.",
       "4": "My lips will tell of your help.",
       "5": "Before the angels I will bless you, O Lord.",
       "6": "Happy the man who has placed his trust in the Lord.",
@@ -103,7 +103,7 @@
       "28": "The Lord has shown his salvation to the nations.",
       "29": "Our help is in the name of the Lord, who made heaven and earth.",
       "30": "This poor man called; the Lord heard him.",
-      "31": "I will bless your name for ever, O God my King.",
+      "31": "I will bless your name forever, O God my King.",
       "32": "I shall be filled, when I awake, with the sight of your glory, O Lord.",
       "33": "The Lord comes to rule the earth with justice.",
       "34": "I rejoiced when I heard them say: 'Let us go to God's house.'"
@@ -118,9 +118,9 @@
     },
     "B": {
       "1": "Lord, make us turn to you; let us see your face and we shall be saved.",
-      "2": "Let us see, O Lord, Your mercy and grant us Your salvation.",
+      "2": "Let us see, O Lord, your mercy, and grant us your salvation.",
       "3": "My soul shall exult in my God.",
-      "4": "I will sing for ever of your love, O Lord."
+      "4": "I will sing forever of your love, O Lord."
     },
     "C": {
       "1": "To you, O Lord, I lift up my soul.",
@@ -183,7 +183,7 @@
       "2": "Give thanks to the Lord for he is good, for his love has no end.",
       "3": "I will praise you, Lord, you have rescued me.",
       "4": "We are his people, the sheep of his flock.",
-      "5": "I will bless your name for ever, O God my King.",
+      "5": "I will bless your name forever, O God my King.",
       "6": "O God, be gracious and bless us and let your face shed its light upon us.",
       "ascension": "God goes up with shouts of joy; the Lord goes up with trumpet blast.",
       "7": "The Lord is king, the most high above all the earth.",
@@ -192,23 +192,27 @@
   },
   "solemnities": {
     "trinity": {
-      "A": "Glory and praise for ever!",
-      "B": "Blessed the people the Lord has chosen to be his own.",
+      "A": "Glory and praise forever!",
+      "B": "Happy the people the Lord has chosen as his own.",
       "C": "O Lord, our God, how wonderful your name in all the earth!"
     },
     "corpus_christi": {
-      "A": "Praise the Lord, Jerusalem.",
+      "A": "O praise the Lord, Jerusalem.",
       "B": "I will take the cup of salvation, and call on the name of the Lord.",
-      "C": "You are a priest for ever, in the line of Melchizedek."
+      "C": "You are a priest forever, in the line of Melchizedek."
     },
     "holy_family": {
-      "A": "Blessed are those who fear the Lord and walk in his ways.",
-      "B": "The Lord remembers his covenant for ever.",
-      "C": "Blessed are they who dwell in your house, O Lord."
+      "A": "Happy are those who fear the Lord and walk in his ways.",
+      "B": "He, the Lord, is our God; he remembers his covenant forever.",
+      "C": "They are happy who dwell in your house, O Lord."
     },
-    "christmas2": "The Word became flesh, and made his dwelling among us.",
-    "epiphany": "Lord, every nation on earth will adore you.",
+    "christmas_vigil": "Forever I will sing the goodness of the Lord.",
+    "christmas_night": "To us is born this day a Saviour, who is Christ the Lord.",
+    "christmas_dawn": "A light will shine on us this day: the Lord is born for us.",
+    "christmas": "All the ends of the earth have seen the salvation of our God.",
+    "christmas2": "The Word was made flesh, and lived among us.",
+    "epiphany": "All nations shall fall prostrate before you, O Lord.",
     "baptism": "The Lord will bless his people with peace.",
-    "all_saints": "These are the people who seek your face, O Lord."
+    "all_saints": "Such are the men who seek your face, O Lord."
   }
 }
