@@ -1329,8 +1329,40 @@ def expand_celebration_title(title):
     return title
 
 
+def _estimate_title_width_emu(text, font_size_pt):
+    """Estimates rendered single-line width (in EMU) of bold Arial heading text."""
+    # Try measuring with a real bold sans-serif font via Pillow if available
+    font_candidates = [
+        '/usr/share/fonts/truetype/msttcorefonts/Arial_Bold.ttf',
+        '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf',
+        '/usr/share/fonts/liberation/LiberationSans-Bold.ttf',
+        '/usr/share/fonts/TTF/DejaVuSans-Bold.ttf',
+        '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',
+    ]
+    px_size = max(12, round(font_size_pt * 96 / 72))
+    try:
+        from PIL import ImageFont
+        for fp in font_candidates:
+            if os.path.exists(fp):
+                fnt = ImageFont.truetype(fp, px_size)
+                bbox = fnt.getbbox(text)
+                text_px = bbox[2] - bbox[0]
+                # 1 px @ 96 dpi = 9525 EMU; add 18% breathing room for cross-platform metrics & banner padding
+                return int(text_px * 9525 * 1.18)
+    except Exception:
+        pass
+    # Conservative fallback: average bold Arial char width ~ 0.62 * em
+    avg_char_pt = font_size_pt * 0.62
+    text_pt = len(text) * avg_char_pt * 1.18
+    return int(text_pt * 12700)
+
+
 def update_title_slide(prs, title_text):
-    """Updates Slide 1 with Catholic Church week title (e.g. '28th Sunday in Ordinary Time')."""
+    """
+    Updates Slide 1 with Catholic Church week title (e.g. '28th Sunday in Ordinary Time').
+    Scales the heading banner/text box width to fit the text on a single line,
+    capped at 95% of the total slide width, and keeps it horizontally centered.
+    """
     slide1 = prs.slides[0]
     # Shape 0 is GROUP containing banner picture and text box
     grp = slide1.shapes[0]
@@ -1338,9 +1370,30 @@ def update_title_slide(prs, title_text):
     tf = txt_box.text_frame
     expanded_title = expand_celebration_title(title_text).replace('\t', '').strip(' \t\r\n\xa0')
     tf.text = expanded_title
+
+    slide_w = int(prs.slide_width)
+    max_w = int(slide_w * 0.95)
+    font_pt = 32
+
+    # Account for inner text-box insets + small horizontal margin inside group
+    inset_emu = int(Inches(0.5))
+    needed_w = _estimate_title_width_emu(expanded_title, font_pt) + inset_emu
+
+    # If text at 32pt would exceed 95% of slide width, step down font size so it stays single-line
+    if needed_w > max_w:
+        target_w = max_w
+        while font_pt > 20 and (_estimate_title_width_emu(expanded_title, font_pt) + inset_emu) > max_w:
+            font_pt -= 1
+    else:
+        target_w = max(int(grp.width), needed_w)
+        target_w = min(target_w, max_w)
+
+    grp.width = target_w
+    grp.left = (slide_w - target_w) // 2
+
     for p in tf.paragraphs:
         p.font.name = 'Arial'
-        p.font.size = Pt(32)
+        p.font.size = Pt(font_pt)
         p.font.bold = True
         p.alignment = PP_ALIGN.CENTER
         pPr = p._p.get_or_add_pPr()
@@ -1348,8 +1401,34 @@ def update_title_slide(prs, title_text):
         pPr.set('indent', '0')
         for r in p.runs:
             r.font.name = 'Arial'
-            r.font.size = Pt(32)
-    print(f"[Success] Title slide updated: '{expanded_title}'")
+            r.font.size = Pt(font_pt)
+    print(f"[Success] Title slide updated ({font_pt}pt, width={grp.width/slide_w*100:.1f}% of slide): '{expanded_title}'")
+
+
+def _set_bu_none(ppr_elem):
+    """Removes inherited bullet definitions from a pPr/lvl*pPr XML element and inserts <a:buNone/>."""
+    from pptx.oxml import parse_xml
+    from pptx.oxml.ns import nsdecls, qn
+
+    bullet_tags = {
+        qn('a:buClrTx'), qn('a:buClr'),
+        qn('a:buSzTx'), qn('a:buSzPct'), qn('a:buSzPts'),
+        qn('a:buFontTx'), qn('a:buFont'),
+        qn('a:buNone'), qn('a:buAutoNum'), qn('a:buChar'), qn('a:buBlip'),
+    }
+    for child in list(ppr_elem):
+        if child.tag in bullet_tags:
+            ppr_elem.remove(child)
+
+    bu_none = parse_xml(f'<a:buNone {nsdecls("a")}/>')
+    # Schema order: buNone must appear before tabLst, defRPr, extLst
+    before_tags = {qn('a:tabLst'), qn('a:defRPr'), qn('a:extLst')}
+    insert_idx = len(ppr_elem)
+    for i, child in enumerate(ppr_elem):
+        if child.tag in before_tags:
+            insert_idx = i
+            break
+    ppr_elem.insert(insert_idx, bu_none)
 
 
 def enforce_center_alignment(prs):
@@ -1359,7 +1438,18 @@ def enforce_center_alignment(prs):
     2. All margins (marL) and first-line indents (indent) are 0 to prevent off-center lines.
     3. All tabs are removed, and leading/trailing spaces are stripped from all lines and runs.
     4. All fonts use Arial.
+    5. All inherited bullets (e.g. U+F0A8 buChar in template lstStyle/masters/layouts) are
+       replaced with <a:buNone/> so WPS Office never renders stray square box glyphs.
     """
+    def strip_lst_style_bullets(root_elem):
+        for elem in root_elem.xpath('.//a:lstStyle/*'):
+            elem.set('marL', '0')
+            elem.set('indent', '0')
+            _set_bu_none(elem)
+        # Also catch any <a:buChar>/<a:buAutoNum>/<a:buBlip> in slideMaster txStyles or layouts
+        for parent in root_elem.xpath('.//a:buChar/.. | .//a:buAutoNum/.. | .//a:buBlip/..'):
+            _set_bu_none(parent)
+
     def align_shape(shape):
         if shape.shape_type == 6:  # GROUP shape
             for subshape in shape.shapes:
@@ -1369,15 +1459,14 @@ def enforce_center_alignment(prs):
             for elem in shape._element.xpath('.//a:latin | .//a:cs | .//a:ea'):
                 elem.set('typeface', 'Arial')
 
-            # Zero out marL and indent in lstStyle to eliminate default hanging bullet indents
-            for elem in shape._element.xpath('.//a:lstStyle/*'):
-                elem.set('marL', '0')
-                elem.set('indent', '0')
+            # Zero out marL/indent and disable bullets in lstStyle
+            strip_lst_style_bullets(shape._element)
 
             for p in shape.text_frame.paragraphs:
                 pPr = p._p.get_or_add_pPr()
                 pPr.set('marL', '0')
                 pPr.set('indent', '0')
+                _set_bu_none(pPr)
 
                 # Remove any tab characters/elements
                 for tab in p._p.xpath('.//a:tab'):
@@ -1407,6 +1496,12 @@ def enforce_center_alignment(prs):
                 p.font.name = 'Arial'
                 for r in p.runs:
                     r.font.name = 'Arial'
+
+    # Strip inherited bullet definitions from all slide masters and layouts as well
+    for master in prs.slide_masters:
+        strip_lst_style_bullets(master._element)
+        for layout in master.slide_layouts:
+            strip_lst_style_bullets(layout._element)
 
     for slide in prs.slides:
         for shape in slide.shapes:
