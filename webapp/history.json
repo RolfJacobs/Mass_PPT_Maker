@@ -1,5 +1,20 @@
 [
   {
+    "date": "2027-01-01",
+    "sundayTitle": "Mary, Mother of God (Year B)",
+    "massSetting": "mass_of_christ_the_saviour",
+    "entrance": "tell_out_my_soul",
+    "offertory": [
+      "as_i_kneel_before_you",
+      "while_shepherds_watched_their_flocks_by_night"
+    ],
+    "communion": [
+      "the_potters_hand",
+      "all_to_jesus_i_surrender"
+    ],
+    "recessional": "daily_daily_sing_to_mary"
+  },
+  {
     "date": "2026-12-27",
     "sundayTitle": "Holy Family of Jesus, Mary and Joseph (Year B)",
     "massSetting": "mass_of_renew",
