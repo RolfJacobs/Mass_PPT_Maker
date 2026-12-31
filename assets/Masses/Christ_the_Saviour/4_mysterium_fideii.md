@@ -1,4 +1,4 @@
-## Mysterium Fideii
+## Mysterium Fidei
 WHEN WE EAT THIS BREAD
 AND DRINK THIS CUP,
 WE PROCLAIM YOUR DEATH, OH LORD,

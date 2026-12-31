@@ -1,4 +1,4 @@
-## Mysterium Fideii
+## Mysterium Fidei
 SAVE US SAVIOUR OF THE WORLD
 FOR BY YOUR CROSS
 AND RESURRECTION

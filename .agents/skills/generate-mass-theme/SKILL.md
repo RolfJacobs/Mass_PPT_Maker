@@ -1,12 +1,12 @@
 ---
 name: generate-mass-theme
 description: >-
-  Automatically generates the Catholic liturgical 4:3 theme divider image for the upcoming Sunday Mass and optionally rebuilds the PowerPoint presentation. Trigger when the user mentions "theme image", "make image", "new image", "generate image", "make mass", "update mass", "full mass", or asks for the week's liturgical background picture.
+  Automatically generates the Catholic liturgical 16:9 theme divider image for the upcoming Sunday Mass and optionally rebuilds the 16:9 PowerPoint presentation using mass_template_16x9.pptx. Trigger when the user mentions "theme image", "make image", "new image", "generate image", "make mass", "update mass", "full mass", or asks for the week's liturgical background picture.
 ---
 
 # Generate Catholic Mass Theme Image & Presentation
 
-This skill automates creating a Catholic liturgical divider image for the upcoming Sunday Mass and optionally rebuilding `mass_presentation.pptx`.
+This skill automates creating a 16:9 Catholic liturgical divider image for the upcoming Sunday Mass and optionally rebuilding `mass_presentation.pptx` from `mass_template_16x9.pptx` (keeping `mass_template.pptx` only as a 4:3 backup), with 36pt Arial as the default body text size and full-width main text body boxes across content slides.
 
 ## Workflow Steps
 
@@ -34,7 +34,7 @@ Use the resolved Gospel and First Reading themes for that Sunday (Year A, B, or 
 ### Step 2: Invoke the `image-generator` Subagent
 Use the `invoke_subagent` tool with `typeName="image-generator"`, `role="Liturgical Image Designer"`, and a structured prompt following these strict visual guidelines:
 
-1. **Aspect Ratio**: 4:3 (will be used as a divider slide in a 4:3 PowerPoint presentation).
+1. **Aspect Ratio**: 16:9 (will be used as a divider slide in a 16:9 PowerPoint presentation using `mass_template_16x9.pptx`).
 2. **Subject Matter**: A serene, reverent, and artistic biblical depiction capturing the central theme of the Sunday readings (e.g., the Heavenly Banquet, the Good Shepherd, Living Water, etc.).
 3. **Lighting & Color**: Soft divine light, cinematic depth, warm golden light and liturgical colors appropriate for the season (Ordinary Time: warm greens and gold; Advent: violet/purple and soft dawn; Lent: violet and solemn desert light; Easter/Christmas: radiant white and gold).
 4. **STRICT RULE - NO TEXT**: **NO text, NO words, NO letters, NO typography, NO watermarks** anywhere on the image.
@@ -42,7 +42,7 @@ Use the `invoke_subagent` tool with `typeName="image-generator"`, `role="Liturgi
 
 Example subagent invocation prompt:
 ```text
-Generate a 4:3 Catholic liturgical divider slide background image for the [Sunday Title] ([Year Cycle], [Date]).
+Generate a 16:9 Catholic liturgical divider slide background image for the [Sunday Title] ([Year Cycle], [Date]).
 
 Theme & Readings:
 - Gospel: [Gospel Reference & Theme]
@@ -50,7 +50,7 @@ Theme & Readings:
 - Responsorial Psalm: [Psalm Refrain]
 
 Visual Style Guidelines:
-- Aspect ratio: 4:3
+- Aspect ratio: 16:9
 - A serene, reverent, and artistic biblical depiction of [Theme Details].
 - NO text, NO words, NO letters, NO typography on the image.
 - High quality, cinematic lighting, warm golden and subtle liturgical tones.
@@ -64,7 +64,7 @@ Run:
 ```bash
 python3 generate_mass_ppt.py
 ```
-*(Note: `generate_mass_ppt.py` automatically updates `webapp/history.json` AND embeds `DEFAULT_MASS_HISTORY` into `webapp/index.html` so offline/local and GitHub Pages deployments both stay up to date without caching issues).*
+*(Note: `generate_mass_ppt.py` uses `mass_template_16x9.pptx` by default with 36pt Arial body text, full-width body text boxes, and `assets/_assets/_hymn_end_banner.png` as the end-of-hymn banner, and automatically updates `webapp/history.json` AND embeds `DEFAULT_MASS_HISTORY` into `webapp/index.html` so offline/local and GitHub Pages deployments both stay up to date without caching issues).*
 
 If hymns or assets were added or changed, also run:
 ```bash

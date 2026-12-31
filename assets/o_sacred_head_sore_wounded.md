@@ -49,6 +49,6 @@ IN DEATH’S MOST FEARFUL HOUR
 THAT I MAY FIGHT BEFRIENDED
 AND SEE IN MY LAST STRIFE
 TO ME THINE ARMS EXTENDED
-APON THE CROSS OF LIFE
+UPON THE CROSS OF LIFE
 <span style="color:Gold; font-size:20px">-Anonymous</span>
 ![](_assets/_hymn_end.jpg)

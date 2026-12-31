@@ -6,13 +6,13 @@ Automated tool to create Catholic Mass PowerPoint presentations (`.pptx`) for ch
 
 ## Features
 
-- **Dynamic Hymn Population**: Automatically parses hymn markdown files in `assets/`, extracting all verses, author attribution, and the hymn-ending symbol (`_hymn_end.jpg`).
+- **Dynamic Hymn Population**: Automatically parses hymn markdown files in `assets/`, extracting all verses, author attribution, and the hymn-ending banner (`assets/_assets/_hymn_end_banner.png`).
 - **Flexible Hymn Counts**: Automatically adjusts slides if fewer hymns are used (e.g., 2 offertory hymns instead of 3, or 1 communion hymn instead of 2).
 - **No Consecutive Dividers**: Ensures divider slides (blank slides displaying only the liturgical theme background) never appear consecutively.
 - **Online Liturgical Calendar Lookup**: Automatically detects the upcoming Sunday date and retrieves:
   - Liturgical Week Title (e.g., *"27th Sunday in Ordinary Time"*) for **Slide 1**.
   - Responsorial Psalm refrain for the **Response Slide**.
-- **Liturgical Theme Divider Background**: Updates all divider slides (and title slide background) with a 4:3 theme image (such as the generated *"Vineyard of the Lord"* background for the 27th Sunday).
+- **Liturgical Theme Divider Background**: Updates all divider slides (and title slide background) with a 16:9 theme image (such as the generated *"Vineyard of the Lord"* background for the 27th Sunday).
 - **Preserves Fixed Prayers**: Retains Confessio, Kyrie, Gloria, Credo, Sanctus, Mysterium Fidei, Agnus Dei, and the Prayer to St. Michael from the template.
 
 ---
@@ -20,11 +20,12 @@ Automated tool to create Catholic Mass PowerPoint presentations (`.pptx`) for ch
 ## File Structure
 
 - `generate_mass_ppt.py`: Main Python generation script.
-- `mass_template.pptx`: PowerPoint template for the Mass.
+- `mass_template_16x9.pptx`: Default 16:9 PowerPoint template for the Mass (36pt Arial default body text, full-width body text boxes).
+- `mass_template.pptx`: Legacy 4:3 PowerPoint template (kept only as a backup).
 - `mass_setup.csv`: Weekly configuration mapping Mass parts to hymn names.
 - `ppt_structure.md`: Master structural layout of the Mass presentation.
 - `assets/`: Directory containing hymn markdown files (e.g. `the_churchs_one_foundation.md`, `PW/as_the_deer.md`).
-- `assets/divider_theme.png`: 4:3 liturgical theme image used as background for divider slides.
+- `assets/divider_theme.png`: 16:9 liturgical theme image used as background for divider slides.
 - `mass_presentation.pptx`: Generated PowerPoint presentation.
 
 ---
@@ -45,12 +46,12 @@ python3 generate_mass_ppt.py [OPTIONS]
 
 Options:
   --csv PATH         Path to CSV setup file (default: mass_setup.csv)
-  --template PATH    Path to PPTX template (default: mass_template.pptx)
+  --template PATH    Path to PPTX template (default: mass_template_16x9.pptx)
   --output PATH      Output file path (default: mass_presentation.pptx)
   --date YYYY-MM-DD  Target Sunday date (defaults to upcoming Sunday)
   --title TEXT       Override the title slide text (e.g. "27th Sunday in Ordinary Time")
   --response TEXT    Override the Responsorial Psalm response
-  --image PATH       Path to a 4:3 image for divider slides (default: assets/divider_theme.png)
+  --image PATH       Path to a 16:9 image for divider slides (default: assets/divider_theme.png)
 ```
 
 ### Examples

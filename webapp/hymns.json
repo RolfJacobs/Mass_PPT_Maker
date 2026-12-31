@@ -1034,7 +1034,7 @@
   {
     "id": "fourty_days_and_fourty_nights",
     "title": "Fourty Days And Fourty Nights",
-    "first_line": "FOURTY DAYS AND FOURTY NIGHTS",
+    "first_line": "FORTY DAYS AND FORTY NIGHTS",
     "author": "George Hunt Smyttan (1822-70) et al",
     "category": "Traditional",
     "themes": [
@@ -1114,8 +1114,8 @@
     "themes": [
       "creation_praise",
       "mercy_repentance",
-      "saints_eternity",
-      "peace_trust"
+      "peace_trust",
+      "saints_eternity"
     ],
     "slots": [
       "entrance",
@@ -2477,7 +2477,7 @@
   {
     "id": "o_come_all_ye_faithful",
     "title": "O Come All Ye Faithful",
-    "first_line": "O COME ALL YE FAITHFULL",
+    "first_line": "O COME ALL YE FAITHFUL",
     "author": "Anonymous",
     "category": "Traditional",
     "themes": [
@@ -2845,7 +2845,7 @@
   {
     "id": "oh_wonderous_heavenly_bread",
     "title": "Oh Wonderous Heavenly Bread",
-    "first_line": "OH WONDEROUS HEAVENLY BREAD",
+    "first_line": "OH WONDROUS HEAVENLY BREAD",
     "author": "Anonymous",
     "category": "Traditional",
     "themes": [
@@ -5635,7 +5635,7 @@
   {
     "id": "christ_is_coming",
     "title": "Christ Is Coming",
-    "first_line": "CHRIS IS COMING TO SET THE CAPTIVES FREE,",
+    "first_line": "CHRIST IS COMING TO SET THE CAPTIVES FREE,",
     "author": "Anonymous",
     "category": "Traditional",
     "themes": [
@@ -5669,7 +5669,7 @@
   {
     "id": "come_all_and_join_in_canas_feast",
     "title": "Come All And Join In Canas Feast",
-    "first_line": "COME ALL AND JOIN IN CANAS FEAST",
+    "first_line": "COME ALL AND JOIN IN CANA\u2019S FEAST",
     "author": "Herman G. Stuempfle, Jr.",
     "category": "Traditional",
     "themes": [
@@ -8707,6 +8707,7 @@
     "category": "Traditional",
     "themes": [
       "mercy_repentance",
+      "peace_trust",
       "love_service",
       "healing_comfort"
     ],
@@ -8782,10 +8783,10 @@
     "author": "Traditional Basque Carol",
     "category": "Traditional",
     "themes": [
+      "nativity",
       "mary",
       "advent_waiting",
-      "saints_eternity",
-      "nativity"
+      "saints_eternity"
     ],
     "slots": [
       "entrance",
