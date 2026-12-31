@@ -240,6 +240,10 @@ def resolve_lectionary_psalm_response(title, target_date=None, event_key=''):
     # Solemnities and feasts
     if 'christmas2' in ev_k or 'second sunday after christmas' in nm or '2nd sunday after christmas' in nm or 'second sunday of christmas' in nm or '2nd sunday of christmas' in nm:
         return ps.get('solemnities', {}).get('christmas2')
+    if 'christmasoctave7' in ev_k or '7th day of the octave of christmas' in nm or 'seventh day in the octave of christmas' in nm or 'seventh day within the octave of christmas' in nm or 'december 31' in nm:
+        return ps.get('solemnities', {}).get('christmas_octave_7')
+    if 'marymotherofgod' in ev_k or 'mother of god' in nm:
+        return ps.get('solemnities', {}).get('mary_mother_of_god')
     for s_key in ['epiphany', 'baptism', 'all_saints']:
         if s_key in ev_k or s_key.replace('_', ' ') in nm or s_key in nm:
             return ps.get('solemnities', {}).get(s_key)
