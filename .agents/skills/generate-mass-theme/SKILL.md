@@ -10,17 +10,27 @@ This skill automates creating a 16:9 Catholic liturgical divider image for the u
 
 ## Workflow Steps
 
-### Step 1: Determine the Target Sunday & Liturgical Info
-Run a quick python check to get the upcoming Sunday date, liturgical title, Responsorial Psalm, and weekly Lectionary theme & Scripture readings (from `webapp/lectionary.json`):
+### Step 1: Determine the Target Date & Liturgical Info
+Read the target date from `mass_setup.csv` (`date;YYYY-MM-DD` at the top of the file) if present, falling back to the upcoming Sunday otherwise. Run a quick python check to get the date, liturgical title, Responsorial Psalm, and weekly Lectionary theme & Scripture readings (from `webapp/lectionary.json`):
 ```bash
 python3 -c "
 import datetime
-from generate_mass_ppt import get_upcoming_sunday, fetch_liturgical_info, get_liturgical_cycle_letter, resolve_lectionary_theme
-sunday = get_upcoming_sunday()
-title, psalm = fetch_liturgical_info(sunday)
-cycle = get_liturgical_cycle_letter(sunday)
-lec = resolve_lectionary_theme(title, sunday)
-print(f'Sunday: {sunday} (Year {cycle})')
+from generate_mass_ppt import parse_setup_csv, get_upcoming_sunday, fetch_liturgical_info, get_liturgical_cycle_letter, resolve_lectionary_theme
+setup = parse_setup_csv('mass_setup.csv')
+target = None
+if setup.get('date'):
+    for fmt in ('%Y-%m-%d', '%d/%m/%Y', '%d-%m-%Y', '%Y/%m/%d'):
+        try:
+            target = datetime.datetime.strptime(setup['date'].strip(), fmt).date()
+            break
+        except ValueError:
+            pass
+if target is None:
+    target = get_upcoming_sunday()
+title, psalm = fetch_liturgical_info(target)
+cycle = get_liturgical_cycle_letter(target)
+lec = resolve_lectionary_theme(title, target)
+print(f'Date: {target} ({target.strftime(\"%A\")}, Year {cycle})')
 print(f'Title: {title}')
 print(f'Psalm: {psalm}')
 if lec:

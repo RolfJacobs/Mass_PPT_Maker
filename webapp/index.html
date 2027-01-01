@@ -3221,6 +3221,9 @@
     // Build CSV Output
     function buildCsv() {
       const lines = [];
+      if (massDateInput && massDateInput.value) {
+        lines.push(`date;${massDateInput.value}`);
+      }
       if (state.entrance) lines.push(`entrance;${state.entrance}`);
 
       state.offertory.forEach((val, idx) => {

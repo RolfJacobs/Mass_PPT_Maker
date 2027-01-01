@@ -510,6 +510,9 @@ def parse_setup_csv(csv_path_or_text):
         key = raw_key.strip().lower()
         val = raw_val.strip()
 
+        if key == 'date':
+            hymns['date'] = val
+            continue
         if key == 'mass':
             hymns['mass_setting'] = val
             continue
@@ -1829,10 +1832,28 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
     print("Mass PowerPoint Presentation Generator")
     print("=" * 60)
 
-    # 1. Liturgical Date & Online Lookup
+    # 1. Parse CSV first so an embedded date;YYYY-MM-DD can drive liturgical lookup
+    print(f"Loading hymn setup from: {csv_path}")
+    hymn_setup = parse_setup_csv(csv_path)
+    for k, v in hymn_setup.items():
+        print(f"  {k}: {v}")
+
+    # 2. Liturgical Date & Online Lookup
+    if target_date is None and hymn_setup.get('date'):
+        raw_date = hymn_setup['date'].strip()
+        for fmt in ('%Y-%m-%d', '%d/%m/%Y', '%d-%m-%Y', '%Y/%m/%d'):
+            try:
+                target_date = datetime.datetime.strptime(raw_date, fmt).date()
+                print(f"[CSV] Using target date from CSV: {target_date}")
+                break
+            except ValueError:
+                continue
+        if target_date is None:
+            print(f"[Warning] Could not parse date '{raw_date}' from CSV; falling back to upcoming Sunday.")
+
     if target_date is None:
         target_date = get_upcoming_sunday()
-    print(f"Target Liturgical Date: {target_date} (Sunday)")
+    print(f"Target Liturgical Date: {target_date} ({target_date.strftime('%A')})")
 
     if not title_text or not response_text:
         fetched_title, fetched_resp = fetch_liturgical_info(target_date)
@@ -1848,12 +1869,6 @@ def generate_presentation(csv_path, template_path, output_path, title_text=None,
 
     print(f"Liturgical Title: {title_text}")
     print(f"Psalm Response Refrain: {response_text}")
-
-    # 2. Parse CSV
-    print(f"Loading hymn setup from: {csv_path}")
-    hymn_setup = parse_setup_csv(csv_path)
-    for k, v in hymn_setup.items():
-        print(f"  {k}: {v}")
 
     # Allow CSV / setup message to supply response refrain or celebration title
     if hymn_setup.get('response'):
