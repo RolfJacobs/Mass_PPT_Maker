@@ -165,6 +165,48 @@ def get_advent_week(title_text, target_date=None):
     return None
 
 
+def _compute_easter_sunday(year):
+    """Anonymous Gregorian computus for Easter Sunday."""
+    a = year % 19
+    b = year // 100
+    c = year % 100
+    d = b // 4
+    e = b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i = c // 4
+    k = c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = ((h + l - 7 * m + 114) % 31) + 1
+    return datetime.date(year, month, day)
+
+
+def apply_sacbc_sunday_transfers(target_date, title, event_key=''):
+    """
+    Applies SACBC (Southern Africa) Sunday transfers on top of the General Roman Calendar:
+      - Epiphany: Sunday between January 2 and January 8 (instead of January 6)
+      - Ascension: 7th Sunday of Easter (Easter + 42 days, instead of Thursday)
+      - Corpus Christi: Sunday after Trinity Sunday (Easter + 63 days, instead of Thursday)
+    """
+    if target_date.weekday() != 6:  # Sunday only
+        return title, event_key
+
+    if target_date.month == 1 and 2 <= target_date.day <= 8:
+        return "The Epiphany of the Lord", "Epiphany"
+
+    easter = _compute_easter_sunday(target_date.year)
+    days_after_easter = (target_date - easter).days
+    if days_after_easter == 42:
+        return "The Ascension of the Lord", "Ascension"
+    if days_after_easter == 63:
+        return "The Most Holy Body and Blood of Christ (Corpus Christi)", "CorpusChristi"
+
+    return title, event_key
+
+
 def resolve_lectionary_psalm_response(title, target_date=None, event_key=''):
     """
     Looks up the Responsorial Psalm refrain text from webapp/psalms.json.
@@ -405,6 +447,10 @@ def fetch_liturgical_info(target_date):
             event_key = f"Advent{diff_weeks}"
         else:
             title = "Sunday in Ordinary Time"
+
+    # 1b. Apply Southern African (SACBC) Sunday Solemnity transfers
+    # (LitCal returns the General Roman Calendar; no national 'ZA' calendar is provided.)
+    title, event_key = apply_sacbc_sunday_transfers(target_date, title, event_key)
 
     # 2. Responsorial Psalm Refrain from shared lectionary database (webapp/psalms.json)
     response_text = resolve_lectionary_psalm_response(title, target_date, event_key)
